@@ -1,0 +1,58 @@
+[
+  {
+    "id": "recycling",
+    "category": "Recycling",
+    "color": "#66BB6A",
+    "binColor": "Green",
+    "emoji": "♻️",
+    "items": [
+      { "name": "Cardboard Box", "emoji": "📦", "tip": "Flatten before recycling" },
+      { "name": "Newspaper", "emoji": "📰", "tip": "Remove staples if possible" },
+      { "name": "Glass Bottle", "emoji": "🍾", "tip": "Rinse and remove caps" },
+      { "name": "Aluminium Can", "emoji": "🥫", "tip": "Crush to save space" },
+      { "name": "Plastic Bottle", "emoji": "🧴", "tip": "Remove cap and rinse" }
+    ]
+  },
+  {
+    "id": "organic",
+    "category": "Organic / Compost",
+    "color": "#8D6E63",
+    "binColor": "Brown",
+    "emoji": "🌱",
+    "items": [
+      { "name": "Banana Peel", "emoji": "🍌", "tip": "Great for compost!" },
+      { "name": "Apple Core", "emoji": "🍎", "tip": "Compostable organic waste" },
+      { "name": "Tea Bag", "emoji": "☕", "tip": "Remove staple if any" },
+      { "name": "Vegetable Peel", "emoji": "🥔", "tip": "Excellent nitrogen source" },
+      { "name": "Eggshell", "emoji": "🥚", "tip": "Adds calcium to compost" }
+    ]
+  },
+  {
+    "id": "hazardous",
+    "category": "Hazardous / E-Waste",
+    "color": "#FDD835",
+    "binColor": "Yellow",
+    "emoji": "⚠️",
+    "items": [
+      { "name": "Old Battery", "emoji": "🔋", "tip": "Never in regular bins!" },
+      { "name": "Expired Medicine", "emoji": "💊", "tip": "Return to pharmacy" },
+      { "name": "Paint Can", "emoji": "🪣", "tip": "Hazardous chemical waste" },
+      { "name": "Old Phone", "emoji": "📱", "tip": "E-waste collection point" },
+      { "name": "CFL Bulb", "emoji": "💡", "tip": "Contains mercury" }
+    ]
+  },
+  {
+    "id": "general",
+    "category": "General Waste",
+    "color": "#607D8B",
+    "binColor": "Black",
+    "emoji": "🗑️",
+    "items": [
+      { "name": "Tissue Paper", "emoji": "🧻", "tip": "Cannot be recycled once used" },
+      { "name": "Ceramic Mug", "emoji": "☕", "tip": "Not accepted by most recyclers" },
+      { "name": "Dirty Plastic Bag", "emoji": "🛍️", "tip": "Contaminated plastics go here" },
+      { "name": "Foam Cup", "emoji": "🥤", "tip": "Most facilities can't process foam" },
+      { "name": "Candy Wrapper", "emoji": "🍬", "tip": "Multi-layer, not recyclable" }
+    ]
+  }
+]

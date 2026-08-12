@@ -1,0 +1,42 @@
+[
+  {
+    "id": "CPCB_EPR_01",
+    "title": "CPCB Extended Producer Responsibility (EPR) Portal",
+    "category": "Plastic Waste",
+    "fact": "India generates ~3.5 million tonnes of plastic waste every year. EPR makes producers responsible for collecting it back.",
+    "description": "The Central Pollution Control Board's EPR portal mandates producers, importers, and brand owners of plastic packaging to register and meet collection targets. You can track registered producers and file grievances here.",
+    "forWho": "Producers, importers, brand owners & consumers wanting to verify EPR compliance.",
+    "sourceUrl": "https://eprplastic.cpcb.gov.in",
+    "icon": "🔄"
+  },
+  {
+    "id": "MOEFCC_SWM_01",
+    "title": "Solid Waste Management Rules, 2016 — MoEFCC",
+    "category": "Solid Waste",
+    "fact": "India produces over 62 million tonnes of municipal solid waste annually — only 43 million tonnes are collected, and less than 12 million tonnes are processed.",
+    "description": "The Ministry of Environment, Forest and Climate Change notified the SWM Rules 2016 under the Environment (Protection) Act. These rules mandate source segregation into Wet (green bin), Dry (blue bin), and Hazardous (red bin) waste at the household level.",
+    "forWho": "All households, institutions, bulk generators, and local bodies across India.",
+    "sourceUrl": "https://moef.gov.in/en/rules-regulations/solid-waste-management-rules-2016/",
+    "icon": "🗑️"
+  },
+  {
+    "id": "KARO_SAMBHAV_01",
+    "title": "Karo Sambhav — E-Waste Collection & Recycling",
+    "category": "E-Waste",
+    "fact": "India is the third-largest e-waste generator in the world, producing over 3.2 million metric tonnes annually — but only 22% is formally recycled.",
+    "description": "Karo Sambhav is India's largest producer responsibility organisation for e-waste (E-Waste Management Rules, 2022). It runs free doorstep pickup and drop-off camps across 500+ cities for old electronics — phones, laptops, TVs, and more.",
+    "forWho": "Households, corporates, schools, and institutions wanting to responsibly dispose of e-waste.",
+    "sourceUrl": "https://karosambhav.com",
+    "icon": "📱"
+  },
+  {
+    "id": "ATTERO_01",
+    "title": "Attero Recycling — Battery & Electronics Recycler",
+    "category": "E-Waste",
+    "fact": "One tonne of mobile phones contains more gold than one tonne of gold ore — urban mining through e-waste recycling recovers these precious metals.",
+    "description": "Attero is India's largest certified e-waste and lithium-ion battery recycler, authorised by CPCB. They recover over 99% of metals from electronic waste through hydrometallurgical processes, and offer free doorstep pickup for large quantities.",
+    "forWho": "Individuals with old electronics, and corporates with bulk e-waste.",
+    "sourceUrl": "https://attero.in",
+    "icon": "⚡"
+  }
+]
