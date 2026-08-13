@@ -1,10 +1,58 @@
 [
-  { "id": "eco-warrior",   "name": "Eco Warrior",    "icon": "🌍", "desc": "Complete 10 actions",    "threshold": 10  },
-  { "id": "food-hero",     "name": "Food Hero",       "icon": "🍽️", "desc": "Donate 5 food items",   "threshold": 5   },
-  { "id": "quiz-master",   "name": "Quiz Master",     "icon": "🧠", "desc": "Score 90%+ on quiz",    "threshold": 90  },
-  { "id": "recycling-champ","name": "Recycling Champ","icon": "♻️", "desc": "Recycle 20 items",      "threshold": 20  },
-  { "id": "tree-planter",  "name": "Tree Planter",    "icon": "🌳", "desc": "Earn 500+ points",      "threshold": 500 },
-  { "id": "green-star",    "name": "Green Star",      "icon": "⭐", "desc": "Reach #1 leaderboard", "threshold": 1   },
-  { "id": "compost-king",  "name": "Compost King",    "icon": "🌱", "desc": "Compost 15 items",      "threshold": 15  },
-  { "id": "zero-waste",    "name": "Zero Waste Hero", "icon": "🚫", "desc": "30-day streak",         "threshold": 30  }
+  {
+    "id": "eco-warrior",
+    "name": "Eco Warrior",
+    "icon": "globe",
+    "desc": "Complete 10 actions",
+    "threshold": 10
+  },
+  {
+    "id": "food-hero",
+    "name": "Food Hero",
+    "icon": "utensils",
+    "desc": "Donate 5 food items",
+    "threshold": 5
+  },
+  {
+    "id": "quiz-master",
+    "name": "Quiz Master",
+    "icon": "brain",
+    "desc": "Score 90%+ on quiz",
+    "threshold": 90
+  },
+  {
+    "id": "recycling-champ",
+    "name": "Recycling Champ",
+    "icon": "recycle",
+    "desc": "Recycle 20 items",
+    "threshold": 20
+  },
+  {
+    "id": "tree-planter",
+    "name": "Tree Planter",
+    "icon": "tree",
+    "desc": "Earn 500+ points",
+    "threshold": 500
+  },
+  {
+    "id": "green-star",
+    "name": "Green Star",
+    "icon": "star",
+    "desc": "Reach #1 leaderboard",
+    "threshold": 1
+  },
+  {
+    "id": "compost-king",
+    "name": "Compost King",
+    "icon": "sprout",
+    "desc": "Compost 15 items",
+    "threshold": 15
+  },
+  {
+    "id": "zero-waste",
+    "name": "Zero Waste Hero",
+    "icon": "ban",
+    "desc": "30-day streak",
+    "threshold": 30
+  }
 ]

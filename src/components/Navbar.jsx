@@ -1,13 +1,14 @@
+import Icon from './Icon';
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 
 const NAV_LINKS = [
-  { id: 'home',      emoji: '🏠', label: 'Home'    },
-  { id: 'recycling', emoji: '♻️', label: 'Recycle'  },
-  { id: 'share',     emoji: '🤝', label: 'Share'    },
-  { id: 'learn',     emoji: '📚', label: 'Learn'    },
-  { id: 'map',       emoji: '🗺️', label: 'Map'      },
-  { id: 'profile',   emoji: '👤', label: 'Profile'  },
+  { id: 'home',      emoji: 'home', label: 'Home'    },
+  { id: 'recycling', emoji: 'recycle', label: 'Recycle'  },
+  { id: 'share',     emoji: 'handshake', label: 'Share'    },
+  { id: 'learn',     emoji: 'book', label: 'Learn'    },
+  { id: 'map',       emoji: 'map', label: 'Map'      },
+  { id: 'profile',   emoji: 'user', label: 'Profile'  },
 ];
 
 export default function Navbar() {
@@ -35,7 +36,7 @@ export default function Navbar() {
             onClick={() => navigate('home')}
             aria-label="Green Hive Home"
           >
-            <div className="top-brand-icon" aria-hidden="true">🌿</div>
+            <div className="top-brand-icon" aria-hidden="true"><Icon name="leaf" /></div>
             <span className="top-brand-name">Green Hive</span>
           </button>
 
@@ -48,7 +49,7 @@ export default function Navbar() {
                 onClick={() => navigate(l.id)}
                 aria-current={page === l.id ? 'page' : undefined}
               >
-                {l.emoji} {l.label}
+                <Icon name={l.emoji} className="nav-icon" /> {l.label}
               </button>
             ))}
           </nav>
@@ -57,7 +58,7 @@ export default function Navbar() {
           <div className="top-header-actions">
             {/* Points pill */}
             <div className="pts-pill" title="Your eco-points" aria-label={`${user.points} eco points`}>
-              <span aria-hidden="true">🌿</span>
+              <span aria-hidden="true"><Icon name="leaf" /></span>
               <span className="pts-pill-value">{user.points}</span>
               <span className="pts-pill-label">pts</span>
             </div>
@@ -69,7 +70,7 @@ export default function Navbar() {
               aria-label={`Messages${unreadTotal > 0 ? ` — ${unreadTotal} unread` : ''}`}
               id="messages-nav-btn"
             >
-              💬
+              <Icon name="message" />
               {unreadTotal > 0 && (
                 <span className="msg-badge" aria-hidden="true">
                   {unreadTotal > 9 ? '9+' : unreadTotal}
@@ -84,7 +85,7 @@ export default function Navbar() {
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
               id="theme-toggle-btn"
             >
-              {theme === 'light' ? '🌙' : '☀️'}
+              <Icon name={theme === 'light' ? 'moon' : 'sun'} />
             </button>
           </div>
         </div>
@@ -105,7 +106,7 @@ export default function Navbar() {
             aria-current={page === l.id ? 'page' : undefined}
             id={`nav-tab-${l.id}`}
           >
-            <span className="bottom-tab-icon" aria-hidden="true">{l.emoji}</span>
+            <span className="bottom-tab-icon" aria-hidden="true"><Icon name={l.emoji} /></span>
             <span className="bottom-tab-label">{l.label}</span>
             {page === l.id && <span className="bottom-tab-indicator" aria-hidden="true" />}
           </button>

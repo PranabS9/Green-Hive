@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -16,10 +17,10 @@ L.Icon.Default.mergeOptions({
 
 // ── Org category config ───────────────────────────────────────────────────────
 const ORG_CATEGORIES = {
-  ngo:       { label: 'NGO',            color: '#2E7D32', bg: 'rgba(46,125,50,0.15)',   emoji: '🌿', chipClass: 'map-chip-ngo'       },
+  ngo:       { label: 'NGO',            color: '#2E7D32', bg: 'rgba(46,125,50,0.15)',   emoji: 'leaf', chipClass: 'map-chip-ngo'       },
   govt:      { label: 'Govt. Agency',   color: '#0277BD', bg: 'rgba(2,119,189,0.15)',   emoji: '🏛️', chipClass: 'map-chip-govt'      },
   municipal: { label: 'Municipal Corp.',color: '#FDD835', bg: 'rgba(253,216,53,0.15)',  emoji: '🏙️', chipClass: 'map-chip-municipal' },
-  community: { label: 'Community',      color: '#E8652A', bg: 'rgba(232,101,42,0.15)',  emoji: '🤝', chipClass: 'map-chip-community' },
+  community: { label: 'Community',      color: '#E8652A', bg: 'rgba(232,101,42,0.15)',  emoji: 'handshake', chipClass: 'map-chip-community' },
 };
 
 // ── AQI severity — uses existing palette tokens as inline values ──────────────
@@ -62,7 +63,7 @@ const recyclingIcon = L.divIcon({
     border:2px solid #fff;
     box-shadow:0 2px 8px rgba(0,0,0,0.25);
     font-size:17px;
-  ">♻️</div>`,
+  "><Icon name="recycle" /></div>`,
   iconSize: [32, 32],
   iconAnchor: [16, 16],
   popupAnchor: [0, -18],
@@ -107,8 +108,7 @@ async function fetchOverpassRecycling(lat, lon, radiusKm) {
     lat: el.lat,
     lon: el.lon,
     name: el.tags?.name || 'Recycling Point',
-    note: el.tags?.['recycling:plastic'] === 'yes' ? '🧴 Plastic' :
-          el.tags?.['recycling:paper']   === 'yes' ? '📄 Paper' : '♻️ Mixed',
+    note: el.tags?.['recycling:plastic'] === 'yes' ? '🧴 Plastic' : el.tags?.['recycling:paper'] === 'yes' ? <><Icon name="box" /> Paper</> : <><Icon name="recycle" /> Mixed</>,
     source: 'OpenStreetMap / Overpass API',
   }));
 }
@@ -188,7 +188,7 @@ export default function MapPage() {
       {/* Banner */}
       <div className="page-banner" role="banner">
         <div className="container">
-          <h1>🗺️ Eco Map — India</h1>
+          <h1><Icon name="map" /> Eco Map — India</h1>
           <p>Find NGOs, govt agencies, recycling centres, community drives, and air quality data across India.</p>
         </div>
       </div>
@@ -265,7 +265,7 @@ export default function MapPage() {
             {osmError && <p style={{ color: 'var(--reward)', fontSize: '0.82rem', marginTop: '0.5rem' }}>{osmError}</p>}
             {osmPins.length > 0 && !osmLoading && (
               <p style={{ color: 'var(--primary)', fontSize: '0.82rem', marginTop: '0.25rem' }}>
-                ♻️ {osmPins.length} recycling point{osmPins.length !== 1 ? 's' : ''} found via OpenStreetMap
+                <Icon name="recycle" /> {osmPins.length} recycling point{osmPins.length !== 1 ? 's' : ''} found via OpenStreetMap
               </p>
             )}
           </div>
@@ -282,7 +282,7 @@ export default function MapPage() {
                     onClick={() => toggleOrgType(key)}
                     aria-pressed={orgTypes.includes(key)}
                   >
-                    {cat.emoji} {cat.label}
+                    <Icon name={cat.emoji} /> {cat.label}
                   </button>
                 ))}
               </div>
@@ -303,7 +303,7 @@ export default function MapPage() {
                       aria-label={`Focus on ${org.name}`}
                     >
                       <span className="map-list-card-dot" style={{ background: cat.color }} aria-hidden="true" />
-                      <span className="map-list-card-icon" aria-hidden="true">{org.icon}</span>
+                      <span className="map-list-card-icon" aria-hidden="true"><Icon name={org.icon} /></span>
                       <div className="map-list-card-info">
                         <strong>{org.name}</strong>
                         <span>{org.city} · <span className="map-type-badge" style={{ color: cat.color }}>{cat.label}</span></span>
@@ -318,7 +318,7 @@ export default function MapPage() {
           {/* Drop-off filter */}
           {!showEnv && (
             <div className="map-filter-section">
-              <p className="map-filter-heading">♻️ Drop-off Hubs</p>
+              <p className="map-filter-heading"><Icon name="recycle" /> Drop-off Hubs</p>
               <div className="map-chip-row" style={{ overflowX: 'auto', paddingBottom: '0.25rem' }}>
                 {dropOffCategories.map(cat => (
                   <button
@@ -453,11 +453,11 @@ export default function MapPage() {
                   <Popup maxWidth={300}>
                     <div className="map-popup-card">
                       <div className="map-popup-header" style={{ borderColor: cat.color }}>
-                        <span className="map-popup-icon">{org.icon}</span>
+                        <span className="map-popup-icon"><Icon name={org.icon} /></span>
                         <div>
                           <h4 className="map-popup-title">{org.name}</h4>
                           <span className="map-popup-type" style={{ color: cat.color, background: cat.bg }}>
-                            {cat.emoji} {cat.label}
+                            <Icon name={cat.emoji} /> {cat.label}
                           </span>
                         </div>
                       </div>
@@ -487,7 +487,7 @@ export default function MapPage() {
                 <Popup maxWidth={260}>
                   <div className="map-popup-card">
                     <div className="map-popup-header" style={{ borderColor: 'var(--primary)' }}>
-                      <span className="map-popup-icon">♻️</span>
+                      <span className="map-popup-icon"><Icon name="recycle" /></span>
                       <div>
                         <h4 className="map-popup-title">{loc.name}</h4>
                         <span className="map-popup-type" style={{ color: 'var(--primary)', background: 'rgba(46,125,50,0.1)' }}>

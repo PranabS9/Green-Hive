@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useEffect, useRef, useState } from 'react';
 
 /**
@@ -145,7 +146,7 @@ export default function TreeHero({ points = 0, justLogged = false }) {
               style={{ userSelect: 'none' }}
               aria-hidden="true"
             >
-              ♻️
+              <Icon name="recycle" />
             </text>
           </g>
 
@@ -195,7 +196,7 @@ export default function TreeHero({ points = 0, justLogged = false }) {
  */
 function spawnLeafParticles(container) {
   if (!container) return;
-  ['🍃', '🌿', '🍀', '🌱', '🍃', '🌿'].forEach((leaf, i) => {
+  [<><Icon name="leaf" /> 🍃', ' </>, <><Icon name="sprout" /> 🍀', ' </>, <><Icon name="leaf" /> 🍃', ' </>].forEach((leaf, i) => {
     const el = document.createElement('span');
     el.className = 'leaf-particle';
     el.textContent = leaf;

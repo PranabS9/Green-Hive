@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useApp } from '../context/AppContext';
 
@@ -23,7 +24,7 @@ const CATEGORIES = [
   {
     id: 'paper',
     label: 'Paper & Cardboard',
-    icon: '📄',
+    icon: 'box',
     color: '#1E88E5',
     bgColor: 'rgba(30,136,229,0.08)',
     summary: 'The most widely recycled material — flatten, keep dry, and keep it clean.',
@@ -49,7 +50,7 @@ const CATEGORIES = [
   {
     id: 'plastic',
     label: 'Plastics',
-    icon: '🧴',
+    icon: 'package',
     color: '#D81B60',
     bgColor: 'rgba(216,27,96,0.07)',
     summary: 'Check the number in the triangle — only #1 and #2 are accepted at most kerbsides.',
@@ -73,7 +74,7 @@ const CATEGORIES = [
   {
     id: 'glass',
     label: 'Glass',
-    icon: '🍾',
+    icon: 'flask-conical',
     color: '#7B1FA2',
     bgColor: 'rgba(123,31,162,0.07)',
     summary: 'Infinitely recyclable without quality loss — rinse, lid off, and never break it.',
@@ -96,7 +97,7 @@ const CATEGORIES = [
   {
     id: 'metal',
     label: 'Metals',
-    icon: '🥫',
+    icon: 'database',
     color: '#546E7A',
     bgColor: 'rgba(84,110,122,0.08)',
     summary: 'Aluminium and steel cans are highly valuable — crush them to save bin space.',
@@ -120,7 +121,7 @@ const CATEGORIES = [
   {
     id: 'organic',
     label: 'Organic / Compost',
-    icon: '🌱',
+    icon: 'sprout',
     color: '#795548',
     bgColor: 'rgba(121,85,72,0.08)',
     summary: 'Kitchen and garden waste that becomes rich fertiliser — layer wet and dry.',
@@ -146,7 +147,7 @@ const CATEGORIES = [
   {
     id: 'ewaste',
     label: 'E-Waste',
-    icon: '📱',
+    icon: 'truck',
     color: '#F9A825',
     bgColor: 'rgba(249,168,37,0.08)',
     summary: 'Never bin electronics — toxic materials leach into soil and water.',
@@ -308,7 +309,7 @@ export default function SortingGuide() {
               onClick={() => setActiveFilter(cat.id)}
               aria-pressed={activeFilter === cat.id}
             >
-              {cat.icon} {cat.label.split(' ')[0]}
+              <Icon name={cat.icon} /> {cat.label.split(' ')[0]}
             </button>
           ))}
         </div>
@@ -336,7 +337,7 @@ export default function SortingGuide() {
               {/* Colour accent bar on left */}
               <span className="guide-tile-accent" aria-hidden="true" />
 
-              <span className="guide-tile-icon" aria-hidden="true">{cat.icon}</span>
+              <span className="guide-tile-icon" aria-hidden="true"><Icon name={cat.icon} /></span>
 
               <span className="guide-tile-text">
                 <span className="guide-tile-label">{cat.label}</span>
@@ -354,7 +355,7 @@ export default function SortingGuide() {
 
       {/* Context note */}
       <div className="alert alert-success" style={{ marginTop: '1.5rem' }}>
-        <span aria-hidden="true">🌿</span>
+        <span aria-hidden="true"><Icon name="leaf" /></span>
         <span>
           <strong>Local facilities may vary.</strong> Check with your campus or municipal recycling centre for specific guidelines.
         </span>
@@ -384,7 +385,7 @@ export default function SortingGuide() {
             {/* ── Sheet header ── */}
             <header className="guide-sheet-header" style={{ '--cat-color': category.color }}>
               <div className="guide-sheet-title-row">
-                <span className="guide-sheet-icon" aria-hidden="true">{category.icon}</span>
+                <span className="guide-sheet-icon" aria-hidden="true"><Icon name={category.icon} /></span>
                 <div>
                   <h2 className="guide-sheet-title">{category.label}</h2>
                   <p className="guide-sheet-summary">{category.summary}</p>
@@ -407,7 +408,7 @@ export default function SortingGuide() {
               {/* Pro Tip */}
               <section className="guide-sheet-section" aria-label="Pro tip">
                 <div className="guide-sheet-tip-block">
-                  <span className="guide-tip-icon" aria-hidden="true">💡</span>
+                  <span className="guide-tip-icon" aria-hidden="true"><Icon name="lightbulb" /></span>
                   <p className="guide-tip-text">
                     {category.id === 'paper'   && 'Flatten all cardboard before putting it out — it doubles how much fits in a bin.'}
                     {category.id === 'plastic'  && 'Check the number inside the triangle. Numbers 1 and 2 are most widely accepted at kerbside.'}
@@ -459,7 +460,7 @@ export default function SortingGuide() {
               {/* Did You Know */}
               <section className="guide-sheet-section guide-dyk" aria-label="Did you know">
                 <p className="guide-dyk-label">
-                  <span aria-hidden="true">🌍</span> Did You Know?
+                  <span aria-hidden="true"><Icon name="globe" /></span> Did You Know?
                 </p>
                 <p className="guide-dyk-text">{category.didYouKnow}</p>
               </section>

@@ -2,7 +2,7 @@
   {
     "id": "paper",
     "label": "Paper",
-    "emoji": "📄",
+    "emoji": "box",
     "color": "#42A5F5",
     "qrUrl": "https://cpcb.nic.in/solid-waste-management/",
     "sourceLabel": "CPCB — SWM Rules",
@@ -47,7 +47,7 @@
   {
     "id": "plastic",
     "label": "Plastic",
-    "emoji": "🧴",
+    "emoji": "package",
     "color": "#FDD835",
     "qrUrl": "https://eprplastic.cpcb.gov.in",
     "sourceLabel": "CPCB EPR Portal",
@@ -92,7 +92,7 @@
   {
     "id": "ewaste",
     "label": "E-Waste",
-    "emoji": "📱",
+    "emoji": "truck",
     "color": "#2E7D32",
     "qrUrl": "https://karosambhav.com",
     "sourceLabel": "Karo Sambhav",
@@ -137,7 +137,7 @@
   {
     "id": "glass",
     "label": "Glass",
-    "emoji": "🍶",
+    "emoji": "flask-conical",
     "color": "#66BB6A",
     "qrUrl": "https://moef.gov.in",
     "sourceLabel": "MoEFCC",
@@ -175,7 +175,7 @@
   {
     "id": "metal",
     "label": "Metal",
-    "emoji": "🔩",
+    "emoji": "settings",
     "color": "#8D6E63",
     "qrUrl": "https://cpcb.nic.in",
     "sourceLabel": "CPCB",
@@ -213,7 +213,7 @@
   {
     "id": "organic",
     "label": "Organic Waste",
-    "emoji": "🌱",
+    "emoji": "sprout",
     "color": "#2E7D32",
     "qrUrl": "https://moef.gov.in/en/rules-regulations/solid-waste-management-rules-2016/",
     "sourceLabel": "MoEFCC SWM Rules",

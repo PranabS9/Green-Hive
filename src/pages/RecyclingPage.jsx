@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import SortingGuide from '../components/SortingGuide';
@@ -20,7 +21,7 @@ export default function RecyclingPage() {
       {/* Banner */}
       <div className="page-banner" role="banner">
         <div className="container">
-          <h1>♻️ Recycling Guide</h1>
+          <h1><Icon name="recycle" /> Recycling Guide</h1>
           <p>Learn what goes where — sort smarter, recycle better, impact bigger.</p>
         </div>
       </div>
@@ -31,7 +32,7 @@ export default function RecyclingPage() {
           <div className="tabs" role="tablist" aria-label="Recycling sections">
             {[
               { id: 'guide', label: '📋 Sorting Guide' },
-              { id: 'tips',  label: '💡 Eco Tips'      },
+              { id: 'tips',  label: <><Icon name="lightbulb" />  Eco Tips</>      },
             ].map(t => (
               <button
                 key={t.id}
@@ -68,7 +69,7 @@ export default function RecyclingPage() {
           {activeTab === 'tips' && (
             <div id="recycling-panel-tips" role="tabpanel" aria-labelledby="recycling-tab-tips">
               <div className="section-header" style={{ marginBottom: '2rem' }}>
-                <h2>💡 Top Eco <span className="text-gradient">Tips</span></h2>
+                <h2><Icon name="lightbulb" /> Top Eco <span className="text-gradient">Tips</span></h2>
                 <p>Small daily habits that add up to enormous environmental savings.</p>
               </div>
 
@@ -93,7 +94,7 @@ export default function RecyclingPage() {
                 padding: '2rem',
                 textAlign: 'center',
               }}>
-                <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }} aria-hidden="true">🌍</div>
+                <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }} aria-hidden="true"><Icon name="globe" /></div>
                 <h3 style={{ marginBottom: '0.5rem' }}>Did You Know?</h3>
                 <p style={{ maxWidth: '600px', margin: '0 auto', fontSize: '1.05rem' }}>
                   Recycling one aluminium can saves enough energy to run a TV for <strong>3 hours</strong>.{' '}

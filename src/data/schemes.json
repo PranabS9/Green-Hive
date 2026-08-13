@@ -7,7 +7,7 @@
     "description": "The Central Pollution Control Board's EPR portal mandates producers, importers, and brand owners of plastic packaging to register and meet collection targets. You can track registered producers and file grievances here.",
     "forWho": "Producers, importers, brand owners & consumers wanting to verify EPR compliance.",
     "sourceUrl": "https://eprplastic.cpcb.gov.in",
-    "icon": "🔄"
+    "icon": "refresh-cw"
   },
   {
     "id": "MOEFCC_SWM_01",
@@ -17,7 +17,7 @@
     "description": "The Ministry of Environment, Forest and Climate Change notified the SWM Rules 2016 under the Environment (Protection) Act. These rules mandate source segregation into Wet (green bin), Dry (blue bin), and Hazardous (red bin) waste at the household level.",
     "forWho": "All households, institutions, bulk generators, and local bodies across India.",
     "sourceUrl": "https://moef.gov.in/en/rules-regulations/solid-waste-management-rules-2016/",
-    "icon": "🗑️"
+    "icon": "trash-2"
   },
   {
     "id": "KARO_SAMBHAV_01",
@@ -27,7 +27,7 @@
     "description": "Karo Sambhav is India's largest producer responsibility organisation for e-waste (E-Waste Management Rules, 2022). It runs free doorstep pickup and drop-off camps across 500+ cities for old electronics — phones, laptops, TVs, and more.",
     "forWho": "Households, corporates, schools, and institutions wanting to responsibly dispose of e-waste.",
     "sourceUrl": "https://karosambhav.com",
-    "icon": "📱"
+    "icon": "truck"
   },
   {
     "id": "ATTERO_01",
@@ -37,6 +37,6 @@
     "description": "Attero is India's largest certified e-waste and lithium-ion battery recycler, authorised by CPCB. They recover over 99% of metals from electronic waste through hydrometallurgical processes, and offer free doorstep pickup for large quantities.",
     "forWho": "Individuals with old electronics, and corporates with bulk e-waste.",
     "sourceUrl": "https://attero.in",
-    "icon": "⚡"
+    "icon": "zap"
   }
 ]

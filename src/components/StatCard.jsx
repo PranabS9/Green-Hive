@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import Icon from './Icon';
 
 /**
  * StatCard — glassmorphic stat card with count-up animation.
@@ -89,7 +90,9 @@ export default function StatCard({ icon, label, value = 0, unit = '', index = 0,
       style={{ '--card-index': index, ...style }}
       aria-label={`${label}: ${value}${unit ? ' ' + unit : ''}`}
     >
-      <span className="stat-card-icon" aria-hidden="true">{icon}</span>
+      <span className="stat-card-icon" aria-hidden="true">
+        {typeof icon === 'string' ? <Icon name={icon} /> : icon}
+      </span>
       <div className="stat-card-body">
         <div className={`stat-card-value${accent ? ' accent' : ''}`}>
           {/* DOM manipulation target — textContent set via rAF */}

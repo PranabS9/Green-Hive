@@ -2,7 +2,7 @@
   {
     "id": 1,
     "name": "Dal Makhani",
-    "emoji": "🍛",
+    "emoji": "utensils-crossed",
     "quantity": "4 servings",
     "location": "Block A Mess",
     "postedBy": "Priya Sharma",
@@ -30,7 +30,7 @@
   {
     "id": 3,
     "name": "Banana Bunch",
-    "emoji": "🍌",
+    "emoji": "leaf",
     "quantity": "6 bananas",
     "location": "Block B Room 112",
     "postedBy": "Sneha Patel",
@@ -44,7 +44,7 @@
   {
     "id": 4,
     "name": "Curd",
-    "emoji": "🥛",
+    "emoji": "glass-water",
     "quantity": "500 ml",
     "location": "Block D Room 305",
     "postedBy": "Rahul Verma",

@@ -2696,7 +2696,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
 
 .top-icon-btn:hover {
   background: rgba(46,125,50,0.1);
-  transform: rotate(20deg);
   border-color: var(--border);
 }
 

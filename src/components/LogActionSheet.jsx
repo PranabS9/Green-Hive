@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 /**
@@ -15,32 +16,32 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
  */
 
 const LOG_ACTIONS = [
-  { id: 'recycling', label: 'Log Recycling',   icon: '♻️', color: '#2E7D32', successMsg: 'Recycling logged' },
-  { id: 'food',      label: 'Share a Meal',     icon: '🍽️', color: '#42A5F5', successMsg: 'Meal shared'     },
-  { id: 'other',     label: 'Log Other Action', icon: '🌿', color: '#8D6E63', successMsg: 'Action logged'   },
+  { id: 'recycling', label: 'Log Recycling',   icon: 'recycle', color: '#2E7D32', successMsg: 'Recycling logged' },
+  { id: 'food',      label: 'Share a Meal',     icon: 'utensils', color: '#42A5F5', successMsg: 'Meal shared'     },
+  { id: 'other',     label: 'Log Other Action', icon: 'leaf', color: '#8D6E63', successMsg: 'Action logged'   },
 ];
 
 // Shared category data (same colors as guide — consistent system)
 const RECYCLE_CATEGORIES = [
-  { id: 'paper',   label: 'Paper',   icon: '📄', color: '#42A5F5' },
-  { id: 'plastic', label: 'Plastic', icon: '🧴', color: '#E91E63' },
-  { id: 'glass',   label: 'Glass',   icon: '🍾', color: '#9C27B0' },
-  { id: 'metal',   label: 'Metal',   icon: '🥫', color: '#607D8B' },
-  { id: 'organic', label: 'Organic', icon: '🌱', color: '#8D6E63' },
-  { id: 'ewaste',  label: 'E-Waste', icon: '📱', color: '#F9A825' },
+  { id: 'paper',   label: 'Paper',   icon: 'box', color: '#42A5F5' },
+  { id: 'plastic', label: 'Plastic', icon: 'package', color: '#E91E63' },
+  { id: 'glass',   label: 'Glass',   icon: 'flask-conical', color: '#9C27B0' },
+  { id: 'metal',   label: 'Metal',   icon: 'database', color: '#607D8B' },
+  { id: 'organic', label: 'Organic', icon: 'sprout', color: '#8D6E63' },
+  { id: 'ewaste',  label: 'E-Waste', icon: 'truck', color: '#F9A825' },
 ];
 
 const FOOD_CATEGORIES = [
-  { id: 'cooked',    label: 'Cooked',    icon: '🍛', color: '#E65100' },
-  { id: 'packaged',  label: 'Packaged',  icon: '📦', color: '#0277BD' },
-  { id: 'raw',       label: 'Raw',       icon: '🥕', color: '#388E3C' },
-  { id: 'dairy',     label: 'Dairy',     icon: '🥛', color: '#795548' },
+  { id: 'cooked',    label: 'Cooked',    icon: 'utensils-crossed', color: '#E65100' },
+  { id: 'packaged',  label: 'Packaged',  icon: 'package', color: '#0277BD' },
+  { id: 'raw',       label: 'Raw',       icon: 'carrot', color: '#388E3C' },
+  { id: 'dairy',     label: 'Dairy',     icon: 'glass-water', color: '#795548' },
 ];
 
 const OTHER_CATEGORIES = [
-  { id: 'walk',     label: 'Walked/Cycled', icon: '🚲', color: '#2E7D32' },
-  { id: 'reusable', label: 'Used Reusable', icon: '🛍️', color: '#0277BD' },
-  { id: 'saved',    label: 'Saved Water',   icon: '💧', color: '#0097A7' },
+  { id: 'walk',     label: 'Walked/Cycled', icon: 'zap', color: '#2E7D32' },
+  { id: 'reusable', label: 'Used Reusable', icon: 'shopping-bag', color: '#0277BD' },
+  { id: 'saved',    label: 'Saved Water',   icon: 'droplet', color: '#0097A7' },
 ];
 
 const CATEGORIES_MAP = {
@@ -132,7 +133,7 @@ export default function LogActionSheet({ onLogged, streak = 0 }) {
               aria-label={act.label}
               tabIndex={fabOpen ? 0 : -1}
             >
-              <span className="fab-menu-item-icon" aria-hidden="true">{act.icon}</span>
+              <span className="fab-menu-item-icon" aria-hidden="true"><Icon name={act.icon} /></span>
               {act.label}
             </button>
           ))}
@@ -179,7 +180,7 @@ export default function LogActionSheet({ onLogged, streak = 0 }) {
                     {/* Streak indicator — --reward accent, only shows if streak > 0 */}
                     {streak > 0 && (
                       <span className="streak-badge" aria-label={`${streak}-day streak`}>
-                        🔥 {streak}-day streak
+                        <Icon name="flame" /> {streak}-day streak
                       </span>
                     )}
                     <button
@@ -206,7 +207,7 @@ export default function LogActionSheet({ onLogged, streak = 0 }) {
                         onClick={() => setSelectedCat(cat.id)}
                         aria-pressed={selectedCat === cat.id}
                       >
-                        <span aria-hidden="true">{cat.icon}</span>
+                        <span aria-hidden="true"><Icon name={cat.icon} /></span>
                         {cat.label}
                       </button>
                     ))}

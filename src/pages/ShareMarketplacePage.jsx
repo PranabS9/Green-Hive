@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import initialListings from '../data/shareListings.json';
@@ -6,8 +7,8 @@ const CATEGORIES = ['All', 'Clothes', 'Shoes', 'Other'];
 const CONDITIONS = ['New', 'Good', 'Worn'];
 
 const CONDITION_COLORS = {
-  New:  { cls: 'badge-green', label: '✨ New' },
-  Good: { cls: 'badge-sky',   label: '👍 Good' },
+  New:  { cls: 'badge-green', label: <><Icon name="zap" />  New</> },
+  Good: { cls: 'badge-sky',   label: <><Icon name="check" />  Good</> },
   Worn: { cls: 'badge-earth', label: '🔄 Worn' },
 };
 
@@ -36,7 +37,7 @@ function ItemDetailSheet({ item, onClose, onMessage }) {
         <div className="share-detail-hero">
           {item.photo
             ? <img src={item.photo} alt={item.title} className="share-detail-img" />
-            : <span className="share-detail-emoji">{item.emoji}</span>
+            : <span className="share-detail-emoji"><Icon name={item.emoji} /></span>
           }
         </div>
 
@@ -51,7 +52,7 @@ function ItemDetailSheet({ item, onClose, onMessage }) {
           </p>
 
           <div className="share-detail-meta-row">
-            <span>👤 <strong>{item.postedBy}</strong></span>
+            <span><Icon name="user" /> <strong>{item.postedBy}</strong></span>
             <span>📍 {item.pickup}</span>
             <span>⏱ {timeAgo(item.postedAt)}</span>
             {item.distance && <span>🛤️ {item.distance}</span>}
@@ -62,7 +63,7 @@ function ItemDetailSheet({ item, onClose, onMessage }) {
             id={`message-poster-btn-${item.id}`}
             onClick={() => onMessage(item)}
           >
-            💬 Message {item.postedBy.split(' ')[0]}
+            <Icon name="message" /> Message {item.postedBy.split(' ')[0]}
           </button>
         </div>
       </div>
@@ -107,7 +108,7 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
 
   return (
     <div className="form-section" style={{ marginBottom: '2rem', animation: 'fadeInUp 0.35s ease' }}>
-      <h3 style={{ marginBottom: '1.5rem' }}>🤝 Post an Item to Share</h3>
+      <h3 style={{ marginBottom: '1.5rem' }}><Icon name="handshake" /> Post an Item to Share</h3>
       <form onSubmit={handleSubmit} id="share-item-form">
         <div className="grid-2" style={{ gap: '1rem' }}>
           <div className="form-group" style={{ gridColumn: '1 / -1' }}>
@@ -262,7 +263,7 @@ export default function ShareMarketplacePage() {
   const handleMessagePoster = (item) => {
     openThread(item);
     setSelectedItem(null);
-    addToast('💬', 'Thread opened!', `Chat with ${item.postedBy.split(' ')[0]} about "${item.title}"`);
+    addToast('message', 'Thread opened!', `Chat with ${item.postedBy.split(' ')[0]} about "${item.title}"`);
     navigate('messages');
   };
 
@@ -271,7 +272,7 @@ export default function ShareMarketplacePage() {
       {/* Banner */}
       <div className="page-banner">
         <div className="container">
-          <h1>🤝 Share &amp; Give</h1>
+          <h1><Icon name="handshake" /> Share &amp; Give</h1>
           <p>Give preloved clothes, shoes, and items a second life — post or browse to connect with neighbours.</p>
         </div>
       </div>
@@ -308,7 +309,7 @@ export default function ShareMarketplacePage() {
           {/* Success alert */}
           {formSuccess && (
             <div className="alert alert-success" style={{ marginBottom: '1.5rem', animation: 'fadeInUp 0.3s ease' }}>
-              <span>🎉</span>
+              <span><Icon name="award" /></span>
               <span><strong>Item posted!</strong> You earned +20 pts for sharing.</span>
             </div>
           )}
@@ -325,7 +326,7 @@ export default function ShareMarketplacePage() {
           {/* Item grid */}
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-muted)' }}>
-              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🤝</div>
+              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="handshake" /></div>
               <h3>No items in this category</h3>
               <p>Be the first to post here!</p>
             </div>
@@ -348,7 +349,7 @@ export default function ShareMarketplacePage() {
                     <div className="share-card-img-wrap">
                       {item.photo
                         ? <img src={item.photo} alt={item.title} className="share-card-img" />
-                        : <span className="share-card-emoji">{item.emoji}</span>
+                        : <span className="share-card-emoji"><Icon name={item.emoji} /></span>
                       }
                       <span className={`share-card-cond-badge badge-tag ${cond.cls}`}>
                         {cond.label}
@@ -361,7 +362,7 @@ export default function ShareMarketplacePage() {
                       </div>
                       <h3 className="share-card-title">{item.title}</h3>
                       <div className="share-card-meta">
-                        <span>👤 {item.postedBy}</span>
+                        <span><Icon name="user" /> {item.postedBy}</span>
                         {item.distance && <span>🛤️ {item.distance}</span>}
                         <span>📍 {item.pickup}</span>
                       </div>
@@ -375,7 +376,7 @@ export default function ShareMarketplacePage() {
           {/* Impact note */}
           <div style={{ textAlign: 'center', marginTop: '3rem', padding: '2rem', background: 'var(--bg-card)', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-card)' }}>
             <p style={{ fontSize: '1rem' }}>
-              🌱 <strong>{listings.length} items listed</strong> for sharing in your community
+              <Icon name="sprout" /> <strong>{listings.length} items listed</strong> for sharing in your community
               <br />
               <span style={{ fontSize: '0.85rem', marginTop: '0.4rem', display: 'block' }}>
                 Every item shared = less fast fashion waste + 20 pts for you 💚

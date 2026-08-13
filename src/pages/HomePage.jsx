@@ -1,10 +1,11 @@
+import Icon from '../components/Icon';
 import React from 'react';
 import { useApp } from '../context/AppContext';
 
 // ── Youth insight data cards ─────────────────────────────────────────────────
 const YOUTH_INSIGHTS = [
   {
-    icon: '♻️',
+    icon: 'recycle',
     stat: '19%',
     insight: 'Only 1 in 5 Indian urban youth recycle consistently.',
     source: 'TERI Youth & Sustainability Survey, 2023 (Illustrative)',
@@ -15,7 +16,7 @@ const YOUTH_INSIGHTS = [
     bg: 'rgba(46,125,50,0.08)',
   },
   {
-    icon: '🤝',
+    icon: 'handshake',
     stat: '40%',
     insight: '40% of textile waste in India comes from discarded student wardrobes.',
     source: 'Ellen MacArthur Foundation / NITI Aayog, 2022 (Illustrative)',
@@ -26,7 +27,7 @@ const YOUTH_INSIGHTS = [
     bg: 'rgba(66,165,245,0.08)',
   },
   {
-    icon: '🌍',
+    icon: 'globe',
     stat: '68%',
     insight: '68% of youth feel disconnected from local environmental action.',
     source: 'YouthKiAwaz Community Survey, 2023 (Illustrative)',
@@ -37,7 +38,7 @@ const YOUTH_INSIGHTS = [
     bg: 'rgba(141,110,99,0.08)',
   },
   {
-    icon: '📱',
+    icon: 'truck',
     stat: '+21%',
     insight: 'E-waste from youth electronics grew 21% year-on-year in India.',
     source: 'UN Global E-Waste Monitor, 2024 (Illustrative)',
@@ -50,11 +51,11 @@ const YOUTH_INSIGHTS = [
 ];
 
 const WHY_GH = [
-  { icon: '🏆', title: 'Gamified points & streaks',        desc: 'Earn eco-points and climb the leaderboard for every green action.' },
-  { icon: '🗺️', title: 'Local org & drop-off map',         desc: 'Find NGOs, municipal drives, and recycling hubs near you — all on one India-wide map.' },
-  { icon: '🤝', title: 'Community item sharing',           desc: 'Give preloved clothes, books, and electronics a second life in minutes.' },
-  { icon: '🎓', title: 'Bite-sized learning + quizzes',    desc: 'Daily eco-facts, sorting guides, and a scheme scanner to keep you informed.' },
-  { icon: '📊', title: 'Real personal impact tracking',    desc: 'See exactly how much CO₂, water, and waste you have saved — updated live.' },
+  { icon: 'trophy', title: 'Gamified points & streaks',        desc: 'Earn eco-points and climb the leaderboard for every green action.' },
+  { icon: 'map', title: 'Local org & drop-off map',         desc: 'Find NGOs, municipal drives, and recycling hubs near you — all on one India-wide map.' },
+  { icon: 'handshake', title: 'Community item sharing',           desc: 'Give preloved clothes, books, and electronics a second life in minutes.' },
+  { icon: 'book', title: 'Bite-sized learning + quizzes',    desc: 'Daily eco-facts, sorting guides, and a scheme scanner to keep you informed.' },
+  { icon: 'globe', title: 'Real personal impact tracking',    desc: 'See exactly how much CO₂, water, and waste you have saved — updated live.' },
 ];
 
 export default function HomePage() {
@@ -97,7 +98,7 @@ export default function HomePage() {
         </div>
 
         <div className="home-hero-content">
-          <p className="home-hero-eyebrow">Together We Create Change 🌿</p>
+          <p className="home-hero-eyebrow">Together We Create Change <Icon name="leaf" /></p>
           <h1 className="home-hero-headline">
             Your campus. <span className="home-hero-accent">Your planet.</span><br />
             Your action starts here.
@@ -107,10 +108,10 @@ export default function HomePage() {
           </p>
           <div className="home-hero-ctas">
             <button className="btn btn-primary home-hero-btn-primary" onClick={() => navigate('recycling')}>
-              ♻️ Start Recycling
+              <Icon name="recycle" /> Start Recycling
             </button>
             <button className="btn home-hero-btn-ghost" onClick={() => navigate('map')}>
-              🗺️ Explore the Map
+              <Icon name="map" /> Explore the Map
             </button>
           </div>
         </div>
@@ -129,7 +130,7 @@ export default function HomePage() {
             {YOUTH_INSIGHTS.map(item => (
               <div key={item.stat} className="insight-card card" style={{ '--insight-color': item.color, '--insight-bg': item.bg }}>
                 <div className="insight-icon-wrap" style={{ background: item.bg }} aria-hidden="true">
-                  <span className="insight-icon">{item.icon}</span>
+                  <span className="insight-icon"><Icon name={item.icon} /></span>
                 </div>
                 <div className="insight-stat" style={{ color: item.color }}>{item.stat}</div>
                 <p className="insight-text">{item.insight}</p>
@@ -153,7 +154,7 @@ export default function HomePage() {
             {YOUTH_INSIGHTS.map(item => (
               <div key={item.feature} className="helps-card card" onClick={() => navigate(item.feature)} role="button" tabIndex={0} onKeyDown={e => e.key === 'Enter' && navigate(item.feature)}>
                 <div className="helps-card-top" style={{ background: item.bg }}>
-                  <span className="helps-icon" aria-hidden="true">{item.icon}</span>
+                  <span className="helps-icon" aria-hidden="true"><Icon name={item.icon} /></span>
                   <span className="helps-chip" style={{ color: item.color, background: item.bg, border: `1px solid ${item.color}` }}>
                     {item.featureLabel}
                   </span>
@@ -181,7 +182,7 @@ export default function HomePage() {
             {WHY_GH.map((item, i) => (
               <div key={i} className="why-gh-row card">
                 <div className="why-gh-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
-                <div className="why-gh-icon" aria-hidden="true">{item.icon}</div>
+                <div className="why-gh-icon" aria-hidden="true"><Icon name={item.icon} /></div>
                 <div className="why-gh-body">
                   <h3 className="why-gh-title">{item.title}</h3>
                   <p className="why-gh-desc">{item.desc}</p>
@@ -198,10 +199,10 @@ export default function HomePage() {
           <p className="home-cta-eyebrow">Ready to act?</p>
           <p className="home-cta-title">Every small action counts. Start yours today.</p>
           <div className="home-cta-btns">
-            <button id="cta-recycle-btn" className="btn btn-primary" onClick={() => navigate('recycling')}>♻️ Recycle</button>
-            <button id="cta-share-btn"   className="btn btn-ghost-white" onClick={() => navigate('share')}>🤝 Share Items</button>
-            <button id="cta-learn-btn"   className="btn btn-ghost-white" onClick={() => navigate('learn')}>📚 Learn</button>
-            <button id="cta-map-btn"     className="btn btn-ghost-white" onClick={() => navigate('map')}>🗺️ Map</button>
+            <button id="cta-recycle-btn" className="btn btn-primary" onClick={() => navigate('recycling')}><Icon name="recycle" /> Recycle</button>
+            <button id="cta-share-btn"   className="btn btn-ghost-white" onClick={() => navigate('share')}><Icon name="handshake" /> Share Items</button>
+            <button id="cta-learn-btn"   className="btn btn-ghost-white" onClick={() => navigate('learn')}><Icon name="book" /> Learn</button>
+            <button id="cta-map-btn"     className="btn btn-ghost-white" onClick={() => navigate('map')}><Icon name="map" /> Map</button>
           </div>
         </div>
       </section>

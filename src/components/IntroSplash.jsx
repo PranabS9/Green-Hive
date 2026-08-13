@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useEffect, useState, useCallback } from 'react';
 
 /**
@@ -5,7 +6,7 @@ import React, { useEffect, useState, useCallback } from 'react';
  *
  * Sequence:
  *   0.00–0.50s  Glow ring expands behind mascot
- *   0.00–0.60s  🌿 mascot grows from 0.3× + slight unfurl rotate
+ *   0.00–0.60s  <Icon name="leaf" /> mascot grows from 0.3× + slight unfurl rotate
  *   0.20–0.80s  6 leaf particles drift outward (amber + green)
  *   0.50–1.00s  "Green Hive" wordmark slides up + fades in
  *   0.90–1.20s  Amber underline sweeps left→right
@@ -18,11 +19,11 @@ import React, { useEffect, useState, useCallback } from 'react';
 
 const PARTICLES = [
   { angle: 30,  dist: 90,  size: 22, emoji: '🍃', delay: 0.2,  color: 'var(--accent)'  },
-  { angle: 80,  dist: 110, size: 18, emoji: '🌿', delay: 0.25, color: 'var(--primary)' },
-  { angle: 140, dist: 95,  size: 20, emoji: '✨', delay: 0.3,  color: 'var(--yellow)'  },
-  { angle: 200, dist: 105, size: 16, emoji: '🍃', delay: 0.22, color: 'var(--accent)'  },
-  { angle: 270, dist: 100, size: 19, emoji: '✨', delay: 0.28, color: 'var(--yellow)'  },
-  { angle: 330, dist: 88,  size: 17, emoji: '🌿', delay: 0.18, color: 'var(--primary)' },
+  { angle: 80,  dist: 110, size: 18, emoji: 'leaf', delay: 0.25, color: 'var(--primary)' },
+  { angle: 140, dist: 95,  size: 20, emoji: 'zap', delay: 0.3,  color: 'var(--yellow)'  },
+  { angle: 210, dist: 120, size: 24, emoji: 'recycle', delay: 0.4,  color: 'var(--sky)'     },
+  { angle: 270, dist: 100, size: 19, emoji: 'zap', delay: 0.28, color: 'var(--yellow)'  },
+  { angle: 330, dist: 88,  size: 17, emoji: 'leaf', delay: 0.18, color: 'var(--primary)' },
 ];
 
 export default function IntroSplash({ onDone }) {
@@ -69,14 +70,14 @@ export default function IntroSplash({ onDone }) {
             }}
             aria-hidden="true"
           >
-            {p.emoji}
+            <Icon name={p.emoji} />
           </span>
         );
       })}
 
       <div className="intro-splash-content">
         {/* Mascot leaf — unfurls */}
-        <div className="intro-leaf" aria-hidden="true">🌿</div>
+        <div className="intro-leaf" aria-hidden="true"><Icon name="leaf" /></div>
 
         {/* Wordmark — slides up */}
         <div className={`intro-wordmark ${phase === 'words' || phase === 'out' ? 'intro-wordmark--visible' : ''}`}>

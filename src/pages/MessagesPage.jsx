@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useApp } from '../context/AppContext';
 
@@ -45,7 +46,7 @@ function ThreadList({ threads, onSelect }) {
   if (threads.length === 0) {
     return (
       <div className="msg-empty-state">
-        <div className="msg-empty-icon">💬</div>
+        <div className="msg-empty-icon"><Icon name="message" /></div>
         <h3>No conversations yet</h3>
         <p>Tap <strong>"Message [poster]"</strong> on any item in the Share tab to start chatting.</p>
       </div>
@@ -372,7 +373,7 @@ export default function MessagesPage() {
       <div className="page-banner">
         <div className="container">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <h1 style={{ marginBottom: 0 }}>💬 Messages</h1>
+            <h1 style={{ marginBottom: 0 }}><Icon name="message" /> Messages</h1>
             {unreadTotal > 0 && (
               <span className="inbox-unread-pill" aria-label={`${unreadTotal} unread`}>
                 {unreadTotal} new
@@ -405,7 +406,7 @@ export default function MessagesPage() {
 
           {threads.length > 0 && (
             <p className="inbox-footer-hint">
-              💡 Tap a conversation to continue chatting • Replies are simulated for demo
+              <Icon name="lightbulb" /> Tap a conversation to continue chatting • Replies are simulated for demo
             </p>
           )}
         </div>

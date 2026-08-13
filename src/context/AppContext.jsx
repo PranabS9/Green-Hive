@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import leaderboardData from '../data/leaderboard.json';
 import badgesData from '../data/badges.json';
@@ -163,7 +164,7 @@ export function AppProvider({ children }) {
   // Award points
   const awardPoints = useCallback((amount, reason) => {
     setUser(prev => ({ ...prev, points: prev.points + amount }));
-    addToast('🌿', `+${amount} pts`, reason);
+    addToast('leaf', `+${amount} pts`, reason);
   }, [addToast]);
 
   /**
@@ -188,7 +189,7 @@ export function AppProvider({ children }) {
     setUser(prev => {
       const updated = updateStreak(prev);
       if (updated._streakNewRecord) {
-        setTimeout(() => addToast('🔥', `${updated.streak}-day streak!`, 'Keep the momentum going!'), 800);
+        setTimeout(() => addToast('flame', `${updated.streak}-day streak!`, 'Keep the momentum going!'), 800);
       }
       const { _streakNewRecord, ...clean } = updated;
       return { ...clean, recycled: clean.recycled + 1 };

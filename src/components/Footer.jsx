@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React from 'react';
 import { useApp } from '../context/AppContext';
 
@@ -11,13 +12,13 @@ export default function Footer() {
           {/* Brand */}
           <div className="footer-brand">
             <div className="nav-brand" style={{ marginBottom: '1rem' }}>
-              <div className="nav-brand-icon">🌿</div>
+              <div className="nav-brand-icon"><Icon name="leaf" /></div>
               <span style={{ color: '#fff', WebkitTextFillColor: '#fff' }}>Green Hive</span>
             </div>
             <p>Together We Create Change. Empowering students and communities to reduce waste, share food, and build a greener tomorrow.</p>
             <div className="footer-social" style={{ marginTop: '1.25rem' }}>
-              {['🐦','📸','💼','▶️'].map((icon, i) => (
-                <button key={i} className="social-btn" aria-label={`Social link ${i+1}`}>{icon}</button>
+              {[<><Icon name="camera" /> 🐦',' </>,'💼','▶️'].map((icon, i) => (
+                <button key={i} className="social-btn" aria-label={`Social link ${i+1}`}><Icon name={icon} /></button>
               ))}
             </div>
           </div>

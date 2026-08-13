@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import jsQR from 'jsqr';
@@ -71,7 +72,7 @@ function QuizComponent({ onComplete }) {
             {history.map(({ q, selected, wasCorrect }, i) => (
               <div key={i} style={{ border: `2px solid ${wasCorrect ? '#4caf50' : '#ef5350'}`, borderRadius: 'var(--radius-lg)', padding: '1rem 1.25rem', background: wasCorrect ? 'rgba(76,175,80,0.05)' : 'rgba(239,83,80,0.05)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem' }}>
-                  <span>{wasCorrect ? '✅' : '❌'}</span>
+                  <span>{wasCorrect ? <Icon name="check" /> : <Icon name="x" />}</span>
                   <span style={{ fontWeight: 700, fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Q{i + 1} · {q.category}</span>
                 </div>
                 <p style={{ fontWeight: 600, marginBottom: '0.75rem', fontSize: '0.95rem' }}>{q.question}</p>
@@ -90,7 +91,7 @@ function QuizComponent({ onComplete }) {
                     </div>
                   );
                 })}
-                <p style={{ fontSize: '0.83rem', color: 'var(--text-muted)', marginTop: '0.6rem', fontStyle: 'italic' }}>💡 {q.explanation}</p>
+                <p style={{ fontSize: '0.83rem', color: 'var(--text-muted)', marginTop: '0.6rem', fontStyle: 'italic' }}><Icon name="lightbulb" /> {q.explanation}</p>
               </div>
             ))}
           </div>
@@ -106,14 +107,14 @@ function QuizComponent({ onComplete }) {
             <span style={{ fontSize: '1.6rem', fontWeight: 800, color: pctScore >= 80 ? '#4caf50' : pctScore >= 60 ? '#ff9800' : '#ef5350' }}>{pctScore}%</span>
           </div>
           <h2 style={{ marginBottom: '0.4rem' }}>
-            {pctScore >= 80 ? '🎉 Excellent!' : pctScore >= 60 ? '👍 Good Job!' : '📖 Keep Learning!'}
+            {pctScore >= 80 ? <><Icon name="award" />  Excellent!</> : pctScore >= 60 ? <><Icon name="check" />  Good Job!</> : <><Icon name="book" />  Keep Learning!</>}
           </h2>
           <p style={{ color: 'var(--text-muted)', marginBottom: '1rem' }}>
             You scored <strong style={{ color: 'var(--primary)' }}>{finalScore}/{totalPts} points</strong>
           </p>
           <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
             <span style={{ background: 'rgba(76,175,80,0.12)', color: '#2e7d32', borderRadius: 'var(--radius-full)', padding: '0.3rem 0.85rem', fontSize: '0.82rem', fontWeight: 600 }}>✅ {history.filter(h => h.wasCorrect).length} correct</span>
-            <span style={{ background: 'rgba(239,83,80,0.12)', color: '#c62828', borderRadius: 'var(--radius-full)', padding: '0.3rem 0.85rem', fontSize: '0.82rem', fontWeight: 600 }}>❌ {history.filter(h => !h.wasCorrect).length} wrong</span>
+            <span style={{ background: 'rgba(239,83,80,0.12)', color: '#c62828', borderRadius: 'var(--radius-full)', padding: '0.3rem 0.85rem', fontSize: '0.82rem', fontWeight: 600 }}><Icon name="x" /> {history.filter(h => !h.wasCorrect).length} wrong</span>
           </div>
           {pctScore >= 90 && (
             <div className="alert alert-success" style={{ marginBottom: '1.25rem', justifyContent: 'center' }}>🏅 You unlocked the <strong>Quiz Master</strong> badge!</div>
@@ -121,7 +122,7 @@ function QuizComponent({ onComplete }) {
           <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button className="btn btn-primary" id="quiz-retry-btn" onClick={reset}>🔄 Try Again</button>
             <button className="btn btn-outline" id="quiz-review-btn" onClick={() => setShowReview(true)}>📋 Review Answers</button>
-            <button className="btn btn-outline" id="quiz-share-btn" onClick={() => addToast('🌿', 'Result shared!', `${pctScore}% on Green Hive Quiz!`)}>📤 Share</button>
+            <button className="btn btn-outline" id="quiz-share-btn" onClick={() => addToast('leaf', 'Result shared!', `${pctScore}% on Green Hive Quiz!`)}><Icon name="share" /> Share</button>
           </div>
         </div>
       </div>
@@ -166,7 +167,7 @@ function QuizComponent({ onComplete }) {
         <div className={`quiz-feedback ${selected === q.correct ? 'feedback-correct' : 'feedback-wrong'}`} style={{ marginTop: '1rem' }}>
           {selected === q.correct
             ? <><strong>✅ Correct!</strong> {q.explanation}</>
-            : <><strong>❌ Wrong.</strong> Correct answer: <strong>"{q.options[q.correct]}"</strong><br /><span style={{ opacity: 0.9 }}>💡 {q.explanation}</span></>
+            : <><strong><Icon name="x" /> Wrong.</strong> Correct answer: <strong>"{q.options[q.correct]}"</strong><br /><span style={{ opacity: 0.9 }}><Icon name="lightbulb" /> {q.explanation}</span></>
           }
         </div>
       )}
@@ -188,10 +189,10 @@ function QuizComponent({ onComplete }) {
    WASTE SORTING GAME — highlights correct bin on wrong pick
    ───────────────────────────────────────────────────────────── */
 const GAME_BINS = [
-  { id: 'recycling', label: 'Recycle',   icon: '♻️',  color: 'bin-green',  accepts: ['recycling'] },
-  { id: 'organic',   label: 'Compost',   icon: '🌱',  color: 'bin-earth',  accepts: ['organic']   },
-  { id: 'hazardous', label: 'Hazardous', icon: '⚠️',  color: 'bin-yellow', accepts: ['hazardous'] },
-  { id: 'general',   label: 'General',   icon: '🗑️', color: 'bin-black',  accepts: ['general']   },
+  { id: 'recycling', label: 'Recycle',   icon: 'recycle',  color: 'bin-green',  accepts: ['recycling'] },
+  { id: 'organic',   label: 'Compost',   icon: 'sprout',  color: 'bin-earth',  accepts: ['organic']   },
+  { id: 'hazardous', label: 'Hazardous', icon: 'alert-triangle',  color: 'bin-yellow', accepts: ['hazardous'] },
+  { id: 'general',   label: 'General',   icon: 'trash-2', color: 'bin-black',  accepts: ['general']   },
 ];
 
 function shuffle(arr) {
@@ -240,7 +241,7 @@ function WasteGame() {
       const pts = newStreak >= 3 ? 15 : 10;
       setScore(s => s + pts);
       setCorrect(c => c + 1);
-      awardPoints(pts, newStreak >= 3 ? `🔥 Streak x${newStreak}! +${pts}` : `Correct sort! +${pts}`);
+      awardPoints(pts, newStreak >= 3 ? <><Icon name="flame" />  Streak x${newStreak}! +${pts}</> : `Correct sort! +${pts}`);
       setFeedback({ isCorrect: true, tip: current.tip, streak: newStreak, pts });
     } else {
       setFeedback({ isCorrect: false, correctBin, chosenBin: bin, tip: current.tip });
@@ -257,7 +258,7 @@ function WasteGame() {
     <div className="waste-game">
       <div className="game-score" role="status" aria-live="polite">
         <div className="game-score-item"><div className="value">{score}</div><div className="label">Points</div></div>
-        <div className="game-score-item"><div className="value">{streak}<span style={{ fontSize: '0.9rem' }}>🔥</span></div><div className="label">Streak</div></div>
+        <div className="game-score-item"><div className="value">{streak}<span style={{ fontSize: '0.9rem' }}><Icon name="flame" /></span></div><div className="label">Streak</div></div>
         <div className="game-score-item"><div className="value">{accuracy}%</div><div className="label">Accuracy</div></div>
         <div className="game-score-item"><div className="value">{total}</div><div className="label">Sorted</div></div>
       </div>
@@ -266,7 +267,7 @@ function WasteGame() {
         <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>Which bin does this belong in?</p>
 
         <div key={animKey} className="waste-item-display" aria-live="polite" style={{ animation: 'modalPopIn 0.35s cubic-bezier(0.175,0.885,0.32,1.275)' }}>
-          {current.emoji}
+          <Icon name={current.emoji} />
         </div>
         <div className="waste-item-name">{current.name}</div>
 
@@ -275,12 +276,12 @@ function WasteGame() {
             {feedback.isCorrect ? (
               <>
                 <strong>✅ Correct!</strong> {feedback.tip}
-                {feedback.streak >= 3 && <span style={{ display: 'block', marginTop: '0.2rem', fontWeight: 700, color: 'var(--primary)' }}>🔥 {feedback.streak}-streak! +{feedback.pts} pts</span>}
+                {feedback.streak >= 3 && <span style={{ display: 'block', marginTop: '0.2rem', fontWeight: 700, color: 'var(--primary)' }}><Icon name="flame" /> {feedback.streak}-streak! +{feedback.pts} pts</span>}
               </>
             ) : (
               <>
-                <strong>❌ Wrong!</strong> <strong>"{current.name}"</strong> goes in the <strong style={{ color: 'var(--primary)' }}>{feedback.correctBin?.label}</strong> bin, not {feedback.chosenBin?.label}.
-                <br /><span style={{ opacity: 0.9, fontSize: '0.85rem' }}>💡 {feedback.tip}</span>
+                <strong><Icon name="x" /> Wrong!</strong> <strong>"{current.name}"</strong> goes in the <strong style={{ color: 'var(--primary)' }}>{feedback.correctBin?.label}</strong> bin, not {feedback.chosenBin?.label}.
+                <br /><span style={{ opacity: 0.9, fontSize: '0.85rem' }}><Icon name="lightbulb" /> {feedback.tip}</span>
               </>
             )}
           </div>
@@ -298,7 +299,7 @@ function WasteGame() {
                 disabled={!!feedback}
                 aria-label={`${bin.label} bin`}
               >
-                <span className="bin-icon" aria-hidden="true">{bin.icon}</span>
+                <span className="bin-icon" aria-hidden="true"><Icon name={bin.icon} /></span>
                 <span className="bin-label">{bin.label}</span>
                 {isCorrectHighlight && <span style={{ display: 'block', fontSize: '0.65rem', fontWeight: 700, color: '#2e7d32', marginTop: '0.2rem' }}>← Correct!</span>}
               </button>
@@ -308,7 +309,7 @@ function WasteGame() {
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-        <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>3+ in a row = bonus points! 🔥</p>
+        <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>3+ in a row = bonus points! <Icon name="flame" /></p>
         <button className="btn btn-outline" style={{ padding: '0.35rem 0.9rem', fontSize: '0.82rem' }} onClick={resetGame}>🔄 Reset</button>
       </div>
     </div>
@@ -439,7 +440,7 @@ function RecyclingProcessModal({ material, onClose }) {
     <div className="modal-overlay process-modal-overlay" role="dialog" aria-modal="true" aria-label={`${material.label} recycling process`} onClick={e => e.target === e.currentTarget && onClose()}>
       <div className="process-modal">
         <div className="process-modal-header">
-          <span className="process-modal-emoji">{material.emoji}</span>
+          <span className="process-modal-emoji"><Icon name={material.emoji} /></span>
           <div>
             <h2 className="process-modal-title">{material.label} — Full Recycling Process</h2>
             <a href={material.qrUrl} target="_blank" rel="noreferrer" className="process-modal-src-link">📎 Source: {material.sourceLabel} ↗</a>
@@ -492,7 +493,7 @@ function SchemesBrowser() {
               <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(s.sourceUrl)}`} alt={`QR for ${s.title}`} style={{ width: '120px', height: '120px' }} loading="lazy" />
               <p style={{ fontSize: '0.75rem', color: '#666', marginTop: '0.5rem', fontWeight: 600 }}>Scan to open on another device</p>
             </div>
-            <div className="scheme-card-icon">{s.icon}</div>
+            <div className="scheme-card-icon"><Icon name={s.icon} /></div>
             <p className="scheme-card-fact">"{s.fact}"</p>
             <h4 className="scheme-card-title">{s.title}</h4>
             <p className="scheme-card-desc">{s.description}</p>
@@ -509,12 +510,12 @@ function SchemesBrowser() {
    DID YOU KNOW — flipcard facts with search
    ───────────────────────────────────────────────────────────── */
 const INDIA_FACTS = [
-  { icon: '🏭', fact: "India generates over 3.5 million tonnes of plastic waste annually — the CPCB EPR portal mandates producers to collect it back. Only ~30% is formally recycled.", source: 'CPCB EPR Portal, 2023', material: 'plastic',  region: '🇮🇳 India' },
-  { icon: '📱', fact: "India is the world's third-largest e-waste generator at 3.2 million MT/year. Karo Sambhav and Attero offer free authorised pickup across 500+ cities.",            source: 'Global E-Waste Monitor, 2024', material: 'ewaste',  region: '🇮🇳 India' },
-  { icon: '🌳', fact: "India lost 1.5 million hectares of tree cover between 2001–2023. The Green India Mission targets afforesting 5 million hectares by 2030.",                       source: 'Global Forest Watch / MoEFCC', material: 'paper',   region: '🇮🇳 India' },
-  { icon: '🗑️', fact: "India generates 62 million tonnes of municipal solid waste per year. SWM Rules 2016 mandate wet-dry-hazardous segregation at source in every household.",     source: 'MoEFCC SWM Rules, 2022', material: 'organic', region: '🇮🇳 India' },
-  { icon: '⚡', fact: "Recycled aluminium uses 95% less energy than smelting bauxite. India's aluminium recycling rate has grown to ~40% — highest among base metals.",              source: 'CPCB / Aluminium Association of India', material: 'metal',   region: '🇮🇳 India' },
-  { icon: '🍶', fact: "India produces 4 million tonnes of glass annually; recycled glass (cullet) melts at lower temperatures, saving 25% energy per tonne produced.",               source: 'Indian Glass Forum, 2023', material: 'glass',   region: '🇮🇳 India' },
+  { icon: 'factory', fact: "India generates over 3.5 million tonnes of plastic waste annually — the CPCB EPR portal mandates producers to collect it back. Only ~30% is formally recycled.", source: 'CPCB EPR Portal, 2023', material: 'plastic',  region: '🇮🇳 India' },
+  { icon: 'truck', fact: "India is the world's third-largest e-waste generator at 3.2 million MT/year. Karo Sambhav and Attero offer free authorised pickup across 500+ cities.",            source: 'Global E-Waste Monitor, 2024', material: 'ewaste',  region: '🇮🇳 India' },
+  { icon: 'tree', fact: "India lost 1.5 million hectares of tree cover between 2001–2023. The Green India Mission targets afforesting 5 million hectares by 2030.",                       source: 'Global Forest Watch / MoEFCC', material: 'paper',   region: '🇮🇳 India' },
+  { icon: 'trash-2', fact: "India generates 62 million tonnes of municipal solid waste per year. SWM Rules 2016 mandate wet-dry-hazardous segregation at source in every household.",     source: 'MoEFCC SWM Rules, 2022', material: 'organic', region: '🇮🇳 India' },
+  { icon: 'zap', fact: "Recycled aluminium uses 95% less energy than smelting bauxite. India's aluminium recycling rate has grown to ~40% — highest among base metals.",              source: 'CPCB / Aluminium Association of India', material: 'metal',   region: '🇮🇳 India' },
+  { icon: 'flask-conical', fact: "India produces 4 million tonnes of glass annually; recycled glass (cullet) melts at lower temperatures, saving 25% energy per tonne produced.",               source: 'Indian Glass Forum, 2023', material: 'glass',   region: '🇮🇳 India' },
 ];
 
 function FactsSection({ onOpenProcess }) {
@@ -523,7 +524,7 @@ function FactsSection({ onOpenProcess }) {
 
   const allFacts = [
     ...INDIA_FACTS,
-    ...factsData.map(f => ({ ...f, material: null, region: '🌍 Global' })),
+    ...factsData.map(f => ({ ...f, material: null, region: 'Global' })),
   ];
 
   const filtered = search
@@ -571,11 +572,13 @@ function FactsSection({ onOpenProcess }) {
               {/* Front */}
               <div className="fact-flipcard-front card" style={{ padding: '1.75rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-                  <span style={{ fontSize: '2.2rem' }}>{item.icon}</span>
-                  <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: 'var(--radius-full)', background: item.region?.includes('India') ? 'rgba(255,153,0,0.12)' : 'rgba(33,150,243,0.1)', color: item.region?.includes('India') ? '#e65100' : '#1565c0' }}>{item.region}</span>
+                  <span style={{ fontSize: '2.2rem' }}><Icon name={item.icon} /></span>
+                  <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: 'var(--radius-full)', background: item.region?.includes('India') ? 'rgba(255,153,0,0.12)' : 'rgba(33,150,243,0.1)', color: item.region?.includes('India') ? '#e65100' : '#1565c0' }}>
+                    {item.region === 'Global' ? <><Icon name="globe" /> Global</> : item.region}
+                  </span>
                 </div>
                 <p style={{ fontSize: '0.9rem', lineHeight: '1.65', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>{item.fact}</p>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: '0.75rem' }}>📚 {item.source}</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: '0.75rem' }}><Icon name="book" /> {item.source}</div>
                 <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--primary)' }}>
                   {item.material ? '🔍 Tap to see full process →' : '🔄 Tap to flip for source →'}
                 </div>
@@ -583,7 +586,7 @@ function FactsSection({ onOpenProcess }) {
               {/* Back (global facts only) */}
               {!item.material && (
                 <div className="fact-flipcard-back card" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-                  <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>📚</div>
+                  <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}><Icon name="book" /></div>
                   <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>Source</p>
                   <p style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '1rem' }}>{item.source}</p>
                   <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>Click again to flip back</p>
@@ -613,7 +616,7 @@ export default function LearnPage() {
     <main id="main-content">
       <div className="page-banner">
         <div className="container">
-          <h1>📚 Eco Learning Hub</h1>
+          <h1><Icon name="book" /> Eco Learning Hub</h1>
           <p>Test your knowledge, play the sorting game, and explore fascinating eco facts.</p>
         </div>
       </div>
@@ -622,9 +625,9 @@ export default function LearnPage() {
         <div className="container" style={{ display: 'flex', justifyContent: 'center' }}>
           <div className="tabs" role="tablist" aria-label="Learning sections">
             {[
-              { id: 'quiz',  label: '🧠 Eco Quiz'    },
-              { id: 'game',  label: '🎮 Sorting Game' },
-              { id: 'facts', label: '🌍 Did You Know' },
+              { id: 'quiz',  label: <><Icon name="brain" />  Eco Quiz</>    },
+              { id: 'game',  label: <><Icon name="gamepad2" />  Sorting Game</> },
+              { id: 'facts', label: <><Icon name="globe" />  Did You Know</> },
             ].map(t => (
               <button key={t.id} role="tab" id={`learn-tab-${t.id}`} className={`tab-btn${activeTab === t.id ? ' active' : ''}`} onClick={() => setActiveTab(t.id)} aria-selected={activeTab === t.id} aria-controls={`learn-panel-${t.id}`}>
                 {t.label}
@@ -641,7 +644,7 @@ export default function LearnPage() {
             <div id="learn-panel-quiz" role="tabpanel" aria-labelledby="learn-tab-quiz">
               <div className="section-header" style={{ marginBottom: '2rem' }}>
                 <div className="badge">{quizQuestions.length} Questions</div>
-                <h2>🧠 Eco <span className="text-gradient">Quiz</span></h2>
+                <h2><Icon name="brain" /> Eco <span className="text-gradient">Quiz</span></h2>
                 <p>Test your sustainability knowledge. Wrong answers reveal the correct one instantly!</p>
               </div>
               <QuizComponent onComplete={() => {}} />
@@ -663,7 +666,7 @@ export default function LearnPage() {
             <div id="learn-panel-facts" role="tabpanel" aria-labelledby="learn-tab-facts">
               <div className="section-header" style={{ marginBottom: '2rem' }}>
                 <div className="badge">Eye-Opening</div>
-                <h2>🌍 Did You <span className="text-gradient">Know?</span></h2>
+                <h2><Icon name="globe" /> Did You <span className="text-gradient">Know?</span></h2>
                 <p>Search all facts, flip global cards for sources, and tap 🇮🇳 India cards to see the full recycling process.</p>
               </div>
               <FactsSection onOpenProcess={openProcessModal} />

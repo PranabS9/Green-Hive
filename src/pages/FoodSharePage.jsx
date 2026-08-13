@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import initialListings from '../data/foodListings.json';
@@ -32,7 +33,7 @@ export default function FoodSharePage() {
   });
   const [formSuccess, setFormSuccess] = useState(false);
 
-  const EMOJIS = ['🍛','🍞','🍌','🥛','🍜','🍚','🥗','🍱','🍎','🥘'];
+  const EMOJIS = [<><Icon name="sprout" /> 🍛','🍞','🍌','🥛','🍜','🍚','🥗','🍱',' </>,'🥘'];
 
   const filtered = filter === 'All' ? listings : listings.filter(l => l.category === filter);
 
@@ -41,7 +42,7 @@ export default function FoodSharePage() {
     setClaimedIds(prev => [...prev, id]);
     claimMeal(); // decrements mealsAvailable in context
     awardPoints(15, 'Food item claimed – great save!');
-    addToast('🍽️', 'Food Claimed!', 'Thank you for reducing waste.');
+    addToast('utensils', 'Food Claimed!', 'Thank you for reducing waste.');
   };
 
   const handleSubmit = (e) => {
@@ -78,7 +79,7 @@ export default function FoodSharePage() {
       {/* Banner */}
       <div className="page-banner">
         <div className="container">
-          <h1>🍽️ Food Share Board</h1>
+          <h1><Icon name="utensils" /> Food Share Board</h1>
           <p>Post surplus food or claim from neighbours — every meal saved fights waste.</p>
         </div>
       </div>
@@ -114,7 +115,7 @@ export default function FoodSharePage() {
           {/* Success alert */}
           {formSuccess && (
             <div className="alert alert-success" style={{ marginBottom: '1.5rem', animation: 'fadeInUp 0.3s ease' }}>
-              <span>🎉</span>
+              <span><Icon name="award" /></span>
               <span><strong>Listing posted!</strong> You earned +20 pts for sharing food.</span>
             </div>
           )}
@@ -225,7 +226,7 @@ export default function FoodSharePage() {
           {/* Listings */}
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-muted)' }}>
-              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🍽️</div>
+              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="utensils" /></div>
               <h3>No listings in this category</h3>
               <p>Be the first to post food here!</p>
             </div>
@@ -245,13 +246,13 @@ export default function FoodSharePage() {
                           style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }}
                         />
                       ) : (
-                        <span style={{ fontSize: '4.5rem' }}>{item.emoji}</span>
+                        <span style={{ fontSize: '4.5rem' }}><Icon name={item.emoji} /></span>
                       )}
                     </div>
                     <div className="food-card-body">
                       <h3>{item.name}</h3>
                       <div className="food-card-meta">
-                        <span>👤 {item.postedBy}</span>
+                        <span><Icon name="user" /> {item.postedBy}</span>
                         <span>📍 {item.location}</span>
                         <span>⏱ {timeAgo(item.postedAt)}</span>
                       </div>
@@ -289,7 +290,7 @@ export default function FoodSharePage() {
           {/* Impact note */}
           <div style={{ textAlign: 'center', marginTop: '3rem', padding: '2rem', background: 'var(--bg-card)', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-card)' }}>
             <p style={{ fontSize: '1rem' }}>
-              🌱 <strong>{listings.length} active listings</strong> · <strong>{claimedIds.length} items claimed</strong> by you this session
+              <Icon name="sprout" /> <strong>{listings.length} active listings</strong> · <strong>{claimedIds.length} items claimed</strong> by you this session
               <br />
               <span style={{ fontSize: '0.85rem', marginTop: '0.4rem', display: 'block' }}>
                 Every claimed meal = 15 pts for you + food saved from waste 💚

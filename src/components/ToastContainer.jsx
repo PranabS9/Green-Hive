@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
+import Icon from './Icon';
 
 export default function ToastContainer() {
   const { toasts, removeToast } = useApp();
@@ -16,7 +17,7 @@ export default function ToastContainer() {
           onClick={() => removeToast(t.id)}
           style={{ cursor: 'pointer' }}
         >
-          <span className="toast-icon" aria-hidden="true">{t.icon}</span>
+          <span className="toast-icon" aria-hidden="true"><Icon name={t.icon} /></span>
           <div className="toast-text">
             <strong>{t.title}</strong>
             <span>{t.message}</span>

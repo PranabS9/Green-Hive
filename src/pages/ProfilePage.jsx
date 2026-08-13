@@ -1,3 +1,4 @@
+import Icon from '../components/Icon';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import leaderboardData from '../data/leaderboard.json';
@@ -6,17 +7,17 @@ import badgesData from '../data/badges.json';
 const MEDAL = ['🥇', '🥈', '🥉'];
 
 const QUICK_ACTIONS = [
-  { icon: '♻️', label: 'Sort Waste',  color: '#2E7D32', bg: 'rgba(46,125,50,0.1)',  page: 'recycling' },
-  { icon: '🍽️', label: 'Share Food',  color: '#0277BD', bg: 'rgba(2,119,189,0.1)',  page: 'food'      },
-  { icon: '📚', label: 'Learn',        color: '#6A1B9A', bg: 'rgba(106,27,154,0.1)', page: 'learn'     },
-  { icon: '🗺️', label: 'Eco Map',     color: '#E8652A', bg: 'rgba(232,101,42,0.1)', page: 'map'       },
+  { icon: 'recycle', label: 'Sort Waste',  color: '#2E7D32', bg: 'rgba(46,125,50,0.1)',  page: 'recycling' },
+  { icon: 'utensils', label: 'Share Food',  color: '#0277BD', bg: 'rgba(2,119,189,0.1)',  page: 'food'      },
+  { icon: 'book', label: 'Learn',        color: '#6A1B9A', bg: 'rgba(106,27,154,0.1)', page: 'learn'     },
+  { icon: 'map', label: 'Eco Map',     color: '#E8652A', bg: 'rgba(232,101,42,0.1)', page: 'map'       },
 ];
 
 const IMPACT_STATS = [
-  { icon: '♻️', value: '2,431', label: 'Community Recycled', color: '#2E7D32' },
-  { icon: '🍽️', value: '384',   label: 'Meals Shared',       color: '#0277BD' },
-  { icon: '🌱', value: '127kg', label: 'CO₂ Saved',          color: '#558B2F' },
-  { icon: '🌳', value: '22',    label: 'Trees Equiv.',        color: '#33691E' },
+  { icon: 'recycle', value: '2,431', label: 'Community Recycled', color: '#2E7D32' },
+  { icon: 'utensils', value: '384',   label: 'Meals Shared',       color: '#0277BD' },
+  { icon: 'sprout', value: '127kg', label: 'CO₂ Saved',          color: '#558B2F' },
+  { icon: 'tree', value: '22',    label: 'Trees Equiv.',        color: '#33691E' },
 ];
 
 export default function ProfilePage() {
@@ -54,7 +55,7 @@ export default function ProfilePage() {
       {/* Banner */}
       <div className="page-banner">
         <div className="container">
-          <h1>👤 My Profile</h1>
+          <h1><Icon name="user" /> My Profile</h1>
           <p>Track your eco-impact, badges, and community standing.</p>
         </div>
       </div>
@@ -80,7 +81,7 @@ export default function ProfilePage() {
               background: 'linear-gradient(135deg,var(--primary),var(--accent))',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: '2.5rem', boxShadow: 'var(--shadow-green)', flexShrink: 0,
-            }} aria-hidden="true">🌿</div>
+            }} aria-hidden="true"><Icon name="leaf" /></div>
 
             {/* Info */}
             <div style={{ flex: 1 }}>
@@ -148,9 +149,9 @@ export default function ProfilePage() {
             <div className="tabs" role="tablist" aria-label="Profile sections">
               {[
                 { id: 'dashboard',   label: '📊 My Dashboard' },
-                { id: 'stats',       label: '🌍 Eco Stats'    },
+                { id: 'stats',       label: <><Icon name="globe" />  Eco Stats</>    },
                 { id: 'badges',      label: '🏅 Badges'       },
-                { id: 'leaderboard', label: '🏆 Leaderboard'  },
+                { id: 'leaderboard', label: <><Icon name="trophy" />  Leaderboard</>  },
               ].map(t => (
                 <button
                   key={t.id}
@@ -174,7 +175,7 @@ export default function ProfilePage() {
               <div className="profile-impact-strip">
                 {IMPACT_STATS.map(s => (
                   <div key={s.label} className="impact-stat">
-                    <span className="impact-stat-icon" aria-hidden="true">{s.icon}</span>
+                    <span className="impact-stat-icon" aria-hidden="true"><Icon name={s.icon} /></span>
                     <span className="impact-stat-value" style={{ color: s.color }}>{s.value}</span>
                     <span className="impact-stat-label">{s.label}</span>
                   </div>
@@ -184,17 +185,17 @@ export default function ProfilePage() {
               {/* Personal stat row */}
               <div className="profile-personal-stats">
                 <div className="profile-stat-card">
-                  <span className="profile-stat-icon">⭐</span>
+                  <span className="profile-stat-icon"><Icon name="star" /></span>
                   <span className="profile-stat-num" id="stat-points">{user.points}</span>
                   <span className="profile-stat-label">Eco Points</span>
                 </div>
                 <div className="profile-stat-card">
-                  <span className="profile-stat-icon">♻️</span>
+                  <span className="profile-stat-icon"><Icon name="recycle" /></span>
                   <span className="profile-stat-num" id="stat-recycled">{user.recycled}</span>
                   <span className="profile-stat-label">Recycled</span>
                 </div>
                 <div className="profile-stat-card">
-                  <span className="profile-stat-icon">🔥</span>
+                  <span className="profile-stat-icon"><Icon name="flame" /></span>
                   <span className="profile-stat-num">{user.streak}</span>
                   <span className="profile-stat-label">Day Streak</span>
                 </div>
@@ -212,14 +213,14 @@ export default function ProfilePage() {
                     onClick={() => navigate(a.page)}
                     aria-label={a.label}
                   >
-                    <span className="qa-icon" aria-hidden="true">{a.icon}</span>
+                    <span className="qa-icon" aria-hidden="true"><Icon name={a.icon} /></span>
                     <span className="qa-label">{a.label}</span>
                   </button>
                 ))}
               </div>
 
               {/* Leaderboard preview */}
-              <h3 className="profile-section-title" style={{ marginTop: '2rem' }}>🏆 Top Eco Champions</h3>
+              <h3 className="profile-section-title" style={{ marginTop: '2rem' }}><Icon name="trophy" /> Top Eco Champions</h3>
               <div className="lb-cards">
                 {leaderboardData.slice(0, 3).map((u, i) => (
                   <div key={u.id} className={`lb-card lb-rank-${i + 1}`}>
@@ -248,7 +249,7 @@ export default function ProfilePage() {
               <div className="grid-2" style={{ gap: '2rem', alignItems: 'start' }}>
                 {/* Eco progress */}
                 <div className="card" style={{ padding: '2rem' }}>
-                  <h3 style={{ marginBottom: '1.5rem' }}>🌍 Eco Progress</h3>
+                  <h3 style={{ marginBottom: '1.5rem' }}><Icon name="globe" /> Eco Progress</h3>
 
                   {/* Circular gauge (CSS) */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', flexWrap: 'wrap' }}>
@@ -278,7 +279,7 @@ export default function ProfilePage() {
                       <p style={{ marginBottom: '0.5rem', fontWeight: 600 }}>Goal: 500 eco-points</p>
                       <p style={{ fontSize: '0.9rem' }}>{user.points} / 500 points earned</p>
                       <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>
-                        {Math.max(0, 500 - user.points)} more to unlock Tree Planter badge 🌳
+                        {Math.max(0, 500 - user.points)} more to unlock Tree Planter badge <Icon name="tree" />
                       </p>
                     </div>
                   </div>
@@ -286,13 +287,13 @@ export default function ProfilePage() {
                   {/* Stat grid */}
                   <div className="eco-stats-grid" style={{ marginTop: '1.5rem' }}>
                     {[
-                      { icon: '♻️', value: user.recycled, label: 'Items Recycled'    },
-                      { icon: '🍽️', value: user.donated,  label: 'Meals Shared'      },
-                      { icon: '🧠', value: `${user.quizScore}%`, label: 'Best Quiz Score' },
-                      { icon: '🔥', value: user.streak,    label: 'Day Streak'        },
+                      { icon: 'recycle', value: user.recycled, label: 'Items Recycled'    },
+                      { icon: 'utensils', value: user.donated,  label: 'Meals Shared'      },
+                      { icon: 'brain', value: `${user.quizScore}%`, label: 'Best Quiz Score' },
+                      { icon: 'flame', value: user.streak,    label: 'Day Streak'        },
                     ].map(s => (
                       <div key={s.label} className="eco-stat">
-                        <div className="eco-icon" aria-hidden="true">{s.icon}</div>
+                        <div className="eco-icon" aria-hidden="true"><Icon name={s.icon} /></div>
                         <div className="eco-value">{s.value}</div>
                         <div className="eco-label">{s.label}</div>
                       </div>
@@ -302,7 +303,7 @@ export default function ProfilePage() {
 
                 {/* Impact breakdown */}
                 <div className="card" style={{ padding: '2rem' }}>
-                  <h3 style={{ marginBottom: '1.5rem' }}>🌱 Environmental Impact</h3>
+                  <h3 style={{ marginBottom: '1.5rem' }}><Icon name="sprout" /> Environmental Impact</h3>
                   {[
                     { label: 'CO₂ Saved',     value: `${(user.recycled * 0.8 + user.donated * 0.5).toFixed(1)} kg`, bar: Math.min(100, user.recycled * 2),    color: 'var(--primary)' },
                     { label: 'Water Conserved',value: `${(user.recycled * 45).toFixed(0)} L`,                       bar: Math.min(100, user.recycled * 2.5),  color: 'var(--sky)' },
@@ -352,7 +353,7 @@ export default function ProfilePage() {
                       role="listitem"
                       aria-label={`${badge.name} badge: ${unlocked ? 'Unlocked' : 'Locked - ' + badge.desc}`}
                     >
-                      <div className="badge-icon" aria-hidden="true">{badge.icon}</div>
+                      <div className="badge-icon" aria-hidden="true"><Icon name={badge.icon} /></div>
                       <div className="badge-name">{badge.name}</div>
                       <div className="badge-desc">{unlocked ? '✓ Unlocked' : badge.desc}</div>
                     </div>
@@ -373,13 +374,13 @@ export default function ProfilePage() {
           {activeTab === 'leaderboard' && (
             <div id="profile-panel-leaderboard" role="tabpanel" aria-labelledby="profile-tab-leaderboard">
               <div className="section-header" style={{ marginBottom: '2rem' }}>
-                <h2>🏆 Community <span className="text-gradient">Leaderboard</span></h2>
+                <h2><Icon name="trophy" /> Community <span className="text-gradient">Leaderboard</span></h2>
                 <p>Rankings updated in real-time based on eco-points earned.</p>
               </div>
 
               <div className="leaderboard" style={{ maxWidth: '700px', margin: '0 auto' }}>
                 <div className="leaderboard-header">
-                  <h3>🌿 Eco Champions</h3>
+                  <h3><Icon name="leaf" /> Eco Champions</h3>
                   <span style={{ fontSize: '0.8rem', opacity: 0.85 }}>{sorted.length} members</span>
                 </div>
 
@@ -395,7 +396,7 @@ export default function ProfilePage() {
                       <div className={`rank-badge ${i < 3 ? `rank-${i+1}` : 'rank-other'}`}>
                         {i < 3 ? MEDAL[i] : i + 1}
                       </div>
-                      <div className="rank-avatar" aria-hidden="true">{u.avatar || '🌿'}</div>
+                      <div className="rank-avatar" aria-hidden="true">{u.avatar ? <Icon name={u.avatar} /> : <Icon name="leaf" />}</div>
                       <div className="rank-info">
                         <div className="rank-name">
                           {u.name}

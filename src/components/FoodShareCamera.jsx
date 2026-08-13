@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 
 /**
@@ -160,7 +161,7 @@ export default function FoodShareCamera({ onPhotoReady }) {
                 className="btn btn-ghost btn-sm"
                 onClick={(e) => { e.stopPropagation(); startLiveCamera(); }}
               >
-                📸 Use Camera
+                <Icon name="camera" /> Use Camera
               </button>
             )}
           </div>
@@ -186,7 +187,7 @@ export default function FoodShareCamera({ onPhotoReady }) {
               className="btn btn-primary btn-sm"
               onClick={captureFrame}
             >
-              📸 Capture
+              <Icon name="camera" /> Capture
             </button>
             <button
               type="button"

@@ -11,7 +11,7 @@
     "avatar": "PS",
     "postedAt": "2026-08-07T10:30:00Z",
     "photo": null,
-    "emoji": "🧥"
+    "emoji": "shirt"
   },
   {
     "id": 1002,
@@ -25,7 +25,7 @@
     "avatar": "RM",
     "postedAt": "2026-08-07T09:00:00Z",
     "photo": null,
-    "emoji": "👟"
+    "emoji": "footprints"
   },
   {
     "id": 1003,
@@ -39,7 +39,7 @@
     "avatar": "AK",
     "postedAt": "2026-08-07T08:00:00Z",
     "photo": null,
-    "emoji": "💼"
+    "emoji": "briefcase"
   },
   {
     "id": 1004,
@@ -53,7 +53,7 @@
     "avatar": "ST",
     "postedAt": "2026-08-06T18:00:00Z",
     "photo": null,
-    "emoji": "👘"
+    "emoji": "shirt"
   },
   {
     "id": 1005,
@@ -67,7 +67,7 @@
     "avatar": "DP",
     "postedAt": "2026-08-06T14:00:00Z",
     "photo": null,
-    "emoji": "📚"
+    "emoji": "book"
   },
   {
     "id": 1006,
@@ -81,6 +81,6 @@
     "avatar": "AV",
     "postedAt": "2026-08-06T11:00:00Z",
     "photo": null,
-    "emoji": "🥾"
+    "emoji": "footprints"
   }
 ]
