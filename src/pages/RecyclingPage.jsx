@@ -31,7 +31,7 @@ export default function RecyclingPage() {
         <div className="container" style={{ display: 'flex', justifyContent: 'center' }}>
           <div className="tabs" role="tablist" aria-label="Recycling sections">
             {[
-              { id: 'guide', label: '📋 Sorting Guide' },
+              { id: 'guide', label: <><Icon name="file-text" /> Sorting Guide</> },
               { id: 'tips',  label: <><Icon name="lightbulb" />  Eco Tips</>      },
             ].map(t => (
               <button

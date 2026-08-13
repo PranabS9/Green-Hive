@@ -67,7 +67,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 Green Hive. Built with 💚 for a greener planet. Student Project – Front-End Engineering II.</p>
+          <p>© 2026 Green Hive. Built with <Icon name="heart" /> for a greener planet. Student Project – Front-End Engineering II.</p>
           <p>Motto: <em>"Together We Create Change."</em></p>
         </div>
       </div>

@@ -269,7 +269,7 @@ export default function FoodSharePage() {
                     </div>
                     <div className="food-card-footer">
                       <span className={`expiry-tag ${item.urgent && !expired ? 'expiry-urgent' : 'expiry-fresh'}`}>
-                        {expired ? '⚠️ Expired' : `⏰ ${timeLeft(item.expiresAt)}`}
+                        {expired ? '<Icon name="alert-triangle" /> Expired' : `<Icon name="clock" /> ${timeLeft(item.expiresAt)}`}
                       </span>
                       <button
                         id={`claim-btn-${item.id}`}
@@ -278,7 +278,7 @@ export default function FoodSharePage() {
                         disabled={claimed || expired}
                         aria-label={claimed ? 'Already claimed' : `Claim ${item.name}`}
                       >
-                        {claimed ? '✓ Claimed' : expired ? 'Expired' : '🙋 Claim'}
+                        {claimed ? '<><Icon name="check" size="0.9em" /> Claimed</>' : expired ? 'Expired' : '<Icon name="hand" /> Claim'}
                       </button>
                     </div>
                   </article>
@@ -293,7 +293,7 @@ export default function FoodSharePage() {
               <Icon name="sprout" /> <strong>{listings.length} active listings</strong> · <strong>{claimedIds.length} items claimed</strong> by you this session
               <br />
               <span style={{ fontSize: '0.85rem', marginTop: '0.4rem', display: 'block' }}>
-                Every claimed meal = 15 pts for you + food saved from waste 💚
+                Every claimed meal = 15 pts for you + food saved from waste <Icon name="heart" />
               </span>
             </p>
           </div>

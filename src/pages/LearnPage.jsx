@@ -86,8 +86,8 @@ function QuizComponent({ onComplete }) {
                     <div key={oi} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.45rem 0.75rem', borderRadius: 'var(--radius-md)', background: bg, border, color, marginBottom: '0.35rem', fontSize: '0.88rem' }}>
                       <span style={{ fontWeight: 700, minWidth: 18 }}>{String.fromCharCode(65 + oi)}.</span>
                       <span style={{ flex: 1 }}>{opt}</span>
-                      {isCorrectOpt && <span style={{ marginLeft: 'auto', fontWeight: 700 }}>✓ Correct</span>}
-                      {isSelectedOpt && !wasCorrect && <span style={{ marginLeft: 'auto', fontWeight: 700 }}>✗ Your answer</span>}
+                      {isCorrectOpt && <span style={{ marginLeft: 'auto', fontWeight: 700 }}><><Icon name="check" size="0.9em" /> Correct</></span>}
+                      {isSelectedOpt && !wasCorrect && <span style={{ marginLeft: 'auto', fontWeight: 700 }}><><Icon name="x" size="0.9em" /> Your answer</></span>}
                     </div>
                   );
                 })}
@@ -95,7 +95,7 @@ function QuizComponent({ onComplete }) {
               </div>
             ))}
           </div>
-          <button className="btn btn-primary" style={{ width: '100%', marginTop: '1.5rem' }} onClick={reset}>🔄 Try Again</button>
+          <button className="btn btn-primary" style={{ width: '100%', marginTop: '1.5rem' }} onClick={reset}><><Icon name="refresh-cw" size="0.9em" /> Try Again</></button>
         </div>
       );
     }
@@ -113,15 +113,15 @@ function QuizComponent({ onComplete }) {
             You scored <strong style={{ color: 'var(--primary)' }}>{finalScore}/{totalPts} points</strong>
           </p>
           <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
-            <span style={{ background: 'rgba(76,175,80,0.12)', color: '#2e7d32', borderRadius: 'var(--radius-full)', padding: '0.3rem 0.85rem', fontSize: '0.82rem', fontWeight: 600 }}>✅ {history.filter(h => h.wasCorrect).length} correct</span>
+            <span style={{ background: 'rgba(76,175,80,0.12)', color: '#2e7d32', borderRadius: 'var(--radius-full)', padding: '0.3rem 0.85rem', fontSize: '0.82rem', fontWeight: 600 }}><Icon name="check-circle" size="0.9em" /> {history.filter(h => h.wasCorrect).length} correct</span>
             <span style={{ background: 'rgba(239,83,80,0.12)', color: '#c62828', borderRadius: 'var(--radius-full)', padding: '0.3rem 0.85rem', fontSize: '0.82rem', fontWeight: 600 }}><Icon name="x" /> {history.filter(h => !h.wasCorrect).length} wrong</span>
           </div>
           {pctScore >= 90 && (
-            <div className="alert alert-success" style={{ marginBottom: '1.25rem', justifyContent: 'center' }}>🏅 You unlocked the <strong>Quiz Master</strong> badge!</div>
+            <div className="alert alert-success" style={{ marginBottom: '1.25rem', justifyContent: 'center' }}><Icon name="award" /> You unlocked the <strong>Quiz Master</strong> badge!</div>
           )}
           <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button className="btn btn-primary" id="quiz-retry-btn" onClick={reset}>🔄 Try Again</button>
-            <button className="btn btn-outline" id="quiz-review-btn" onClick={() => setShowReview(true)}>📋 Review Answers</button>
+            <button className="btn btn-primary" id="quiz-retry-btn" onClick={reset}><><Icon name="refresh-cw" size="0.9em" /> Try Again</></button>
+            <button className="btn btn-outline" id="quiz-review-btn" onClick={() => setShowReview(true)}><Icon name="file-text" /> Review Answers</button>
             <button className="btn btn-outline" id="quiz-share-btn" onClick={() => addToast('leaf', 'Result shared!', `${pctScore}% on Green Hive Quiz!`)}><Icon name="share" /> Share</button>
           </div>
         </div>
@@ -156,8 +156,8 @@ function QuizComponent({ onComplete }) {
             <button key={i} id={`quiz-option-${current}-${i}`} className={cls} onClick={() => handleSelect(i)} disabled={answered} aria-pressed={selected === i}>
               <span className="quiz-option-letter">{String.fromCharCode(65 + i)}</span>
               <span style={{ flex: 1 }}>{opt}</span>
-              {answered && i === q.correct && <span style={{ marginLeft: 'auto', fontWeight: 700, color: '#2e7d32' }}>✓</span>}
-              {answered && i === selected && i !== q.correct && <span style={{ marginLeft: 'auto', fontWeight: 700, color: '#c62828' }}>✗</span>}
+              {answered && i === q.correct && <span style={{ marginLeft: 'auto', fontWeight: 700, color: '#2e7d32' }}><Icon name="check" size="0.9em" /></span>}
+              {answered && i === selected && i !== q.correct && <span style={{ marginLeft: 'auto', fontWeight: 700, color: '#c62828' }}><Icon name="x" size="0.9em" /></span>}
             </button>
           );
         })}
@@ -166,7 +166,7 @@ function QuizComponent({ onComplete }) {
       {answered && (
         <div className={`quiz-feedback ${selected === q.correct ? 'feedback-correct' : 'feedback-wrong'}`} style={{ marginTop: '1rem' }}>
           {selected === q.correct
-            ? <><strong>✅ Correct!</strong> {q.explanation}</>
+            ? <><strong><Icon name="check-circle" size="0.9em" /> Correct!</strong> {q.explanation}</>
             : <><strong><Icon name="x" /> Wrong.</strong> Correct answer: <strong>"{q.options[q.correct]}"</strong><br /><span style={{ opacity: 0.9 }}><Icon name="lightbulb" /> {q.explanation}</span></>
           }
         </div>
@@ -174,7 +174,7 @@ function QuizComponent({ onComplete }) {
 
       {answered && (
         <button id="quiz-next-btn" className="btn btn-primary" style={{ marginTop: '1rem', width: '100%' }} onClick={handleNext}>
-          {current + 1 >= quizQuestions.length ? '🏁 See Results' : 'Next Question →'}
+          {current + 1 >= quizQuestions.length ? '<><Icon name="flag" /> See Results</>' : 'Next Question →'}
         </button>
       )}
 
@@ -275,7 +275,7 @@ function WasteGame() {
           <div className={`quiz-feedback ${feedback.isCorrect ? 'feedback-correct' : 'feedback-wrong'}`} style={{ marginTop: '0.75rem' }} role="alert">
             {feedback.isCorrect ? (
               <>
-                <strong>✅ Correct!</strong> {feedback.tip}
+                <strong><Icon name="check-circle" size="0.9em" /> Correct!</strong> {feedback.tip}
                 {feedback.streak >= 3 && <span style={{ display: 'block', marginTop: '0.2rem', fontWeight: 700, color: 'var(--primary)' }}><Icon name="flame" /> {feedback.streak}-streak! +{feedback.pts} pts</span>}
               </>
             ) : (
@@ -310,7 +310,7 @@ function WasteGame() {
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
         <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>3+ in a row = bonus points! <Icon name="flame" /></p>
-        <button className="btn btn-outline" style={{ padding: '0.35rem 0.9rem', fontSize: '0.82rem' }} onClick={resetGame}>🔄 Reset</button>
+        <button className="btn btn-outline" style={{ padding: '0.35rem 0.9rem', fontSize: '0.82rem' }} onClick={resetGame}><><Icon name="refresh-cw" /> Reset</></button>
       </div>
     </div>
   );
@@ -377,7 +377,7 @@ function SchemeScanner() {
     <div className="scanner-container">
       {!scanning && !scanResult && (
         <div className="scanner-idle">
-          <div className="scanner-icon">📷</div>
+          <div className="scanner-icon"><Icon name="camera" /></div>
           <h3 style={{ marginBottom: '0.5rem' }}>Scan a Scheme Code</h3>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.25rem' }}>Find a Green Hive QR code on public bins or posters to discover local sustainability initiatives.</p>
           <button className="btn btn-primary" onClick={startScan}>Launch Scanner</button>
@@ -411,7 +411,7 @@ function SchemeScanner() {
       )}
       {scanResult && !scanResult.match && (
         <div className="scheme-match-card" style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🤷</div>
+          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="help-circle" /></div>
           <h3 style={{ marginBottom: '0.5rem' }}>Couldn't match that code</h3>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>We didn't recognise this scheme code (<code>{scanResult.code.slice(0, 20)}{scanResult.code.length > 20 ? '…' : ''}</code>).</p>
           <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
@@ -443,7 +443,7 @@ function RecyclingProcessModal({ material, onClose }) {
           <span className="process-modal-emoji"><Icon name={material.emoji} /></span>
           <div>
             <h2 className="process-modal-title">{material.label} — Full Recycling Process</h2>
-            <a href={material.qrUrl} target="_blank" rel="noreferrer" className="process-modal-src-link">📎 Source: {material.sourceLabel} ↗</a>
+            <a href={material.qrUrl} target="_blank" rel="noreferrer" className="process-modal-src-link"><Icon name="paperclip" /> Source: {material.sourceLabel} ↗</a>
           </div>
           <button className="modal-close-btn" onClick={onClose} aria-label="Close">✕</button>
         </div>
@@ -537,7 +537,7 @@ function FactsSection({ onOpenProcess }) {
     <div>
       {/* Search */}
       <div style={{ position: 'relative', marginBottom: '2rem' }}>
-        <span style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}>🔍</span>
+        <span style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}><Icon name="search" /></span>
         <input
           type="text"
           placeholder="Search facts…"
@@ -552,7 +552,7 @@ function FactsSection({ onOpenProcess }) {
 
       {filtered.length === 0 && (
         <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '0.75rem' }}>🔍</div>
+          <div style={{ fontSize: '3rem', marginBottom: '0.75rem' }}><Icon name="search" /></div>
           <p>No facts matching "<strong>{search}</strong>"</p>
         </div>
       )}
@@ -580,7 +580,7 @@ function FactsSection({ onOpenProcess }) {
                 <p style={{ fontSize: '0.9rem', lineHeight: '1.65', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>{item.fact}</p>
                 <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: '0.75rem' }}><Icon name="book" /> {item.source}</div>
                 <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--primary)' }}>
-                  {item.material ? '🔍 Tap to see full process →' : '🔄 Tap to flip for source →'}
+                  {item.material ? '<Icon name="search" /> Tap to see full process →' : '<Icon name="refresh-cw" /> Tap to flip for source →'}
                 </div>
               </div>
               {/* Back (global facts only) */}
@@ -655,7 +655,7 @@ export default function LearnPage() {
             <div id="learn-panel-game" role="tabpanel" aria-labelledby="learn-tab-game">
               <div className="section-header" style={{ marginBottom: '2rem' }}>
                 <div className="badge">Interactive</div>
-                <h2>🎮 Waste Sorting <span className="text-gradient">Game</span></h2>
+                <h2><Icon name="gamepad2" /> Waste Sorting <span className="text-gradient">Game</span></h2>
                 <p>Click the correct bin for each item. Wrong picks reveal where it really belongs!</p>
               </div>
               <WasteGame />
@@ -674,7 +674,7 @@ export default function LearnPage() {
               <hr style={{ margin: '3rem 0', border: 'none', borderTop: '1px solid var(--border-card)' }} />
 
               <div className="section-header" style={{ marginBottom: '2rem' }}>
-                <div className="badge">📡 QR Scanner</div>
+                <div className="badge"><Icon name="scan" /> QR Scanner</div>
                 <h2>🇮🇳 Sustainability <span className="text-gradient">Schemes</span></h2>
                 <p>Scan a Green Hive QR code or browse Indian sustainability initiatives below.</p>
               </div>

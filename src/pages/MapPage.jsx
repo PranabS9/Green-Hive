@@ -3,9 +3,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import locationsData from '../data/locations.json';
-import organizationsData from '../data/organizations.json';
-import envData from '../data/envData.json';
+import { getPins } from '../services/api';
 
 // ── Fix default Leaflet marker icon ──────────────────────────────────────────
 delete L.Icon.Default.prototype._getIconUrl;
@@ -18,8 +16,8 @@ L.Icon.Default.mergeOptions({
 // ── Org category config ───────────────────────────────────────────────────────
 const ORG_CATEGORIES = {
   ngo:       { label: 'NGO',            color: '#2E7D32', bg: 'rgba(46,125,50,0.15)',   emoji: 'leaf', chipClass: 'map-chip-ngo'       },
-  govt:      { label: 'Govt. Agency',   color: '#0277BD', bg: 'rgba(2,119,189,0.15)',   emoji: '🏛️', chipClass: 'map-chip-govt'      },
-  municipal: { label: 'Municipal Corp.',color: '#FDD835', bg: 'rgba(253,216,53,0.15)',  emoji: '🏙️', chipClass: 'map-chip-municipal' },
+  govt:      { label: 'Govt. Agency',   color: '#0277BD', bg: 'rgba(2,119,189,0.15)',   emoji: '<Icon name="landmark" />', chipClass: 'map-chip-govt'      },
+  municipal: { label: 'Municipal Corp.',color: '#FDD835', bg: 'rgba(253,216,53,0.15)',  emoji: '<Icon name="building-2" />', chipClass: 'map-chip-municipal' },
   community: { label: 'Community',      color: '#E8652A', bg: 'rgba(232,101,42,0.15)',  emoji: 'handshake', chipClass: 'map-chip-community' },
 };
 
@@ -108,13 +106,19 @@ async function fetchOverpassRecycling(lat, lon, radiusKm) {
     lat: el.lat,
     lon: el.lon,
     name: el.tags?.name || 'Recycling Point',
-    note: el.tags?.['recycling:plastic'] === 'yes' ? '🧴 Plastic' : el.tags?.['recycling:paper'] === 'yes' ? <><Icon name="box" /> Paper</> : <><Icon name="recycle" /> Mixed</>,
+    note: el.tags?.['recycling:plastic'] === 'yes' ? '<><Icon name="package" /> Plastic</>' : el.tags?.['recycling:paper'] === 'yes' ? <><Icon name="box" /> Paper</> : <><Icon name="recycle" /> Mixed</>,
     source: 'OpenStreetMap / Overpass API',
   }));
 }
 
 // ── Main MapPage Component ────────────────────────────────────────────────────
 export default function MapPage() {
+  const [organizationsData, setOrganizationsData] = useState([]);
+  const [locationsData, setLocationsData] = useState([]);
+  const [envData, setEnvData] = useState([]);
+  const [apiLoading, setApiLoading] = useState(true);
+  const [apiError, setApiError] = useState(null);
+
   const [searchQuery, setSearchQuery]         = useState('');
   const [activeLayer, setActiveLayer]         = useState('orgs');
   const [orgTypes, setOrgTypes]               = useState(['ngo', 'govt', 'municipal', 'community']);
@@ -129,6 +133,29 @@ export default function MapPage() {
   const [osmError, setOsmError]               = useState('');
   const [showLegend, setShowLegend]           = useState(false);
 
+  useEffect(() => {
+    fetchMapData();
+  }, []);
+
+  const fetchMapData = async () => {
+    setApiLoading(true);
+    setApiError(null);
+    try {
+      const [orgs, locs, env] = await Promise.all([
+        getPins('organizations'),
+        getPins('locations'),
+        getPins('envData'),
+      ]);
+      setOrganizationsData(orgs || []);
+      setLocationsData(locs || []);
+      setEnvData(env || []);
+    } catch (err) {
+      setApiError(err.message);
+    } finally {
+      setApiLoading(false);
+    }
+  };
+
   const showOrgs = activeLayer === 'orgs' || activeLayer === 'both';
   const showEnv  = activeLayer === 'env'  || activeLayer === 'both';
 
@@ -136,7 +163,7 @@ export default function MapPage() {
     setOrgTypes(prev => prev.includes(type) ? prev.filter(t => t !== type) : [...prev, type]);
   };
 
-  const filteredOrgs = organizationsData.filter(org => {
+  const filteredOrgs = (organizationsData || []).filter(org => {
     const matchesType   = orgTypes.includes(org.type);
     const matchesSearch = !searchQuery ||
       org.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -144,8 +171,8 @@ export default function MapPage() {
     return matchesType && matchesSearch;
   });
 
-  const dropOffCategories = ['All', ...new Set(locationsData.flatMap(l => l.categories))];
-  const filteredDropOffs  = locationsData.filter(loc => {
+  const dropOffCategories = ['All', ...new Set((locationsData || []).flatMap(l => l.categories))];
+  const filteredDropOffs  = (locationsData || []).filter(loc => {
     const matchesCat = dropOffCategory === 'All' || loc.categories.includes(dropOffCategory);
     const matchesSearch = !searchQuery ||
       loc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -223,8 +250,8 @@ export default function MapPage() {
           <div className="map-layer-toggle" role="group" aria-label="Map layer selection">
             <span className="map-layer-label">Show:</span>
             {[
-              { id: 'orgs', label: '🏢 Orgs' },
-              { id: 'env',  label: '🌡️ Air Quality' },
+              { id: 'orgs', label: '<><Icon name="building" /> Orgs</>' },
+              { id: 'env',  label: '<><Icon name="wind" /> Air Quality</>' },
               { id: 'both', label: '⊕ Both' },
             ].map(l => (
               <button
@@ -240,7 +267,7 @@ export default function MapPage() {
 
           {/* Radius filter */}
           <div className="map-filter-section">
-            <p className="map-filter-heading">📍 Radius (from your location)</p>
+            <p className="map-filter-heading"><Icon name="map-pin" /> Radius (from your location)</p>
             <div className="map-chip-row">
               {RADIUS_OPTIONS.map(r => (
                 <button
@@ -260,7 +287,7 @@ export default function MapPage() {
               style={{ marginTop: '0.5rem' }}
               id="locate-me-btn"
             >
-              {osmLoading ? '⏳ Fetching…' : '🎯 Use My Location'}
+              {osmLoading ? '<><Icon name="loader" /> Fetching…</>' : '<><Icon name="navigation" /> Use My Location</>'}
             </button>
             {osmError && <p style={{ color: 'var(--reward)', fontSize: '0.82rem', marginTop: '0.5rem' }}>{osmError}</p>}
             {osmPins.length > 0 && !osmLoading && (
@@ -341,7 +368,7 @@ export default function MapPage() {
                     aria-label={`Focus on ${loc.name}`}
                   >
                     <span className="map-list-card-dot" style={{ background: 'var(--primary)' }} aria-hidden="true" />
-                    <span className="map-list-card-icon" aria-hidden="true">📍</span>
+                    <span className="map-list-card-icon" aria-hidden="true"><Icon name="map-pin" /></span>
                     <div className="map-list-card-info">
                       <strong>{loc.name}</strong>
                       <span>{loc.suburb}</span>
@@ -365,7 +392,7 @@ export default function MapPage() {
                   </div>
                 ))}
                 <p className="map-env-disclaimer">
-                  ⚠️ <em>Sample data — CPCB / MoEFCC SWM Report 2022 &amp; IQAir estimates. Not live sensor feed.
+                  <Icon name="alert-triangle" /> <em>Sample data — CPCB / MoEFCC SWM Report 2022 &amp; IQAir estimates. Not live sensor feed.
                   {' '}<a href="https://airquality.cpcb.gov.in" target="_blank" rel="noreferrer" style={{ color: 'var(--primary)' }}>View live CPCB AQI ↗</a></em>
                 </p>
               </div>
@@ -380,11 +407,29 @@ export default function MapPage() {
           aria-label="Toggle filter panel"
           aria-expanded={filterOpen}
         >
-          🔍
+          <Icon name="search" />
         </button>
 
         {/* ── Map View ──────────────────────────────────────────── */}
         <div className="map-view-container" style={{ position: 'relative' }}>
+          {apiLoading && (
+            <div className="map-loading-overlay" style={{ position: 'absolute', inset: 0, zIndex: 1000, background: 'rgba(255,255,255,0.8)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ fontSize: '3rem', marginBottom: '1rem', color: 'var(--primary)' }}><Icon name="loader" className="spin" /></div>
+              <h3>Loading map data...</h3>
+            </div>
+          )}
+
+          {apiError && !apiLoading && (
+            <div className="map-error-overlay" style={{ position: 'absolute', inset: 0, zIndex: 1000, background: 'rgba(255,255,255,0.9)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ fontSize: '3rem', marginBottom: '1rem', color: 'var(--reward)' }}><Icon name="alert-triangle" /></div>
+              <h3>Failed to load map data</h3>
+              <p>{apiError}</p>
+              <button className="btn btn-primary" style={{ marginTop: '1rem' }} onClick={fetchMapData}>
+                <Icon name="refresh-cw" /> Retry
+              </button>
+            </div>
+          )}
+
           {/* In-map AQI legend overlay */}
           {showEnv && (
             <div className="map-legend-overlay" role="complementary" aria-label="AQI legend">
@@ -393,7 +438,7 @@ export default function MapPage() {
                 onClick={() => setShowLegend(p => !p)}
                 aria-expanded={showLegend}
               >
-                🌡️ AQI Legend {showLegend ? '▲' : '▼'}
+                <Icon name="wind" /> AQI Legend {showLegend ? '▲' : '▼'}
               </button>
               {showLegend && (
                 <div className="map-legend-body">
@@ -404,7 +449,7 @@ export default function MapPage() {
                     </div>
                   ))}
                   <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
-                    ⚠️ Sample data — not a live feed
+                    <Icon name="alert-triangle" /> Sample data — not a live feed
                   </p>
                 </div>
               )}
@@ -464,7 +509,7 @@ export default function MapPage() {
                       <p className="map-popup-desc">{org.description}</p>
                       {org.activity && (
                         <div className="map-popup-activity">
-                          📅 <strong>Next:</strong> {org.activity}
+                          <Icon name="calendar" /> <strong>Next:</strong> {org.activity}
                         </div>
                       )}
                       <div className="map-popup-footer">
@@ -496,7 +541,7 @@ export default function MapPage() {
                       </div>
                     </div>
                     <p className="map-popup-desc">{loc.address}</p>
-                    <div className="map-popup-activity">🕒 {loc.hours}</div>
+                    <div className="map-popup-activity"><Icon name="clock" /> {loc.hours}</div>
                     <div style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
                       {loc.categories.map(c => (
                         <span key={c} className="badge" style={{ fontSize: '0.65rem', textTransform: 'capitalize' }}>{c}</span>
@@ -540,7 +585,7 @@ export default function MapPage() {
                         </div>
                       </div>
                       <p className="map-env-disclaimer" style={{ marginTop: '0.75rem' }}>
-                        ⚠️ <em>{city.note}</em>
+                        <Icon name="alert-triangle" /> <em>{city.note}</em>
                         <br />
                         <a href="https://airquality.cpcb.gov.in" target="_blank" rel="noreferrer" style={{ color: 'var(--primary)', fontSize: '0.78rem' }}>
                           View live CPCB AQI ↗

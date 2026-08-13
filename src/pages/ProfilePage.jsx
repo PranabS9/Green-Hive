@@ -4,7 +4,7 @@ import { useApp } from '../context/AppContext';
 import leaderboardData from '../data/leaderboard.json';
 import badgesData from '../data/badges.json';
 
-const MEDAL = ['🥇', '🥈', '🥉'];
+const MEDAL = [<Icon name="award" style={{ color: '#FFD700' }} />, <Icon name="award" style={{ color: '#C0C0C0' }} />, <Icon name="award" style={{ color: '#CD7F32' }} />];
 
 const QUICK_ACTIONS = [
   { icon: 'recycle', label: 'Sort Waste',  color: '#2E7D32', bg: 'rgba(46,125,50,0.1)',  page: 'recycling' },
@@ -32,7 +32,7 @@ export default function ProfilePage() {
   if (user.points > 0) {
     const existing = combinedBoard.find(u => u.id === 0);
     if (!existing) {
-      combinedBoard.push({ ...user, id: 0, avatar: '🧑' });
+      combinedBoard.push({ ...user, id: 0, avatar: 'ME' });
     } else {
       existing.points = user.points;
     }
@@ -47,7 +47,7 @@ export default function ProfilePage() {
   const handleSave = () => {
     setUser(prev => ({ ...prev, name: formName, hostel: formHostel }));
     setEditing(false);
-    addToast('✅', 'Profile Updated', 'Your changes have been saved.');
+    addToast('success', 'Profile Updated', 'Your changes have been saved.');
   };
 
   return (
@@ -112,7 +112,7 @@ export default function ProfilePage() {
               ) : (
                 <>
                   <h2 style={{ marginBottom: '0.3rem' }}>{user.name || 'Your Name'}</h2>
-                  <p style={{ fontSize: '0.9rem' }}>📍 {user.hostel || 'Block A'}</p>
+                  <p style={{ fontSize: '0.9rem' }}><Icon name="map-pin" /> {user.hostel || 'Block A'}</p>
                 </>
               )}
             </div>
@@ -139,7 +139,7 @@ export default function ProfilePage() {
                 className="btn btn-outline btn-sm"
                 onClick={() => setEditing(true)}
               >
-                ✏️ Edit
+                <Icon name="edit" /> Edit
               </button>
             )}
           </div>
@@ -148,9 +148,9 @@ export default function ProfilePage() {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem' }}>
             <div className="tabs" role="tablist" aria-label="Profile sections">
               {[
-                { id: 'dashboard',   label: '📊 My Dashboard' },
+                { id: 'dashboard',   label: <><Icon name="bar-chart" /> My Dashboard</> },
                 { id: 'stats',       label: <><Icon name="globe" />  Eco Stats</>    },
-                { id: 'badges',      label: '🏅 Badges'       },
+                { id: 'badges',      label: <><Icon name="award" /> Badges</>       },
                 { id: 'leaderboard', label: <><Icon name="trophy" />  Leaderboard</>  },
               ].map(t => (
                 <button
@@ -224,7 +224,7 @@ export default function ProfilePage() {
               <div className="lb-cards">
                 {leaderboardData.slice(0, 3).map((u, i) => (
                   <div key={u.id} className={`lb-card lb-rank-${i + 1}`}>
-                    <div className="lb-rank-medal">{i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉'}</div>
+                    <div className="lb-rank-medal">{i === 0 ? <Icon name="award" style={{ color: '#FFD700' }} /> : i === 1 ? <Icon name="award" style={{ color: '#C0C0C0' }} /> : <Icon name="award" style={{ color: '#CD7F32' }} />}</div>
                     <div className="lb-avatar">{u.avatar}</div>
                     <div className="lb-info">
                       <span className="lb-name">{u.name}</span>
@@ -339,7 +339,7 @@ export default function ProfilePage() {
           {activeTab === 'badges' && (
             <div id="profile-panel-badges" role="tabpanel" aria-labelledby="profile-tab-badges">
               <div className="section-header" style={{ marginBottom: '2rem' }}>
-                <h2>🏅 Achievement <span className="text-gradient">Badges</span></h2>
+                <h2><Icon name="award" /> Achievement <span className="text-gradient">Badges</span></h2>
                 <p>Complete actions to unlock badges and show off your eco-commitment.</p>
               </div>
               <div className="badge-grid">
@@ -355,7 +355,7 @@ export default function ProfilePage() {
                     >
                       <div className="badge-icon" aria-hidden="true"><Icon name={badge.icon} /></div>
                       <div className="badge-name">{badge.name}</div>
-                      <div className="badge-desc">{unlocked ? '✓ Unlocked' : badge.desc}</div>
+                      <div className="badge-desc">{unlocked ? <><Icon name="check" size="0.9em" /> Unlocked</> : badge.desc}</div>
                     </div>
                   );
                 })}

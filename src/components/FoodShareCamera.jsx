@@ -140,7 +140,7 @@ export default function FoodShareCamera({ onPhotoReady }) {
           aria-label="Add food photo"
           onClick={() => fileInputRef.current?.click()}
         >
-          <span className="photo-capture-icon" aria-hidden="true">📷</span>
+          <span className="photo-capture-icon" aria-hidden="true"><Icon name="camera" /></span>
           <p className="photo-capture-label">Add a photo</p>
           <p className="photo-capture-hint">
             No photo yet — add one so neighbours know what to expect
@@ -220,7 +220,7 @@ export default function FoodShareCamera({ onPhotoReady }) {
               className="btn btn-outline btn-sm"
               onClick={retake}
             >
-              🔄 Retake
+              <Icon name="refresh-cw" /> Retake
             </button>
             <button
               type="button"

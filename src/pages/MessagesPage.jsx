@@ -88,14 +88,14 @@ function ThreadList({ threads, onSelect }) {
 
               {t.itemTitle && (
                 <div className="thread-item-chip">
-                  🏷️ {t.itemTitle}
+                  <Icon name="tag" size="0.9em" /> {t.itemTitle}
                 </div>
               )}
 
               <div className="thread-preview-row">
                 <p className={`thread-preview ${hasUnread ? 'thread-preview--unread' : ''}`}>
                   {lastMsg
-                    ? (lastMsg.from === 'me' ? '✓ You: ' : '') + lastMsg.text
+                    ? <>{lastMsg.from === 'me' ? <><Icon name="check" size="0.9em" /> You: </> : ''}{lastMsg.text}</>
                     : 'Start the conversation…'}
                 </p>
                 {hasUnread && (
@@ -206,13 +206,13 @@ function ChatView({ thread, onBack }) {
         <div className="chat-header-info">
           <span className="chat-header-name">{thread.participantName}</span>
           <span className="chat-header-status">
-            {isTyping ? '✍️ typing…' : '🟢 Active now'}
+            {isTyping ? <><Icon name="edit-2" size="0.9em" /> typing…</> : <><Icon name="circle" size="0.7em" color="var(--primary)" /> Active now</>}
           </span>
         </div>
 
         {thread.itemTitle && (
           <div className="chat-item-pill">
-            🏷️ <span>{thread.itemTitle}</span>
+            <Icon name="tag" size="0.9em" /> <span>{thread.itemTitle}</span>
           </div>
         )}
       </div>
@@ -220,7 +220,7 @@ function ChatView({ thread, onBack }) {
       {/* ── Item Reference Card ── */}
       {thread.itemTitle && (
         <div className="chat-item-ref-card" aria-label="Item being discussed">
-          <div className="chat-item-ref-icon" aria-hidden="true">📦</div>
+          <div className="chat-item-ref-icon" aria-hidden="true"><Icon name="package" /></div>
           <div className="chat-item-ref-info">
             <span className="chat-item-ref-label">Discussing item</span>
             <span className="chat-item-ref-name">{thread.itemTitle}</span>
@@ -270,7 +270,7 @@ function ChatView({ thread, onBack }) {
                   {item.text}
                 </div>
                 <span className={`chat-bubble-time ${item.from === 'me' ? 'chat-time--me' : 'chat-time--other'}`}>
-                  {item.from === 'me' && '✓ '}{formatTime(item.timestamp)}
+                  {item.from === 'me' && <><Icon name="check" size="0.9em" /> </>}{formatTime(item.timestamp)}
                 </span>
               </div>
             </div>
@@ -314,7 +314,7 @@ function ChatView({ thread, onBack }) {
           aria-label="Attach photo"
           onClick={() => {}} /* stub */
         >
-          📎
+          <Icon name="paperclip" />
         </button>
         <input
           ref={inputRef}
@@ -398,7 +398,7 @@ export default function MessagesPage() {
               title="Search coming soon"
             />
             <button className="inbox-filter-btn" aria-label="Filter" disabled title="Filter coming soon">
-              ⚙️
+              <Icon name="settings" />
             </button>
           </div>
 

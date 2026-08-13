@@ -1,7 +1,7 @@
 import Icon from '../components/Icon';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
-import initialListings from '../data/shareListings.json';
+import { getShares, createShare } from '../services/api';
 
 const CATEGORIES = ['All', 'Clothes', 'Shoes', 'Other'];
 const CONDITIONS = ['New', 'Good', 'Worn'];
@@ -9,7 +9,7 @@ const CONDITIONS = ['New', 'Good', 'Worn'];
 const CONDITION_COLORS = {
   New:  { cls: 'badge-green', label: <><Icon name="zap" />  New</> },
   Good: { cls: 'badge-sky',   label: <><Icon name="check" />  Good</> },
-  Worn: { cls: 'badge-earth', label: '🔄 Worn' },
+  Worn: { cls: 'badge-earth', label: <><Icon name="refresh-cw" />  Worn</> },
 };
 
 function timeAgo(dateStr) {
@@ -53,9 +53,9 @@ function ItemDetailSheet({ item, onClose, onMessage }) {
 
           <div className="share-detail-meta-row">
             <span><Icon name="user" /> <strong>{item.postedBy}</strong></span>
-            <span>📍 {item.pickup}</span>
-            <span>⏱ {timeAgo(item.postedAt)}</span>
-            {item.distance && <span>🛤️ {item.distance}</span>}
+            <span><Icon name="map-pin" /> {item.pickup}</span>
+            <span><Icon name="clock" /> {timeAgo(item.postedAt)}</span>
+            {item.distance && <span><Icon name="map" /> {item.distance}</span>}
           </div>
 
           <button
@@ -100,7 +100,7 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
       ...form,
       photos,
       photo: photos[0] || null,
-      emoji: form.category === 'Clothes' ? '👕' : form.category === 'Shoes' ? '👟' : '📦',
+      emoji: form.category === 'Clothes' ? 'shirt' : form.category === 'Shoes' ? 'footprints' : 'package',
       postedBy: userName || 'You',
       avatar: (userName || 'You').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(),
     });
@@ -198,7 +198,7 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
                 onClick={() => fileInputRef.current?.click()}
                 aria-label="Add photo"
               >
-                <span>📷</span>
+                <span><Icon name="camera" /></span>
                 <span>Add Photo</span>
               </button>
             )}
@@ -216,7 +216,7 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
 
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <button type="submit" id="share-submit-btn" className="btn btn-primary" style={{ flex: 1 }}>
-            🚀 Post Item (+20 pts)
+            <Icon name="send" /> Post Item (+20 pts)
           </button>
           <button type="button" className="btn btn-ghost" onClick={onCancel}>
             Cancel
@@ -230,34 +230,62 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
 /* ── Main Page ───────────────────────────────────────────────── */
 export default function ShareMarketplacePage() {
   const { awardPoints, addToast, navigate, openThread, user } = useApp();
-  const [listings, setListings] = useState(initialListings);
+  const [listings, setListings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [filter, setFilter] = useState('All');
   const [showForm, setShowForm] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [formSuccess, setFormSuccess] = useState(false);
 
+  useEffect(() => {
+    fetchShares();
+  }, []);
+
+  const fetchShares = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await getShares();
+      setListings(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const filtered = filter === 'All' ? listings : listings.filter(l => l.category === filter);
 
-  const handleAddPost = (data) => {
-    const newItem = {
-      id: Date.now(),
-      title: data.title,
-      category: data.category,
-      condition: data.condition,
-      description: data.description,
-      pickup: data.pickup,
-      distance: '0 km',
-      postedBy: data.postedBy,
-      avatar: data.avatar,
-      postedAt: new Date().toISOString(),
-      photo: data.photo || null,
-      emoji: data.emoji,
-    };
-    setListings(prev => [newItem, ...prev]);
-    awardPoints(20, 'Item posted — nice sharing!');
-    setFormSuccess(true);
-    setShowForm(false);
-    setTimeout(() => setFormSuccess(false), 4000);
+  const handleAddPost = async (data) => {
+    try {
+      // Simulate distance generation and form prep
+      const postData = {
+        title: data.title,
+        category: data.category,
+        condition: data.condition,
+        description: data.description,
+        pickup: data.pickup,
+        distance: '0 km',
+        postedBy: data.postedBy,
+        avatar: data.avatar,
+        postedAt: new Date().toISOString(),
+        photo: data.photo || null,
+        emoji: data.emoji,
+      };
+      
+      const newShare = await createShare(postData);
+      // Fallback if backend doesn't return the full created object
+      const addedShare = newShare || { ...postData, id: Date.now() };
+
+      setListings(prev => [addedShare, ...prev]);
+      awardPoints(20, 'Item posted — nice sharing!');
+      setFormSuccess(true);
+      setShowForm(false);
+      setTimeout(() => setFormSuccess(false), 4000);
+    } catch (err) {
+      addToast('error', 'Post Failed', err.message || 'Could not post the item.');
+    }
   };
 
   const handleMessagePoster = (item) => {
@@ -292,7 +320,7 @@ export default function ShareMarketplacePage() {
                   onClick={() => setFilter(c)}
                   aria-pressed={filter === c}
                 >
-                  {c === 'Clothes' ? '👕' : c === 'Shoes' ? '👟' : c === 'Other' ? '📦' : '🌐'} {c}
+                  <Icon name={c === 'Clothes' ? 'shirt' : c === 'Shoes' ? 'footprints' : c === 'Other' ? 'package' : 'globe'} /> {c}
                 </button>
               ))}
             </div>
@@ -323,8 +351,22 @@ export default function ShareMarketplacePage() {
             />
           )}
 
-          {/* Item grid */}
-          {filtered.length === 0 ? (
+          {/* Item grid / Loading / Error states */}
+          {loading ? (
+            <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="loader" className="spin" /></div>
+              <h3>Loading shared items...</h3>
+            </div>
+          ) : error ? (
+            <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--reward)' }}>
+              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="alert-triangle" /></div>
+              <h3>Failed to load items</h3>
+              <p>{error}</p>
+              <button className="btn btn-outline" style={{ marginTop: '1rem' }} onClick={fetchShares}>
+                <Icon name="refresh-cw" /> Try Again
+              </button>
+            </div>
+          ) : filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-muted)' }}>
               <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="handshake" /></div>
               <h3>No items in this category</h3>
@@ -363,8 +405,8 @@ export default function ShareMarketplacePage() {
                       <h3 className="share-card-title">{item.title}</h3>
                       <div className="share-card-meta">
                         <span><Icon name="user" /> {item.postedBy}</span>
-                        {item.distance && <span>🛤️ {item.distance}</span>}
-                        <span>📍 {item.pickup}</span>
+                        {item.distance && <span><Icon name="map" /> {item.distance}</span>}
+                        <span><Icon name="map-pin" /> {item.pickup}</span>
                       </div>
                     </div>
                   </article>
@@ -379,7 +421,7 @@ export default function ShareMarketplacePage() {
               <Icon name="sprout" /> <strong>{listings.length} items listed</strong> for sharing in your community
               <br />
               <span style={{ fontSize: '0.85rem', marginTop: '0.4rem', display: 'block' }}>
-                Every item shared = less fast fashion waste + 20 pts for you 💚
+                Every item shared = less fast fashion waste + 20 pts for you <Icon name="heart" />
               </span>
             </p>
           </div>
