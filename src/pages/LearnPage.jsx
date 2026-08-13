@@ -520,7 +520,6 @@ const INDIA_FACTS = [
 
 function FactsSection({ onOpenProcess }) {
   const [search,  setSearch]  = useState('');
-  const [flipped, setFlipped] = useState({});
 
   const allFacts = [
     ...INDIA_FACTS,
@@ -530,8 +529,6 @@ function FactsSection({ onOpenProcess }) {
   const filtered = search
     ? allFacts.filter(f => f.fact.toLowerCase().includes(search.toLowerCase()) || f.source.toLowerCase().includes(search.toLowerCase()))
     : allFacts;
-
-  const toggleFlip = (i) => setFlipped(prev => ({ ...prev, [i]: !prev[i] }));
 
   return (
     <div>
@@ -562,34 +559,25 @@ function FactsSection({ onOpenProcess }) {
           <div
             key={i}
             className="fact-flipcard"
-            onClick={() => item.material ? onOpenProcess(item.material) : toggleFlip(i)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={e => e.key === 'Enter' && (item.material ? onOpenProcess(item.material) : toggleFlip(i))}
+            onClick={() => item.material && onOpenProcess(item.material)}
+            role={item.material ? "button" : "article"}
+            tabIndex={item.material ? 0 : undefined}
+            onKeyDown={e => e.key === 'Enter' && item.material && onOpenProcess(item.material)}
             aria-label={item.fact}
+            style={{ cursor: item.material ? 'pointer' : 'default' }}
           >
-            <div className={`fact-flipcard-inner${flipped[i] ? ' flipped' : ''}`}>
-              {/* Front */}
-              <div className="fact-flipcard-front card" style={{ padding: '1.75rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-                  <span style={{ fontSize: '2.2rem' }}><Icon name={item.icon} /></span>
-                  <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: 'var(--radius-full)', background: item.region?.includes('India') ? 'rgba(255,153,0,0.12)' : 'rgba(33,150,243,0.1)', color: item.region?.includes('India') ? '#e65100' : '#1565c0' }}>
-                    {item.region === 'Global' ? <><Icon name="globe" /> Global</> : item.region}
-                  </span>
-                </div>
-                <p style={{ fontSize: '0.9rem', lineHeight: '1.65', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>{item.fact}</p>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: '0.75rem' }}><Icon name="book" /> {item.source}</div>
-                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--primary)' }}>
-                  {item.material ? '<Icon name="search" /> Tap to see full process →' : '<Icon name="refresh-cw" /> Tap to flip for source →'}
-                </div>
+            <div className="card" style={{ padding: '1.75rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
+                <span style={{ fontSize: '2.2rem' }}><Icon name={item.icon} /></span>
+                <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: 'var(--radius-full)', background: item.region?.includes('India') ? 'rgba(255,153,0,0.12)' : 'rgba(33,150,243,0.1)', color: item.region?.includes('India') ? '#e65100' : '#1565c0' }}>
+                  {item.region === 'Global' ? <><Icon name="globe" /> Global</> : item.region}
+                </span>
               </div>
-              {/* Back (global facts only) */}
-              {!item.material && (
-                <div className="fact-flipcard-back card" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-                  <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}><Icon name="book" /></div>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>Source</p>
-                  <p style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '1rem' }}>{item.source}</p>
-                  <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>Click again to flip back</p>
+              <p style={{ fontSize: '0.9rem', lineHeight: '1.65', color: 'var(--text-primary)', marginBottom: '0.75rem', flexGrow: 1 }}>{item.fact}</p>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: item.material ? '0.75rem' : '0' }}><Icon name="book" /> {item.source}</div>
+              {item.material && (
+                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--primary)' }}>
+                  <Icon name="search" /> Tap to see full process →
                 </div>
               )}
             </div>
@@ -665,9 +653,8 @@ export default function LearnPage() {
           {activeTab === 'facts' && (
             <div id="learn-panel-facts" role="tabpanel" aria-labelledby="learn-tab-facts">
               <div className="section-header" style={{ marginBottom: '2rem' }}>
-                <div className="badge">Eye-Opening</div>
                 <h2><Icon name="globe" /> Did You <span className="text-gradient">Know?</span></h2>
-                <p>Search all facts, flip global cards for sources, and tap 🇮🇳 India cards to see the full recycling process.</p>
+                <p>Search all facts, read their sources, and tap 🇮🇳 India cards to see the full recycling process.</p>
               </div>
               <FactsSection onOpenProcess={openProcessModal} />
 

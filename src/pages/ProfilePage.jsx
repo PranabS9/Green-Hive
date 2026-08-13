@@ -7,10 +7,11 @@ import badgesData from '../data/badges.json';
 const MEDAL = [<Icon name="award" style={{ color: '#FFD700' }} />, <Icon name="award" style={{ color: '#C0C0C0' }} />, <Icon name="award" style={{ color: '#CD7F32' }} />];
 
 const QUICK_ACTIONS = [
-  { icon: 'recycle', label: 'Sort Waste',  color: '#2E7D32', bg: 'rgba(46,125,50,0.1)',  page: 'recycling' },
-  { icon: 'utensils', label: 'Share Food',  color: '#0277BD', bg: 'rgba(2,119,189,0.1)',  page: 'food'      },
-  { icon: 'book', label: 'Learn',        color: '#6A1B9A', bg: 'rgba(106,27,154,0.1)', page: 'learn'     },
-  { icon: 'map', label: 'Eco Map',     color: '#E8652A', bg: 'rgba(232,101,42,0.1)', page: 'map'       },
+  { icon: 'recycle', label: 'Sort Waste', color: '#2E7D32', bg: 'rgba(46,125,50,0.1)',  page: 'recycling' },
+  { icon: 'utensils', label: 'Share',      color: '#0277BD', bg: 'rgba(2,119,189,0.1)',  page: 'share'     },
+  { icon: 'message-square', label: 'Messages', color: '#C2185B', bg: 'rgba(194,24,91,0.1)', page: 'messages'  },
+  { icon: 'book', label: 'Learn',      color: '#6A1B9A', bg: 'rgba(106,27,154,0.1)', page: 'learn'     },
+  { icon: 'map', label: 'Eco Map',    color: '#E8652A', bg: 'rgba(232,101,42,0.1)', page: 'map'       },
 ];
 
 const IMPACT_STATS = [
@@ -21,7 +22,7 @@ const IMPACT_STATS = [
 ];
 
 export default function ProfilePage() {
-  const { user, setUser, addToast, navigate } = useApp();
+  const { user, setUser, addToast, navigate, unreadTotal } = useApp();
   const [activeTab, setActiveTab] = useState('stats');
   const [editing, setEditing] = useState(false);
   const [formName, setFormName] = useState(user.name || '');
@@ -203,18 +204,23 @@ export default function ProfilePage() {
 
               {/* Quick actions */}
               <h3 className="profile-section-title">Quick Actions</h3>
-              <div className="quick-actions-grid" role="group" aria-label="Quick actions">
+              <div className="quick-actions-grid glass-panel" role="group" aria-label="Quick actions" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(90px, 1fr))', gap: '1rem', padding: '1.5rem', borderRadius: 'var(--radius-xl)' }}>
                 {QUICK_ACTIONS.map(a => (
                   <button
                     key={a.page}
                     id={`quick-action-${a.page}`}
-                    className="quick-action-card"
-                    style={{ '--qa-color': a.color, '--qa-bg': a.bg }}
+                    className="quick-action-card hover-lift"
+                    style={{ '--qa-color': a.color, '--qa-bg': a.bg, position: 'relative' }}
                     onClick={() => navigate(a.page)}
                     aria-label={a.label}
                   >
                     <span className="qa-icon" aria-hidden="true"><Icon name={a.icon} /></span>
                     <span className="qa-label">{a.label}</span>
+                    {a.page === 'messages' && unreadTotal > 0 && (
+                      <span className="unread-badge" style={{ position: 'absolute', top: '-5px', right: '-5px', background: 'var(--error)', color: 'white', fontSize: '0.7rem', fontWeight: 'bold', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', boxShadow: '0 2px 5px rgba(0,0,0,0.2)' }}>
+                        {unreadTotal > 9 ? '9+' : unreadTotal}
+                      </span>
+                    )}
                   </button>
                 ))}
               </div>
