@@ -1,7 +1,5 @@
 import Icon from './Icon';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useApp } from '../context/AppContext';
-
 /**
  * SortingGuide — category cards + full detail bottom sheet.
  *
@@ -172,7 +170,6 @@ const CATEGORIES = [
 ];
 
 export default function SortingGuide() {
-  const { navigate } = useApp();
   const [activeFilter,  setActiveFilter]  = useState('all');
   const [openCategory,  setOpenCategory]  = useState(null);  // category id | null
   const [dismissing,    setDismissing]    = useState(false);
@@ -277,11 +274,7 @@ export default function SortingGuide() {
     };
   }, [openCategory, closeSheet]);
 
-  const handleCTA = () => {
-    closeSheet();
-    // Navigate to log tab after sheet has closed
-    setTimeout(() => navigate('recycling'), 380);
-  };
+
 
   return (
     <section aria-label="Sorting guide">
@@ -467,13 +460,6 @@ export default function SortingGuide() {
 
               {/* ── CTA — leads somewhere, not a dead end ── */}
               <div className="guide-sheet-cta">
-                <button
-                  id={`guide-cta-${category.id}`}
-                  className="btn btn-primary guide-cta-btn"
-                  onClick={handleCTA}
-                >
-                  ✚ {category.cta}
-                </button>
                 <button
                   className="btn btn-ghost guide-sheet-back-btn"
                   onClick={closeSheet}

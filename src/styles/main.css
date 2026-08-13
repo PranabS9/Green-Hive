@@ -4437,12 +4437,10 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--primary-dark);
+  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  gap: 0;
   opacity: 1;
   transition: opacity 0.6s ease-out;
   pointer-events: all;
@@ -4460,63 +4458,37 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 
 .intro-splash-content {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.intro-splash-content--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro-minimal-logo {
+  font-size: 4rem;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+}
+
+.intro-minimal-text {
+  font-family: var(--font-primary);
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  display: flex;
   gap: 0.5rem;
 }
 
-.intro-leaf {
-  font-size: 4rem;
-  line-height: 1;
-  animation: leafUnfurl 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-.intro-wordmark {
-  font-family: var(--font-primary);
-  font-size: clamp(2.2rem, 6vw, 3.5rem);
-  font-weight: 800;
-  color: #fff;
-  overflow: hidden;
-  clip-path: inset(0 100% 0 0);
-  animation: wordmarkReveal 0.6s ease-out 0.4s forwards;
-  white-space: nowrap;
-}
-
-.intro-word-green { color: var(--accent); }
-.intro-word-hive  { color: #fff; }
-
-.intro-underline {
-  height: 4px;
-  background: var(--yellow);
-  border-radius: var(--radius-full);
-  width: 0;
-  animation: underlineSweep 0.4s ease-out 0.9s forwards;
-}
-
-.intro-tagline {
-  color: rgba(255,255,255,0.55);
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  opacity: 0;
-  animation: introFadeUp 0.4s ease-out 1.0s forwards;
-  margin-top: 0.5rem;
-}
-
-@keyframes leafUnfurl {
-  0%   { opacity: 0; transform: scale(0.2) rotate(-90deg); }
-  60%  { transform: scale(1.15) rotate(8deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0deg); }
-}
-
-@keyframes wordmarkReveal {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0% 0 0); }
-}
-
-@keyframes underlineSweep {
-  from { width: 0; }
-  to   { width: 100%; }
+.intro-minimal-text span {
+  color: var(--primary);
 }
 
 
