@@ -1,213 +1,212 @@
 import Icon from '../components/Icon';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { useForm, ValidationError } from '@formspree/react';
 import { useApp } from '../context/AppContext';
 
-// ── Youth insight data cards ─────────────────────────────────────────────────
 const YOUTH_INSIGHTS = [
-  {
-    icon: 'recycle',
-    stat: '19%',
-    insight: 'Only 1 in 5 Indian urban youth recycle consistently.',
-    source: 'TERI Youth & Sustainability Survey, 2023 (Illustrative)',
-    feature: 'recycling',
-    featureLabel: 'Sort & Recycle',
-    fix: 'Gamified points and streaks make recycling a daily habit, not a chore.',
-    color: 'var(--primary)',
-    bg: 'rgba(46,125,50,0.08)',
-  },
-  {
-    icon: 'handshake',
-    stat: '40%',
-    insight: '40% of textile waste in India comes from discarded student wardrobes.',
-    source: 'Ellen MacArthur Foundation / NITI Aayog, 2022 (Illustrative)',
-    feature: 'share',
-    featureLabel: 'Item Sharing',
-    fix: 'Share preloved clothes, shoes, and items — give them a second life and earn points.',
-    color: 'var(--sky)',
-    bg: 'rgba(66,165,245,0.08)',
-  },
-  {
-    icon: 'globe',
-    stat: '68%',
-    insight: '68% of youth feel disconnected from local environmental action.',
-    source: 'YouthKiAwaz Community Survey, 2023 (Illustrative)',
-    feature: 'map',
-    featureLabel: 'Eco Map',
-    fix: 'Our interactive map links you to local NGOs, community groups, and govt drives.',
-    color: 'var(--earth)',
-    bg: 'rgba(141,110,99,0.08)',
-  },
-  {
-    icon: 'truck',
-    stat: '+21%',
-    insight: 'E-waste from youth electronics grew 21% year-on-year in India.',
-    source: 'UN Global E-Waste Monitor, 2024 (Illustrative)',
-    feature: 'learn',
-    featureLabel: 'Learn',
-    fix: 'The Learn tab teaches you what to do with e-waste and where to drop it off.',
-    color: 'var(--yellow)',
-    bg: 'rgba(253,216,53,0.08)',
-  },
+  { stat: '25%', insight: 'Only 25% of India\'s solid waste is scientifically processed, despite high youth awareness.' },
+  { stat: '58%', insight: '58% of India\'s 7.8M tonnes of annual textile waste comes from post-consumer disposal.' },
+  { stat: '94%', insight: '94% of Indian youth feel directly impacted by climate change.' },
+  { stat: '1.39M', insight: 'India generated 1.39 million metric tonnes of e-waste in FY 2024-25.' },
 ];
 
-const WHY_GH = [
-  { icon: 'trophy', title: 'Gamified points & streaks',        desc: 'Earn eco-points and climb the leaderboard for every green action.' },
-  { icon: 'map', title: 'Local org & drop-off map',         desc: 'Find NGOs, municipal drives, and recycling hubs near you — all on one India-wide map.' },
-  { icon: 'handshake', title: 'Community item sharing',           desc: 'Give preloved clothes, books, and electronics a second life in minutes.' },
-  { icon: 'book', title: 'Bite-sized learning + quizzes',    desc: 'Daily eco-facts, sorting guides, and a scheme scanner to keep you informed.' },
-  { icon: 'globe', title: 'Real personal impact tracking',    desc: 'See exactly how much CO₂, water, and waste you have saved — updated live.' },
+const SECTORS = [
+  { img: 'https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=600&q=80', title: 'recycling', desc: 'Sort and deposit waste correctly at campus drop-off points to earn points.' },
+  { img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80', title: 'item share', desc: 'Reduce waste by donating or trading clothes, shoes, bags, and more with peers.' },
+  { img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80', title: 'eco map', desc: 'Discover green zones, recycling hubs, and sustainable stores near you.' },
+  { img: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80', title: 'learn & earn', desc: 'Take daily quizzes and scan initiative QR codes to build your eco-knowledge.' },
 ];
+
+
+
 
 export default function HomePage() {
   const { navigate } = useApp();
+  const [slide, setSlide] = useState(0);
+  const [state, handleSubmit] = useForm('xzepkqod');
+
+  // Hero Slider
+  useEffect(() => {
+    const timer = setInterval(() => setSlide(s => (s + 1) % 3), 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
-    <main id="main-content" className="home-app">
-
-      {/* ── Hero Section ───────────────────────────────────────────── */}
-      <section className="home-hero-section" aria-label="Hero banner">
-        <div className="home-hero-video-wrapper">
-          {/*
-            VIDEO HERO — autoplay, muted, loop, playsInline.
-            Poster shown while loading and for prefers-reduced-motion users.
-            To use your own video: replace the src below with a hosted <5 MB MP4.
-            WebM source added for smaller file size on Chromium browsers.
-          */}
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="home-hero-video"
-            poster="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=2000"
-            aria-hidden="true"
-          >
-            {/* WebM for Chromium — smaller file */}
-            <source
-              src="https://assets.mixkit.co/videos/preview/mixkit-people-planting-a-tree-27078-large.mp4"
-              type="video/mp4"
-            />
-            {/* Fallback MP4 */}
-            <source
-              src="https://assets.mixkit.co/videos/preview/mixkit-planting-a-small-tree-in-the-forest-34674-large.mp4"
-              type="video/mp4"
-            />
-          </video>
-          {/* Strong gradient scrim — tested against brightest frame */}
-          <div className="home-hero-scrim" aria-hidden="true" />
+    <main className="karo-page">
+      
+      {/* 1. Hero Section */}
+      <section className="karo-hero">
+        <div className="karo-hero-slider">
+          <div className={`karo-hero-slide ${slide === 0 ? 'active' : ''}`} style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=2000)' }} />
+          <div className={`karo-hero-slide ${slide === 1 ? 'active' : ''}`} style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&q=80&w=2000)' }} />
+          <div className={`karo-hero-slide ${slide === 2 ? 'active' : ''}`} style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&q=80&w=2000)' }} />
+          <div className="karo-hero-overlay" />
         </div>
+        
+        <div className="karo-hero-content">
+          <h1 className="karo-heading" style={{ color: '#fff' }}>the time is now.<br/>let's make a green campus possible.</h1>
+        </div>
+      </section>
 
-        <div className="home-hero-content">
-          <p className="home-hero-eyebrow">Together We Create Change <Icon name="leaf" /></p>
-          <h1 className="home-hero-headline">
-            Your campus. <span className="home-hero-accent">Your planet.</span><br />
-            Your action starts here.
-          </h1>
-          <p className="home-hero-sub">
-            Green Hive turns everyday student choices — recycling, sharing items, learning — into measurable environmental impact.
+      {/* 2. Scrolling Stats Ticker */}
+      <section className="karo-ticker-wrap">
+        <div className="karo-ticker">
+          {[...YOUTH_INSIGHTS, ...YOUTH_INSIGHTS].map((item, i) => (
+            <div className="karo-ticker-item" key={i}>
+              <span className="karo-ticker-stat">{item.stat}</span>
+              <span className="karo-ticker-lbl">{item.insight}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. Mission / Rethink Section */}
+      <section className="karo-mission">
+        <div className="karo-mission-text">
+          <span className="karo-eyebrow">take-make-waste is obsolete</span>
+          <h2 className="karo-heading">rethink your legacy</h2>
+          <p style={{ fontSize: '1.2rem', lineHeight: '1.6', color: '#ccc', maxWidth: '600px' }}>
+            Green Hive empowers students to take control of their environmental impact. By making recycling, sharing, and learning effortless, we transform campuses into circular micro-economies.
           </p>
-          <div className="home-hero-ctas">
-            <button className="btn btn-primary home-hero-btn-primary" onClick={() => navigate('recycling')}>
-              <Icon name="recycle" /> Start Recycling
-            </button>
-            <button className="btn home-hero-btn-ghost" onClick={() => navigate('map')}>
-              <Icon name="map" /> Explore the Map
-            </button>
+        </div>
+        <div className="karo-mission-img" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200)' }} />
+      </section>
+
+      {/* 4. Multi-Sector / Solutions */}
+      <section className="karo-section karo-sectors">
+        <span className="karo-eyebrow">we are multi-sectoral</span>
+        <h2 className="karo-heading">we create circular solutions for youth leaders</h2>
+        <div className="karo-sector-grid">
+          {SECTORS.map((s, i) => {
+            const targetRoute = s.title === 'recycling' ? 'recycling' : s.title === 'item share' ? 'share' : s.title === 'eco map' ? 'map' : 'learn';
+            return (
+              <div className="karo-sector-card" key={i} onClick={() => navigate(targetRoute)} style={{ cursor: 'pointer' }}>
+                <img src={s.img} alt={s.title} className="karo-sector-img" />
+                <div className="karo-sector-content">
+                  <h3 className="karo-sector-title">{s.title}</h3>
+                  <p className="karo-sector-desc">{s.desc}</p>
+                  <a href="#" className="karo-link" onClick={(e) => { e.preventDefault(); navigate(targetRoute); }}>learn more <Icon name="arrow-right" /></a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+
+      {/* 6. Audience CTA Cards */}
+      <section className="karo-section karo-audience">
+        <span className="karo-eyebrow">we bring sustainability within your reach</span>
+        <h2 className="karo-heading" style={{ maxWidth: '800px', marginBottom: '1rem' }}>tailored experiences for every changemaker</h2>
+        <div className="karo-audience-grid">
+          <div className="karo-audience-card">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800" className="karo-audience-bg" alt="Students" />
+            <div className="karo-audience-content">
+              <h3>Students</h3>
+              <button className="karo-btn" style={{ background: '#fff', color: 'var(--karo-green)' }} onClick={() => navigate('profile')}>Start Earning Points</button>
+            </div>
+          </div>
+          <div className="karo-audience-card">
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800" className="karo-audience-bg" alt="Campuses" />
+            <div className="karo-audience-content">
+              <h3>Campuses</h3>
+              <button className="karo-btn" style={{ background: '#fff', color: 'var(--karo-green)' }} onClick={() => navigate('map')}>Register Campus</button>
+            </div>
+          </div>
+          <div className="karo-audience-card">
+            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800" className="karo-audience-bg" alt="NGOs" />
+            <div className="karo-audience-content">
+              <h3>NGOs & Brands</h3>
+              <button className="karo-btn" style={{ background: '#fff', color: 'var(--karo-green)' }} onClick={() => navigate('map')}>Partner With Us</button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── Youth & the Environment Today ──────────────────────────── */}
-      <section className="home-section" aria-labelledby="youth-heading">
-        <div className="container">
-          <div className="section-header" style={{ marginBottom: '2.5rem' }}>
-            <div className="badge">Data-Driven</div>
-            <h2 id="youth-heading">Youth &amp; the <span className="text-gradient">Environment</span> Today</h2>
-            <p>Real challenges facing young people in India — and why they matter.</p>
-          </div>
 
-          <div className="youth-insights-grid">
-            {YOUTH_INSIGHTS.map(item => (
-              <div key={item.stat} className="insight-card card" style={{ '--insight-color': item.color, '--insight-bg': item.bg }}>
-                <div className="insight-icon-wrap" style={{ background: item.bg }} aria-hidden="true">
-                  <span className="insight-icon"><Icon name={item.icon} /></span>
-                </div>
-                <div className="insight-stat" style={{ color: item.color }}>{item.stat}</div>
-                <p className="insight-text">{item.insight}</p>
-                <p className="insight-source">Source: {item.source}</p>
-              </div>
+
+      {/* 9. Partners Strip */}
+      <section className="karo-section karo-partners">
+        <span className="karo-eyebrow">leaders trust us</span>
+        <h2 className="karo-heading">driving change together</h2>
+        <div className="karo-partners-scroll">
+          <div className="karo-partners-track">
+            {/* Repeated for infinite scroll effect */}
+            {[1,2,3,4,5,6,1,2,3,4,5,6].map((num, i) => (
+              <img key={i} src={`https://logo.clearbit.com/${['unep.org', 'wwf.org', 'greenpeace.org', 'who.int', 'nature.org', 'oxfam.org'][num-1]}`} alt="Partner Logo" className="karo-partner-logo" onError={(e) => { e.target.style.display = 'none'; }} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── How Green Hive Helps ───────────────────────────────────── */}
-      <section className="home-section home-section-alt" aria-labelledby="helps-heading">
-        <div className="container">
-          <div className="section-header" style={{ marginBottom: '2.5rem' }}>
-            <div className="badge">Solutions</div>
-            <h2 id="helps-heading">How Green Hive <span className="text-gradient">Helps</span></h2>
-            <p>Each insight above maps directly to a feature built to tackle it.</p>
-          </div>
+      {/* 10. Testimonials / Vision */}
+      <section className="karo-section karo-testimonials">
+        <span className="karo-eyebrow" style={{ color: '#a5d6a7' }}>our vision</span>
+        <h2 className="karo-heading">why we built green hive.</h2>
+        <div className="karo-test-grid">
+          {[
+            { q: "We believe every individual has the power to make a difference. Green Hive was built to turn climate anxiety into daily, rewarding action.", auth: "Our Mission", title: "Empowering Action" },
+            { q: "A circular campus is possible when sharing becomes easier than buying new. We're providing the digital tools to make thrift and sharing the default.", auth: "Our Vision", title: "Circular Economy" },
+            { q: "Sustainability shouldn't be a chore. By gamifying eco-friendly habits, we want to prove that saving the planet can be engaging, social, and fun.", auth: "Our Promise", title: "Rewarding Impact" }
+          ].map((t, i) => (
+            <div className="karo-test-card" key={i}>
+              <div className="karo-test-quote">"{t.q}"</div>
+              <div className="karo-test-author">{t.auth}</div>
+              <div className="karo-test-title">{t.title}</div>
+            </div>
+          ))}
+        </div>
+      </section>
 
-          <div className="helps-grid">
-            {YOUTH_INSIGHTS.map(item => (
-              <div key={item.feature} className="helps-card card" onClick={() => navigate(item.feature)} role="button" tabIndex={0} onKeyDown={e => e.key === 'Enter' && navigate(item.feature)}>
-                <div className="helps-card-top" style={{ background: item.bg }}>
-                  <span className="helps-icon" aria-hidden="true"><Icon name={item.icon} /></span>
-                  <span className="helps-chip" style={{ color: item.color, background: item.bg, border: `1px solid ${item.color}` }}>
-                    {item.featureLabel}
-                  </span>
-                </div>
-                <div className="helps-card-body">
-                  <p className="helps-text">{item.fix}</p>
-                  <span className="helps-link" style={{ color: item.color }}>Open {item.featureLabel} →</span>
+
+
+      {/* 12. Contact Form */}
+      <section className="karo-section karo-contact">
+        <span className="karo-eyebrow">let's make this possible</span>
+        <h2 className="karo-heading">together</h2>
+        
+        <form className="karo-form" onSubmit={handleSubmit}>
+          {state.succeeded ? (
+            <div style={{ textAlign: 'center', padding: '3rem 0', color: 'var(--karo-green)' }}>
+              <Icon name="check-circle" style={{ fontSize: '4rem', marginBottom: '1rem' }} />
+              <h2>Thank you for reaching out!</h2>
+              <p>We've received your details and will get back to you shortly.</p>
+            </div>
+          ) : (
+            <>
+              <div className="karo-role-radios">
+                <span style={{ fontWeight: '700', marginRight: '1rem' }}>I am:</span>
+                {['A Student', 'A Campus Admin', 'An NGO/Brand'].map((role) => (
+                  <label className="karo-radio-label" key={role}>
+                    <input type="radio" name="role" required /> {role}
+                  </label>
+                ))}
+              </div>
+              
+              <div className="karo-form-grid">
+                <input type="text" name="name" className="karo-input" placeholder="Full Name *" required />
+                <input type="email" name="email" className="karo-input" placeholder="Email Address *" required />
+                <input type="text" name="organization" className="karo-input" placeholder="Organization / Campus" />
+                <input type="tel" name="phone" className="karo-input" placeholder="Phone Number" />
+                <select name="subject" className="karo-input full" required>
+                  <option value="">How can we help you? *</option>
+                  <option>Register my campus</option>
+                  <option>Partner for an eco-drive</option>
+                  <option>Feedback & Support</option>
+                  <option>Other</option>
+                </select>
+                <textarea name="message" className="karo-input full" placeholder="Your Message" rows="4"></textarea>
+                <div className="full" style={{ textAlign: 'right' }}>
+                  <button type="submit" className="karo-btn" disabled={state.submitting}>
+                    {state.submitting ? 'Submitting...' : 'Submit Details'}
+                  </button>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
+            </>
+          )}
+        </form>
       </section>
 
-      {/* ── Why Green Hive ────────────────────────────────────────── */}
-      <section className="home-section" aria-labelledby="why-heading">
-        <div className="container">
-          <div className="section-header" style={{ marginBottom: '2.5rem' }}>
-            <div className="badge">Platform</div>
-            <h2 id="why-heading">Why <span className="text-gradient">Green Hive?</span></h2>
-            <p>Five reasons students choose us as their eco companion.</p>
-          </div>
-
-          <div className="why-gh-list">
-            {WHY_GH.map((item, i) => (
-              <div key={i} className="why-gh-row card">
-                <div className="why-gh-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
-                <div className="why-gh-icon" aria-hidden="true"><Icon name={item.icon} /></div>
-                <div className="why-gh-body">
-                  <h3 className="why-gh-title">{item.title}</h3>
-                  <p className="why-gh-desc">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Closing CTA ───────────────────────────────────────────── */}
-      <section className="home-cta" aria-label="Call to action">
-        <div className="home-cta-inner">
-          <p className="home-cta-eyebrow">Ready to act?</p>
-          <p className="home-cta-title">Every small action counts. Start yours today.</p>
-          <div className="home-cta-btns">
-            <button id="cta-recycle-btn" className="btn btn-primary" onClick={() => navigate('recycling')}><Icon name="recycle" /> Recycle</button>
-            <button id="cta-share-btn"   className="btn btn-ghost-white" onClick={() => navigate('share')}><Icon name="handshake" /> Share Items</button>
-            <button id="cta-learn-btn"   className="btn btn-ghost-white" onClick={() => navigate('learn')}><Icon name="book" /> Learn</button>
-            <button id="cta-map-btn"     className="btn btn-ghost-white" onClick={() => navigate('map')}><Icon name="map" /> Map</button>
-          </div>
-        </div>
-      </section>
-
-      <div style={{ height: '1.5rem' }} aria-hidden="true" />
     </main>
   );
 }

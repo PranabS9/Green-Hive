@@ -288,7 +288,7 @@ export default function SortingGuide() {
             onClick={() => setActiveFilter('all')}
             aria-pressed={activeFilter === 'all'}
           >
-            🗂️ All
+            All
           </button>
           {CATEGORIES.map(cat => (
             <button

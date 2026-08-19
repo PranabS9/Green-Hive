@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { getPins } from '../services/api';
 
 // ── Fix default Leaflet marker icon ──────────────────────────────────────────
 delete L.Icon.Default.prototype._getIconUrl;
@@ -16,9 +15,9 @@ L.Icon.Default.mergeOptions({
 // ── Org category config ───────────────────────────────────────────────────────
 const ORG_CATEGORIES = {
   ngo:       { label: 'NGO',            color: '#2E7D32', bg: 'rgba(46,125,50,0.15)',   emoji: 'leaf', chipClass: 'map-chip-ngo'       },
-  govt:      { label: 'Govt. Agency',   color: '#0277BD', bg: 'rgba(2,119,189,0.15)',   emoji: '<Icon name="landmark" />', chipClass: 'map-chip-govt'      },
-  municipal: { label: 'Municipal Corp.',color: '#FDD835', bg: 'rgba(253,216,53,0.15)',  emoji: '<Icon name="building-2" />', chipClass: 'map-chip-municipal' },
-  community: { label: 'Community',      color: '#E8652A', bg: 'rgba(232,101,42,0.15)',  emoji: 'handshake', chipClass: 'map-chip-community' },
+  govt:      { label: 'Govt. Agency',   color: '#0277BD', bg: 'rgba(2,119,189,0.15)',   emoji: 'landmark', chipClass: 'map-chip-govt'      },
+  municipal: { label: 'Municipal Corp.',color: '#FDD835', bg: 'rgba(253,216,53,0.15)',  emoji: 'city', chipClass: 'map-chip-municipal' },
+  community: { label: 'Community',      color: '#E8652A', bg: 'rgba(232,101,42,0.15)',  emoji: 'people', chipClass: 'map-chip-community' },
 };
 
 // ── AQI severity — uses existing palette tokens as inline values ──────────────
@@ -30,6 +29,20 @@ const ENV_SEVERITY = {
 
 // ── Radius options (km) ───────────────────────────────────────────────────────
 const RADIUS_OPTIONS = [5, 10, 25];
+
+// ── Mock Data for Pins ────────────────────────────────────────────────────────
+const MOCK_ORGS = [
+  { id: 1, type: 'ngo', name: 'Green Earth Foundation', city: 'Bhopal', coordinates: [23.2599, 77.4126], icon: 'leaf', description: 'Local NGO planting trees.', activity: 'Tree plantation drive', website: '#', contact: 'contact@gef.org' },
+  { id: 2, type: 'govt', name: 'MP Pollution Control Board', city: 'Bhopal', coordinates: [23.25, 77.4], icon: 'building', description: 'Govt agency monitoring pollution.', website: '#', contact: 'info@mppcb.gov' }
+];
+
+const MOCK_LOCS = [
+  { id: 1, name: 'Bhopal Recycling Center', suburb: 'MP Nagar', coordinates: [23.233, 77.433], address: 'Zone 1, MP Nagar', hours: '9 AM - 6 PM', categories: ['plastic', 'paper', 'ewaste'] }
+];
+
+const MOCK_ENV = [
+  { id: 1, city: 'Bhopal', coordinates: [23.2599, 77.4126], aqi: 120, aqiSeverity: 'medium', aqiLabel: 'Moderate', wasteLabel: '500 tonnes', greenCoverPct: 22, note: 'Slightly elevated AQI' }
+];
 
 // ── Custom DivIcon factory ────────────────────────────────────────────────────
 function createOrgIcon(type) {
@@ -112,12 +125,22 @@ async function fetchOverpassRecycling(lat, lon, radiusKm) {
 }
 
 // ── Main MapPage Component ────────────────────────────────────────────────────
+function loadMapData(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved) return JSON.parse(saved);
+  } catch (_) {}
+  const data = fallback;
+  try { localStorage.setItem(key, JSON.stringify(data)); } catch (_) {}
+  return data;
+}
+
 export default function MapPage() {
-  const [organizationsData, setOrganizationsData] = useState([]);
-  const [locationsData, setLocationsData] = useState([]);
-  const [envData, setEnvData] = useState([]);
-  const [apiLoading, setApiLoading] = useState(true);
-  const [apiError, setApiError] = useState(null);
+  const [organizationsData] = useState(() => loadMapData('gh-map-orgs', MOCK_ORGS));
+  const [locationsData]     = useState(() => loadMapData('gh-map-locs', MOCK_LOCS));
+  const [envData]           = useState(() => loadMapData('gh-map-env',  MOCK_ENV));
+  const [apiLoading]        = useState(false);
+  const [apiError]          = useState(null);
 
   const [searchQuery, setSearchQuery]         = useState('');
   const [activeLayer, setActiveLayer]         = useState('orgs');
@@ -132,29 +155,6 @@ export default function MapPage() {
   const [osmLoading, setOsmLoading]           = useState(false);
   const [osmError, setOsmError]               = useState('');
   const [showLegend, setShowLegend]           = useState(false);
-
-  useEffect(() => {
-    fetchMapData();
-  }, []);
-
-  const fetchMapData = async () => {
-    setApiLoading(true);
-    setApiError(null);
-    try {
-      const [orgs, locs, env] = await Promise.all([
-        getPins('organizations'),
-        getPins('locations'),
-        getPins('envData'),
-      ]);
-      setOrganizationsData(orgs || []);
-      setLocationsData(locs || []);
-      setEnvData(env || []);
-    } catch (err) {
-      setApiError(err.message);
-    } finally {
-      setApiLoading(false);
-    }
-  };
 
   const showOrgs = activeLayer === 'orgs' || activeLayer === 'both';
   const showEnv  = activeLayer === 'env'  || activeLayer === 'both';

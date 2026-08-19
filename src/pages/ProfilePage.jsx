@@ -313,7 +313,7 @@ export default function ProfilePage() {
                   {[
                     { label: 'CO₂ Saved',     value: `${(user.recycled * 0.8 + user.donated * 0.5).toFixed(1)} kg`, bar: Math.min(100, user.recycled * 2),    color: 'var(--primary)' },
                     { label: 'Water Conserved',value: `${(user.recycled * 45).toFixed(0)} L`,                       bar: Math.min(100, user.recycled * 2.5),  color: 'var(--sky)' },
-                    { label: 'Food Saved',     value: `${(user.donated * 0.3).toFixed(1)} kg`,                      bar: Math.min(100, user.donated * 5),     color: 'var(--earth)' },
+                    { label: 'Items Donated',    value: `${user.donated} items`,                        bar: Math.min(100, user.donated * 5),     color: 'var(--earth)' },
                     { label: 'Landfill Reduced',value: `${(user.recycled * 0.1).toFixed(2)} m³`,                    bar: Math.min(100, user.recycled * 3),    color: 'var(--yellow)' },
                   ].map(item => (
                     <div key={item.label} style={{ marginBottom: '1.25rem' }}>
@@ -333,8 +333,8 @@ export default function ProfilePage() {
                   ))}
 
                   <div className="alert alert-info" style={{ marginTop: '1rem' }}>
-                    <span>ℹ️</span>
-                    <span style={{ fontSize: '0.82rem' }}>Estimates based on average recycling and food-sharing impact data.</span>
+                    <span><Icon name="info" /></span>
+                    <span style={{ fontSize: '0.82rem' }}>Estimates based on average recycling and item-sharing impact data.</span>
                   </div>
                 </div>
               </div>
@@ -370,7 +370,7 @@ export default function ProfilePage() {
               <div style={{ textAlign: 'center', marginTop: '2rem', padding: '1.5rem', background: 'var(--bg-card)', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-card)' }}>
                 <p>
                   <strong>{user.badges.length}</strong> of <strong>{badgesData.length}</strong> badges unlocked
-                  {user.badges.length === 0 && ' — start recycling, sharing food, and taking quizzes to earn your first!'}
+                  {user.badges.length === 0 && ' — start recycling, sharing items, and taking quizzes to earn your first!'}
                 </p>
               </div>
             </div>

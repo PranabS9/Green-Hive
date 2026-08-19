@@ -1,7 +1,6 @@
 import Icon from '../components/Icon';
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
-import { getShares, createShare } from '../services/api';
 
 const CATEGORIES = ['All', 'Clothes', 'Shoes', 'Other'];
 const CONDITIONS = ['New', 'Good', 'Worn'];
@@ -18,6 +17,23 @@ function timeAgo(dateStr) {
   if (diff < 1440) return `${Math.floor(diff / 60)}h ago`;
   return `${Math.floor(diff / 1440)}d ago`;
 }
+
+const HARDCODED_POSTS = [
+  {
+    id: 'mock_share_1',
+    title: 'Vintage Denim Jacket',
+    category: 'Clothes',
+    condition: 'Good',
+    description: 'A well-loved blue denim jacket. Slightly faded but still has plenty of life left. Size Medium. Giving it away because I bought a new one.',
+    pickup: 'Hostel Block B, Room 302',
+    distance: '1.2 km',
+    postedBy: 'Rahul M.',
+    avatar: 'RM',
+    postedAt: new Date(Date.now() - 3600000).toISOString(),
+    photo: null,
+    emoji: 'shirt',
+  }
+];
 
 /* ── Item Detail Sheet ──────────────────────────────────────── */
 function ItemDetailSheet({ item, onClose, onMessage }) {
@@ -80,22 +96,26 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
     description: '',
     pickup: '',
   });
-  const [photos, setPhotos] = useState([]); // up to 4 dataURLs
+  const [photos, setPhotos] = useState([]); // single dataURL array
   const fileInputRef = useRef();
 
   const handlePhotoChange = (e) => {
-    const files = Array.from(e.target.files).slice(0, 4 - photos.length);
-    files.forEach(file => {
+    const file = e.target.files[0];
+    if (file) {
       const reader = new FileReader();
-      reader.onload = ev => setPhotos(p => [...p, ev.target.result].slice(0, 4));
+      reader.onload = ev => setPhotos([ev.target.result]);
       reader.readAsDataURL(file);
-    });
+    }
   };
 
   const removePhoto = idx => setPhotos(p => p.filter((_, i) => i !== idx));
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (photos.length === 0) {
+      alert("Please add a photo of the item.");
+      return;
+    }
     onSubmit({
       ...form,
       photos,
@@ -163,7 +183,7 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
         </div>
 
         <div className="form-group">
-          <label className="form-label" htmlFor="share-description">Description</label>
+          <label className="form-label" htmlFor="share-description">Description *</label>
           <textarea
             id="share-description"
             className="form-textarea"
@@ -171,27 +191,27 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
             value={form.description}
             onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
             rows={3}
+            required
           />
         </div>
 
-        {/* Photo upload — up to 4 */}
         <div className="form-group">
           <label className="form-label">
-            Photos <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>(up to 4, optional)</span>
+            Photo *
           </label>
           <div className="share-photo-grid">
             {photos.map((src, i) => (
               <div key={i} className="share-photo-slot share-photo-slot--filled">
-                <img src={src} alt={`Photo ${i + 1}`} />
+                <img src={src} alt="Uploaded item" />
                 <button
                   type="button"
                   className="share-photo-remove"
                   onClick={() => removePhoto(i)}
-                  aria-label={`Remove photo ${i + 1}`}
+                  aria-label="Remove photo"
                 >✕</button>
               </div>
             ))}
-            {photos.length < 4 && (
+            {photos.length === 0 && (
               <button
                 type="button"
                 className="share-photo-slot share-photo-slot--add"
@@ -228,64 +248,51 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
 }
 
 /* ── Main Page ───────────────────────────────────────────────── */
+function loadListings() {
+  try {
+    const saved = localStorage.getItem('gh-shares');
+    if (saved) return JSON.parse(saved);
+  } catch (_) {}
+  return HARDCODED_POSTS;
+}
+
 export default function ShareMarketplacePage() {
   const { awardPoints, addToast, navigate, openThread, user } = useApp();
-  const [listings, setListings] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [listings, setListings] = useState(loadListings);
   const [filter, setFilter] = useState('All');
   const [showForm, setShowForm] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [formSuccess, setFormSuccess] = useState(false);
 
+  // Persist listings to localStorage on every change
   useEffect(() => {
-    fetchShares();
-  }, []);
-
-  const fetchShares = async () => {
-    setLoading(true);
-    setError(null);
     try {
-      const data = await getShares();
-      setListings(data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+      localStorage.setItem('gh-shares', JSON.stringify(listings));
+    } catch (_) {}
+  }, [listings]);
 
   const filtered = filter === 'All' ? listings : listings.filter(l => l.category === filter);
 
-  const handleAddPost = async (data) => {
-    try {
-      // Simulate distance generation and form prep
-      const postData = {
-        title: data.title,
-        category: data.category,
-        condition: data.condition,
-        description: data.description,
-        pickup: data.pickup,
-        distance: '0 km',
-        postedBy: data.postedBy,
-        avatar: data.avatar,
-        postedAt: new Date().toISOString(),
-        photo: data.photo || null,
-        emoji: data.emoji,
-      };
-      
-      const newShare = await createShare(postData);
-      // Fallback if backend doesn't return the full created object
-      const addedShare = newShare || { ...postData, id: Date.now() };
-
-      setListings(prev => [addedShare, ...prev]);
-      awardPoints(20, 'Item posted — nice sharing!');
-      setFormSuccess(true);
-      setShowForm(false);
-      setTimeout(() => setFormSuccess(false), 4000);
-    } catch (err) {
-      addToast('error', 'Post Failed', err.message || 'Could not post the item.');
-    }
+  const handleAddPost = (data) => {
+    const postData = {
+      title: data.title,
+      category: data.category,
+      condition: data.condition,
+      description: data.description,
+      pickup: data.pickup,
+      distance: '0 km',
+      postedBy: data.postedBy,
+      avatar: data.avatar,
+      postedAt: new Date().toISOString(),
+      photo: data.photo || null,
+      emoji: data.emoji,
+      id: `share_${Date.now()}`,
+    };
+    setListings(prev => [postData, ...prev]);
+    awardPoints(20, 'Item posted — nice sharing!');
+    setFormSuccess(true);
+    setShowForm(false);
+    setTimeout(() => setFormSuccess(false), 4000);
   };
 
   const handleMessagePoster = (item) => {
@@ -351,22 +358,8 @@ export default function ShareMarketplacePage() {
             />
           )}
 
-          {/* Item grid / Loading / Error states */}
-          {loading ? (
-            <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-muted)' }}>
-              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="loader" className="spin" /></div>
-              <h3>Loading shared items...</h3>
-            </div>
-          ) : error ? (
-            <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--reward)' }}>
-              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="alert-triangle" /></div>
-              <h3>Failed to load items</h3>
-              <p>{error}</p>
-              <button className="btn btn-outline" style={{ marginTop: '1rem' }} onClick={fetchShares}>
-                <Icon name="refresh-cw" /> Try Again
-              </button>
-            </div>
-          ) : filtered.length === 0 ? (
+          {/* Item grid */}
+          {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-muted)' }}>
               <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="handshake" /></div>
               <h3>No items in this category</h3>
@@ -414,6 +407,7 @@ export default function ShareMarketplacePage() {
               })}
             </div>
           )}
+
 
           {/* Impact note */}
           <div style={{ textAlign: 'center', marginTop: '3rem', padding: '2rem', background: 'var(--bg-card)', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-card)' }}>

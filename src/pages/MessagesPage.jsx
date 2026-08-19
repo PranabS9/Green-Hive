@@ -225,7 +225,17 @@ function ChatView({ thread, onBack }) {
             <span className="chat-item-ref-label">Discussing item</span>
             <span className="chat-item-ref-name">{thread.itemTitle}</span>
           </div>
-          <span className="chat-item-ref-badge">Share</span>
+          <button 
+            className="chat-item-ref-badge"
+            onClick={() => {
+              if (navigator.share) {
+                navigator.share({ title: thread.itemTitle, text: `Check out this item on Green Hive: ${thread.itemTitle}` }).catch(() => {});
+              }
+            }}
+            style={{ cursor: 'pointer', border: 'none', background: 'var(--primary)', color: '#fff', padding: '0.25rem 0.6rem', borderRadius: 'var(--radius-full)', fontSize: '0.7rem', fontWeight: 'bold' }}
+          >
+            SHARE
+          </button>
         </div>
       )}
 

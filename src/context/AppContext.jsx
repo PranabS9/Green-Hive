@@ -1,4 +1,3 @@
-import Icon from '../components/Icon';
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import leaderboardData from '../data/leaderboard.json';
 import badgesData from '../data/badges.json';
@@ -28,10 +27,15 @@ const SEED_THREADS = [
   },
 ];
 
-export function AppProvider({ children }) {
-  // Theme
-  const [theme, setTheme] = useState(() => localStorage.getItem('gh-theme') || 'light');
+function loadThreads() {
+  try {
+    const saved = localStorage.getItem('gh-threads');
+    if (saved) return JSON.parse(saved);
+  } catch (_) {}
+  return SEED_THREADS;
+}
 
+export function AppProvider({ children }) {
   // Current user (demo: user id 0)
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('gh-user');
@@ -67,8 +71,15 @@ export function AppProvider({ children }) {
   // Which action was just logged — triggers hero animation (null | 'recycling' | 'share')
   const [lastLoggedAction, setLastLoggedAction] = useState(null);
 
-  // ── Messages (DM threads) ─────────────────────────────────────────────────
-  const [threads, setThreads] = useState(SEED_THREADS);
+  // ── Messages (DM threads) — persisted to localStorage ──────────────────────
+  const [threads, setThreads] = useState(loadThreads);
+
+  // Persist threads to localStorage whenever they change
+  useEffect(() => {
+    try {
+      localStorage.setItem('gh-threads', JSON.stringify(threads));
+    } catch (_) {}
+  }, [threads]);
 
   /** Total unread count across all threads */
   const unreadTotal = threads.reduce((sum, t) => sum + t.unreadCount, 0);
@@ -135,18 +146,15 @@ export function AppProvider({ children }) {
     );
   }, []);
 
-  // Apply theme
+  // Always keep light theme on the document
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('gh-theme', theme);
-  }, [theme]);
+    document.documentElement.setAttribute('data-theme', 'light');
+  }, []);
 
   // Persist user
   useEffect(() => {
     localStorage.setItem('gh-user', JSON.stringify(user));
   }, [user]);
-
-  const toggleTheme = () => setTheme(t => t === 'light' ? 'dark' : 'light');
 
   // Add toast
   const addToast = useCallback((icon, title, message) => {
@@ -219,7 +227,7 @@ export function AppProvider({ children }) {
   const unlockBadge = useCallback((badgeId) => {
     setUser(prev => {
       if (prev.badges.includes(badgeId)) return prev;
-      addToast('🏅', 'Badge Unlocked!', badgesData.find(b => b.id === badgeId)?.name || badgeId);
+      addToast('award', 'Badge Unlocked!', badgesData.find(b => b.id === badgeId)?.name || badgeId);
       return { ...prev, badges: [...prev.badges, badgeId] };
     });
   }, [addToast]);
@@ -251,9 +259,14 @@ export function AppProvider({ children }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  // Logout — clear auth flag and reload to show login screen
+  const logout = useCallback(() => {
+    localStorage.removeItem('gh-auth');
+    window.location.reload();
+  }, []);
+
   return (
     <AppContext.Provider value={{
-      theme, toggleTheme,
       user, setUser,
       leaderboard,
       toasts, addToast, removeToast,
@@ -265,6 +278,7 @@ export function AppProvider({ children }) {
       unlockBadge,
       mealsAvailable,
       lastLoggedAction,
+      logout,
       // Messages
       threads,
       unreadTotal,

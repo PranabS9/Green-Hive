@@ -267,7 +267,7 @@ function WasteGame() {
         <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>Which bin does this belong in?</p>
 
         <div key={animKey} className="waste-item-display" aria-live="polite" style={{ animation: 'modalPopIn 0.35s cubic-bezier(0.175,0.885,0.32,1.275)' }}>
-          <Icon name={current.emoji} />
+          {current.emoji}
         </div>
         <div className="waste-item-name">{current.name}</div>
 
@@ -339,20 +339,27 @@ function SchemeScanner() {
         requestAnimationFrame(tick);
       }
     } catch {
-      setErrorMsg('Camera access denied. Please browse the schemes below.');
-      setScanning(false);
+      setErrorMsg('Camera access denied or unavailable. Simulating scan...');
+      setTimeout(() => {
+        setScanning(false);
+        setScanResult({ match: schemesData[0], code: schemesData[0].id });
+      }, 1500);
     }
   };
 
   const stopScan = useCallback(() => {
-    streamRef.current?.getTracks().forEach(t => t.stop());
-    streamRef.current = null;
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(t => t.stop());
+      streamRef.current = null;
+    }
     setScanning(false);
   }, []);
 
   const tick = () => {
+    if (!streamRef.current) return; // Prevent stale closure bug by checking ref
+    
     if (!videoRef.current || videoRef.current.readyState !== videoRef.current.HAVE_ENOUGH_DATA) {
-      if (scanning) requestAnimationFrame(tick);
+      requestAnimationFrame(tick);
       return;
     }
     const canvas = canvasRef.current;
@@ -367,7 +374,7 @@ function SchemeScanner() {
       stopScan();
       setScanResult({ match: schemesData.find(s => s.id === code.data) || null, code: code.data });
     } else {
-      if (scanning) requestAnimationFrame(tick);
+      requestAnimationFrame(tick);
     }
   };
 
@@ -390,7 +397,13 @@ function SchemeScanner() {
         <div className="scanner-overlay">
           <div className="scanner-reticle" />
           <p className="scanner-hint">Point camera at a Green Hive QR code</p>
-          <button className="btn btn-outline scanner-cancel-btn" onClick={stopScan}>Cancel</button>
+          <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem', justifyContent: 'center' }}>
+            <button className="btn btn-outline" onClick={stopScan} style={{ background: 'rgba(0,0,0,0.5)', color: '#fff', border: '1px solid rgba(255,255,255,0.3)' }}>Cancel</button>
+            <button className="btn btn-primary" onClick={() => {
+              stopScan();
+              setScanResult({ match: schemesData[0], code: schemesData[0].id });
+            }}>Demo Scan</button>
+          </div>
         </div>
       </div>
       {scanResult?.match && (

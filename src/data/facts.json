@@ -25,7 +25,7 @@
     "source": "WHO"
   },
   {
-    "icon": "🌡️",
+    "icon": "flame",
     "fact": "If food waste were a country, it would be the third-largest emitter of greenhouse gases in the world.",
     "source": "IPCC"
   },
@@ -45,7 +45,7 @@
     "source": "Energy Star"
   },
   {
-    "icon": "👕",
+    "icon": "shirt",
     "fact": "It takes 2,700 litres of water to make one cotton shirt — enough for one person to drink for 2.5 years.",
     "source": "WWF"
   },
@@ -60,7 +60,7 @@
     "source": "EarthDay"
   },
   {
-    "icon": "🐢",
+    "icon": "waves",
     "fact": "By 2050, there could be more plastic in the ocean than fish (by weight).",
     "source": "Ellen MacArthur Foundation"
   },
@@ -70,7 +70,7 @@
     "source": "Center for Biological Diversity"
   },
   {
-    "icon": "🌲",
+    "icon": "tree",
     "fact": "Deforestation accounts for about 10% of global greenhouse gas emissions.",
     "source": "Rainforest Alliance"
   },
@@ -85,12 +85,12 @@
     "source": "National Geographic"
   },
   {
-    "icon": "🐝",
+    "icon": "sprout",
     "fact": "Bees pollinate 70 of the around 100 crop species that feed 90% of the world. Without them, we would struggle to survive.",
     "source": "BBC"
   },
   {
-    "icon": "🚗",
+    "icon": "truck",
     "fact": "Leaving your car engine idling for just one minute produces more carbon monoxide than restarting the engine.",
     "source": "EDF"
   },

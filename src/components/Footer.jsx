@@ -6,70 +6,74 @@ export default function Footer() {
   const { navigate } = useApp();
 
   return (
-    <footer className="footer" role="contentinfo">
-      <div className="container">
-        <div className="footer-grid">
-          {/* Brand */}
-          <div className="footer-brand">
-            <div className="nav-brand" style={{ marginBottom: '1rem' }}>
-              <div className="nav-brand-icon"><Icon name="leaf" /></div>
-              <span style={{ color: '#fff', WebkitTextFillColor: '#fff' }}>Green Hive</span>
-            </div>
-            <p>Together We Create Change. Empowering students and communities to reduce waste, share food, and build a greener tomorrow.</p>
-            <div className="footer-social" style={{ marginTop: '1.25rem' }}>
-              {[<><Icon name="camera" /> 🐦',' </>,'💼','▶️'].map((icon, i) => (
-                <button key={i} className="social-btn" aria-label={`Social link ${i+1}`}><Icon name={icon} /></button>
-              ))}
-            </div>
+    <footer className="karo-footer" role="contentinfo">
+      <div className="karo-footer-grid">
+        {/* Brand Column */}
+        <div className="karo-footer-col">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.5rem', fontWeight: '800', color: 'var(--karo-green-light)', marginBottom: '1rem' }}>
+            <Icon name="leaf" /> Green Hive
           </div>
-
-          {/* Platform */}
-          <div className="footer-col">
-            <h4>Platform</h4>
-            <ul>
-              {[
-                { label: 'Home', page: 'home' },
-                { label: 'Recycling Guide', page: 'recycling' },
-                { label: 'Food Share', page: 'food' },
-                { label: 'Learn & Quiz', page: 'learn' },
-                { label: 'My Profile', page: 'profile' },
-              ].map(l => (
-                <li key={l.page}>
-                  <button onClick={() => navigate(l.page)}>{l.label}</button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Learn */}
-          <div className="footer-col">
-            <h4>Learn</h4>
-            <ul>
-              {['Eco Quiz', 'Sorting Game', 'Recycling Tips', 'Composting 101', 'E-Waste Guide'].map(item => (
-                <li key={item}>
-                  <button onClick={() => navigate('learn')}>{item}</button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* About */}
-          <div className="footer-col">
-            <h4>About</h4>
-            <ul>
-              {['About Green Hive', 'Our Mission', 'Community Rules', 'Privacy Policy', 'Contact Us'].map(item => (
-                <li key={item}>
-                  <a href="#" onClick={e => e.preventDefault()}>{item}</a>
-                </li>
-              ))}
-            </ul>
+          <p style={{ color: '#ccc', lineHeight: '1.6', fontSize: '0.9rem', marginBottom: '2rem' }}>
+            Together We Create Change.<br/> Empowering students and communities to reduce waste, share items, and build a greener tomorrow.
+          </p>
+          <div className="karo-socials">
+            <a href="https://twitter.com/greenhive" target="_blank" rel="noopener noreferrer" className="karo-social-icon"><Icon name="twitter" /></a>
+            <a href="https://linkedin.com/company/greenhive" target="_blank" rel="noopener noreferrer" className="karo-social-icon"><Icon name="linkedin" /></a>
+            <a href="https://instagram.com/greenhive" target="_blank" rel="noopener noreferrer" className="karo-social-icon"><Icon name="instagram" /></a>
           </div>
         </div>
 
-        <div className="footer-bottom">
-          <p>© 2026 Green Hive. Built with <Icon name="heart" /> for a greener planet. Student Project – Front-End Engineering II.</p>
-          <p>Motto: <em>"Together We Create Change."</em></p>
+        {/* Take Action */}
+        <div className="karo-footer-col">
+          <h4>take action</h4>
+          <ul className="karo-footer-links">
+            {[
+              { label: 'Recycle E-Waste', page: 'recycling' },
+              { label: 'Share Items', page: 'share' },
+              { label: 'Eco Map', page: 'map' },
+              { label: 'Learn & Earn', page: 'learn' }
+            ].map(l => (
+              <li key={l.page}>
+                <a href="#" onClick={(e) => { e.preventDefault(); navigate(l.page); }}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        {/* Other Links */}
+        <div className="karo-footer-col">
+          <h4>other links</h4>
+          <ul className="karo-footer-links">
+            {['About Us', 'Our Mission', 'Careers', 'Privacy Policy', 'Terms of Use'].map(item => (
+              <li key={item}>
+                <a href="#" onClick={e => e.preventDefault()}>{item}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Connect */}
+        <div className="karo-footer-col">
+          <h4>connect</h4>
+          <ul className="karo-footer-links">
+            <li style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start', color: '#ccc', fontSize: '0.9rem', marginBottom: '1rem' }}>
+              <Icon name="map-pin" />
+              <span>Green Hive HQ,<br/>Student Union Bldg, Campus 1</span>
+            </li>
+            <li style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', color: '#ccc', fontSize: '0.9rem', marginBottom: '1rem' }}>
+              <Icon name="phone" />
+              <span>1800 123 4567 (Toll-Free)</span>
+            </li>
+            <li style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', color: '#ccc', fontSize: '0.9rem' }}>
+              <Icon name="message-square" />
+              <span>+91 98765 43210 (WhatsApp)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="karo-copyright">
+        © 2026 Green Hive. Built for a greener planet.
       </div>
     </footer>
   );

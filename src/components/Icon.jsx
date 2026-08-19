@@ -75,8 +75,48 @@ import {
   AlertTriangle,
   Circle,
   Gamepad2,
-  Factory
+  Factory,
+  Lock,
+  LogIn,
+  Eye,
+  EyeOff,
+  Loader,
+  Tag,
+  Edit2,
+  Paperclip,
+  Navigation,
+  ChevronRight,
+  Phone,
+  MessageSquare
 } from 'lucide-react';
+
+const TwitterIcon = ({ size = '1em', color = 'currentColor', ...props }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+  </svg>
+);
+
+const LinkedinIcon = ({ size = '1em', color = 'currentColor', ...props }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
+const InstagramIcon = ({ size = '1em', color = 'currentColor', ...props }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
+
+const FacebookIcon = ({ size = '1em', color = 'currentColor', ...props }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  </svg>
+);
 
 const iconMap = {
   globe: Globe,
@@ -143,12 +183,9 @@ const iconMap = {
   footprints: Footprints,
   briefcase: Briefcase,
   'refresh-cw': RefreshCw,
-  zap: Zap,
-  settings: Settings,
   microscope: Microscope,
   landmark: Landmark,
   'bar-chart': BarChart,
-  building: Building,
   'building-2': Building2,
   waves: Waves,
   'utensils-crossed': UtensilsCrossed,
@@ -158,13 +195,36 @@ const iconMap = {
   circle: Circle,
   gamepad2: Gamepad2,
   factory: Factory,
+  lock: Lock,
+  'log-in': LogIn,
+  login: LogIn,
+  eye: Eye,
+  'eye-off': EyeOff,
+  loader: Loader,
+  tag: Tag,
+  'edit-2': Edit2,
+  paperclip: Paperclip,
+  navigation: Navigation,
+  'map-pin': MapPin,
+  'chevron-right': ChevronRight,
+  'arrow-right': ArrowRight,
+  'trending-up': TrendingUp,
+  'edit': Edit2,
+  'city': Building2,
+  'people': Users,
+  'twitter': TwitterIcon,
+  'linkedin': LinkedinIcon,
+  'instagram': InstagramIcon,
+  'facebook': FacebookIcon,
+  'phone': Phone,
+  'message-square': MessageSquare
 };
 
 export default function Icon({ name, size = '1em', color = 'currentColor', className = '', ...props }) {
   const IconComponent = iconMap[name?.toLowerCase()];
   
   if (!IconComponent) {
-    return <span className={`icon-fallback ${className}`} {...props}>❓</span>;
+    return <span className={`icon-fallback ${className}`} {...props}></span>;
   }
   
   return <IconComponent size={size} color={color} className={className} {...props} />;

@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import ToastContainer from './components/ToastContainer';
 import IntroSplash from './components/IntroSplash';
+import LoginPage from './pages/LoginPage';
 import HomePage from './pages/HomePage';
 import RecyclingPage from './pages/RecyclingPage';
 import ShareMarketplacePage from './pages/ShareMarketplacePage';
@@ -66,6 +68,8 @@ function AppContent() {
         {renderPage()}
       </div>
 
+      <Footer />
+
       {/* Toasts */}
       <ToastContainer />
     </div>
@@ -73,6 +77,14 @@ function AppContent() {
 }
 
 export default function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () => localStorage.getItem('gh-auth') === 'true'
+  );
+
+  if (!isAuthenticated) {
+    return <LoginPage onLogin={() => setIsAuthenticated(true)} />;
+  }
+
   return (
     <AppProvider>
       <AppContent />

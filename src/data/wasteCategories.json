@@ -4,31 +4,31 @@
     "category": "Recycling",
     "color": "#66BB6A",
     "binColor": "Green",
-    "emoji": "recycle",
+    "emoji": "♻️",
     "items": [
       {
         "name": "Cardboard Box",
-        "emoji": "package",
+        "emoji": "📦",
         "tip": "Flatten before recycling"
       },
       {
         "name": "Newspaper",
-        "emoji": "file-text",
+        "emoji": "📰",
         "tip": "Remove staples if possible"
       },
       {
         "name": "Glass Bottle",
-        "emoji": "flask-conical",
+        "emoji": "🍾",
         "tip": "Rinse and remove caps"
       },
       {
         "name": "Aluminium Can",
-        "emoji": "database",
+        "emoji": "🥫",
         "tip": "Crush to save space"
       },
       {
         "name": "Plastic Bottle",
-        "emoji": "package",
+        "emoji": "🧴",
         "tip": "Remove cap and rinse"
       }
     ]
@@ -38,31 +38,31 @@
     "category": "Organic / Compost",
     "color": "#8D6E63",
     "binColor": "Brown",
-    "emoji": "sprout",
+    "emoji": "🌱",
     "items": [
       {
         "name": "Banana Peel",
-        "emoji": "leaf",
+        "emoji": "🍌",
         "tip": "Great for compost!"
       },
       {
         "name": "Apple Core",
-        "emoji": "sprout",
+        "emoji": "🍎",
         "tip": "Compostable organic waste"
       },
       {
         "name": "Tea Bag",
-        "emoji": "coffee",
+        "emoji": "🍵",
         "tip": "Remove staple if any"
       },
       {
         "name": "Vegetable Peel",
-        "emoji": "circle",
+        "emoji": "🥔",
         "tip": "Excellent nitrogen source"
       },
       {
         "name": "Eggshell",
-        "emoji": "circle",
+        "emoji": "🥚",
         "tip": "Adds calcium to compost"
       }
     ]
@@ -72,31 +72,31 @@
     "category": "Hazardous / E-Waste",
     "color": "#FDD835",
     "binColor": "Yellow",
-    "emoji": "alert-triangle",
+    "emoji": "⚠️",
     "items": [
       {
         "name": "Old Battery",
-        "emoji": "zap",
+        "emoji": "🔋",
         "tip": "Never in regular bins!"
       },
       {
         "name": "Expired Medicine",
-        "emoji": "pill",
+        "emoji": "💊",
         "tip": "Return to pharmacy"
       },
       {
         "name": "Paint Can",
-        "emoji": "trash",
+        "emoji": "🎨",
         "tip": "Hazardous chemical waste"
       },
       {
         "name": "Old Phone",
-        "emoji": "truck",
+        "emoji": "📱",
         "tip": "E-waste collection point"
       },
       {
         "name": "CFL Bulb",
-        "emoji": "lightbulb",
+        "emoji": "💡",
         "tip": "Contains mercury"
       }
     ]
@@ -106,31 +106,31 @@
     "category": "General Waste",
     "color": "#607D8B",
     "binColor": "Black",
-    "emoji": "trash-2",
+    "emoji": "🗑️",
     "items": [
       {
         "name": "Tissue Paper",
-        "emoji": "scroll",
+        "emoji": "🧻",
         "tip": "Cannot be recycled once used"
       },
       {
         "name": "Ceramic Mug",
-        "emoji": "coffee",
+        "emoji": "☕",
         "tip": "Not accepted by most recyclers"
       },
       {
         "name": "Dirty Plastic Bag",
-        "emoji": "shopping-bag",
+        "emoji": "🛍️",
         "tip": "Contaminated plastics go here"
       },
       {
         "name": "Foam Cup",
-        "emoji": "cup-soda",
+        "emoji": "🥤",
         "tip": "Most facilities can't process foam"
       },
       {
         "name": "Candy Wrapper",
-        "emoji": "package",
+        "emoji": "🍬",
         "tip": "Multi-layer, not recyclable"
       }
     ]
