@@ -378,7 +378,7 @@ export default function MessagesPage() {
   }
 
   return (
-    <main id="main-content" className="messages-page messages-page--inbox">
+    <main id="main-content" className="messages-page messages-page--inbox page-content">
       {/* Banner */}
       <div className="page-banner">
         <div className="container">
