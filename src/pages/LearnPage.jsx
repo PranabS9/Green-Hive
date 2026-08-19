@@ -1,7 +1,6 @@
 import Icon from '../components/Icon';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
-import jsQR from 'jsqr';
 import quizQuestions from '../data/quizData.json';
 import wasteCategories from '../data/wasteCategories.json';
 import schemesData from '../data/schemes.json';
@@ -316,126 +315,7 @@ function WasteGame() {
   );
 }
 
-/* ─────────────────────────────────────────────────────────────
-   SCHEME SCANNER
-   ───────────────────────────────────────────────────────────── */
-function SchemeScanner() {
-  const [scanning,   setScanning]   = useState(false);
-  const [scanResult, setScanResult] = useState(null);
-  const [errorMsg,   setErrorMsg]   = useState('');
-  const videoRef  = useRef(null);
-  const canvasRef = useRef(null);
-  const streamRef = useRef(null);
 
-  const startScan = async () => {
-    setScanning(true); setScanResult(null); setErrorMsg('');
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.setAttribute('playsinline', true);
-        videoRef.current.play();
-        requestAnimationFrame(tick);
-      }
-    } catch {
-      setErrorMsg('Camera access denied or unavailable. Simulating scan...');
-      setTimeout(() => {
-        setScanning(false);
-        setScanResult({ match: schemesData[0], code: schemesData[0].id });
-      }, 1500);
-    }
-  };
-
-  const stopScan = useCallback(() => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach(t => t.stop());
-      streamRef.current = null;
-    }
-    setScanning(false);
-  }, []);
-
-  const tick = () => {
-    if (!streamRef.current) return; // Prevent stale closure bug by checking ref
-    
-    if (!videoRef.current || videoRef.current.readyState !== videoRef.current.HAVE_ENOUGH_DATA) {
-      requestAnimationFrame(tick);
-      return;
-    }
-    const canvas = canvasRef.current;
-    const video  = videoRef.current;
-    if (!canvas || !video) return;
-    canvas.width = video.videoWidth; canvas.height = video.videoHeight;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: 'dontInvert' });
-    if (code) {
-      stopScan();
-      setScanResult({ match: schemesData.find(s => s.id === code.data) || null, code: code.data });
-    } else {
-      requestAnimationFrame(tick);
-    }
-  };
-
-  useEffect(() => () => stopScan(), [stopScan]);
-
-  return (
-    <div className="scanner-container">
-      {!scanning && !scanResult && (
-        <div className="scanner-idle">
-          <div className="scanner-icon"><Icon name="camera" /></div>
-          <h3 style={{ marginBottom: '0.5rem' }}>Scan a Scheme Code</h3>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.25rem' }}>Find a Green Hive QR code on public bins or posters to discover local sustainability initiatives.</p>
-          <button className="btn btn-primary" onClick={startScan}>Launch Scanner</button>
-          {errorMsg && <p style={{ color: '#E53935', fontSize: '0.85rem', marginTop: '1rem' }}>{errorMsg}</p>}
-        </div>
-      )}
-      <div style={{ display: scanning ? 'block' : 'none', position: 'relative', borderRadius: 'var(--radius-lg)', overflow: 'hidden', background: '#000' }}>
-        <video ref={videoRef} style={{ width: '100%', display: 'block' }} />
-        <canvas ref={canvasRef} style={{ display: 'none' }} />
-        <div className="scanner-overlay">
-          <div className="scanner-reticle" />
-          <p className="scanner-hint">Point camera at a Green Hive QR code</p>
-          <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem', justifyContent: 'center' }}>
-            <button className="btn btn-outline" onClick={stopScan} style={{ background: 'rgba(0,0,0,0.5)', color: '#fff', border: '1px solid rgba(255,255,255,0.3)' }}>Cancel</button>
-            <button className="btn btn-primary" onClick={() => {
-              stopScan();
-              setScanResult({ match: schemesData[0], code: schemesData[0].id });
-            }}>Demo Scan</button>
-          </div>
-        </div>
-      </div>
-      {scanResult?.match && (
-        <div className="scheme-match-card">
-          <div className="scheme-match-header">
-            <span className="scheme-icon">{scanResult.match.icon}</span>
-            <span className="badge-tag badge-green">Match Found!</span>
-          </div>
-          <p className="scheme-fact">"{scanResult.match.fact}"</p>
-          <h3 className="scheme-title">{scanResult.match.title}</h3>
-          <p className="scheme-desc">{scanResult.match.description}</p>
-          <div className="scheme-meta"><strong>For:</strong> {scanResult.match.forWho}</div>
-          <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
-            <a href={scanResult.match.sourceUrl} target="_blank" rel="noreferrer" className="btn btn-primary" style={{ flex: 1, textAlign: 'center', justifyContent: 'center' }}>Learn More ↗</a>
-            <button className="btn btn-outline" onClick={() => setScanResult(null)}>Scan Another</button>
-          </div>
-        </div>
-      )}
-      {scanResult && !scanResult.match && (
-        <div className="scheme-match-card" style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="help-circle" /></div>
-          <h3 style={{ marginBottom: '0.5rem' }}>Couldn't match that code</h3>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>We didn't recognise this scheme code (<code>{scanResult.code.slice(0, 20)}{scanResult.code.length > 20 ? '…' : ''}</code>).</p>
-          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
-            <button className="btn btn-primary" onClick={startScan}>Try Again</button>
-            <button className="btn btn-outline" onClick={() => setScanResult(null)}>Browse Below</button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 /* ─────────────────────────────────────────────────────────────
    RECYCLING PROCESS MODAL
@@ -460,10 +340,7 @@ function RecyclingProcessModal({ material, onClose }) {
           </div>
           <button className="modal-close-btn" onClick={onClose} aria-label="Close">✕</button>
         </div>
-        <div className="process-modal-qr">
-          <img src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(material.qrUrl)}`} alt={`QR for ${material.sourceLabel}`} width={80} height={80} />
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Scan to visit {material.sourceLabel}</span>
-        </div>
+
         <ol className="process-steps-list" aria-label="Recycling steps">
           {material.steps.map(step => (
             <li key={step.step} className="process-step">
@@ -493,7 +370,7 @@ function SchemesBrowser() {
   return (
     <div className="schemes-browser">
       <h3 style={{ marginBottom: '0.5rem' }}>Browse Indian Sustainability Initiatives</h3>
-      <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '1.25rem' }}>All sources are Indian govt. / registered organisations — scan QR or tap the link to verify.</p>
+      <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '1.25rem' }}>All sources are Indian govt. / registered organisations.</p>
       <div className="sorting-filter-chips" style={{ marginBottom: '1.5rem' }}>
         {categories.map(cat => (
           <button key={cat} className={`sorting-chip ${filter === cat ? 'active' : ''}`} onClick={() => setFilter(cat)}>{cat}</button>
@@ -501,11 +378,8 @@ function SchemesBrowser() {
       </div>
       <div className="schemes-grid">
         {visibleSchemes.map(s => (
+
           <div key={s.id} className="scheme-card">
-            <div className="scheme-qr-code" style={{ marginBottom: '1.25rem', textAlign: 'center', background: '#fff', padding: '0.75rem', borderRadius: 'var(--radius-sm)' }}>
-              <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(s.sourceUrl)}`} alt={`QR for ${s.title}`} style={{ width: '120px', height: '120px' }} loading="lazy" />
-              <p style={{ fontSize: '0.75rem', color: '#666', marginTop: '0.5rem', fontWeight: 600 }}>Scan to open on another device</p>
-            </div>
             <div className="scheme-card-icon"><Icon name={s.icon} /></div>
             <p className="scheme-card-fact">"{s.fact}"</p>
             <h4 className="scheme-card-title">{s.title}</h4>
@@ -670,15 +544,6 @@ export default function LearnPage() {
                 <p>Search all facts, read their sources, and tap 🇮🇳 India cards to see the full recycling process.</p>
               </div>
               <FactsSection onOpenProcess={openProcessModal} />
-
-              <hr style={{ margin: '3rem 0', border: 'none', borderTop: '1px solid var(--border-card)' }} />
-
-              <div className="section-header" style={{ marginBottom: '2rem' }}>
-                <div className="badge"><Icon name="scan" /> QR Scanner</div>
-                <h2>🇮🇳 Sustainability <span className="text-gradient">Schemes</span></h2>
-                <p>Scan a Green Hive QR code or browse Indian sustainability initiatives below.</p>
-              </div>
-              <SchemeScanner />
 
               <hr style={{ margin: '3rem 0', border: 'none', borderTop: '1px solid var(--border-card)' }} />
 

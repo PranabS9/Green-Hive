@@ -22,7 +22,7 @@ const CATEGORIES = [
   {
     id: 'paper',
     label: 'Paper & Cardboard',
-    icon: 'box',
+    emoji: '📦',
     color: '#1E88E5',
     bgColor: 'rgba(30,136,229,0.08)',
     summary: 'The most widely recycled material — flatten, keep dry, and keep it clean.',
@@ -48,7 +48,7 @@ const CATEGORIES = [
   {
     id: 'plastic',
     label: 'Plastics',
-    icon: 'package',
+    emoji: '🥤',
     color: '#D81B60',
     bgColor: 'rgba(216,27,96,0.07)',
     summary: 'Check the number in the triangle — only #1 and #2 are accepted at most kerbsides.',
@@ -72,7 +72,7 @@ const CATEGORIES = [
   {
     id: 'glass',
     label: 'Glass',
-    icon: 'flask-conical',
+    emoji: '🍾',
     color: '#7B1FA2',
     bgColor: 'rgba(123,31,162,0.07)',
     summary: 'Infinitely recyclable without quality loss — rinse, lid off, and never break it.',
@@ -95,7 +95,7 @@ const CATEGORIES = [
   {
     id: 'metal',
     label: 'Metals',
-    icon: 'database',
+    emoji: '🥫',
     color: '#546E7A',
     bgColor: 'rgba(84,110,122,0.08)',
     summary: 'Aluminium and steel cans are highly valuable — crush them to save bin space.',
@@ -119,7 +119,7 @@ const CATEGORIES = [
   {
     id: 'organic',
     label: 'Organic / Compost',
-    icon: 'sprout',
+    emoji: '🌱',
     color: '#795548',
     bgColor: 'rgba(121,85,72,0.08)',
     summary: 'Kitchen and garden waste that becomes rich fertiliser — layer wet and dry.',
@@ -145,7 +145,7 @@ const CATEGORIES = [
   {
     id: 'ewaste',
     label: 'E-Waste',
-    icon: 'truck',
+    emoji: '🔌',
     color: '#F9A825',
     bgColor: 'rgba(249,168,37,0.08)',
     summary: 'Never bin electronics — toxic materials leach into soil and water.',
@@ -302,7 +302,7 @@ export default function SortingGuide() {
               onClick={() => setActiveFilter(cat.id)}
               aria-pressed={activeFilter === cat.id}
             >
-              <Icon name={cat.icon} /> {cat.label.split(' ')[0]}
+              <span role="img" aria-hidden="true">{cat.emoji}</span> {cat.label.split(' ')[0]}
             </button>
           ))}
         </div>
@@ -330,7 +330,7 @@ export default function SortingGuide() {
               {/* Colour accent bar on left */}
               <span className="guide-tile-accent" aria-hidden="true" />
 
-              <span className="guide-tile-icon" aria-hidden="true"><Icon name={cat.icon} /></span>
+              <span className="guide-tile-icon" aria-hidden="true" style={{ fontSize: '1.25rem' }}>{cat.emoji}</span>
 
               <span className="guide-tile-text">
                 <span className="guide-tile-label">{cat.label}</span>
@@ -378,7 +378,7 @@ export default function SortingGuide() {
             {/* ── Sheet header ── */}
             <header className="guide-sheet-header" style={{ '--cat-color': category.color }}>
               <div className="guide-sheet-title-row">
-                <span className="guide-sheet-icon" aria-hidden="true"><Icon name={category.icon} /></span>
+                <span className="guide-sheet-icon" aria-hidden="true" style={{ fontSize: '1.5rem' }}>{category.emoji}</span>
                 <div>
                   <h2 className="guide-sheet-title">{category.label}</h2>
                   <p className="guide-sheet-summary">{category.summary}</p>

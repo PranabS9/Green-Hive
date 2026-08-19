@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
+import { MOCK_NATIONWIDE_ORGS } from '../data/mapPlaceholders';
 
 // ── Fix default Leaflet marker icon ──────────────────────────────────────────
 delete L.Icon.Default.prototype._getIconUrl;
@@ -27,18 +28,10 @@ const ENV_SEVERITY = {
   high:   { color: '#E8652A', label: 'Poor / Unhealthy (200+)',  opacity: 0.50 },
 };
 
-// ── Radius options (km) ───────────────────────────────────────────────────────
-const RADIUS_OPTIONS = [5, 10, 25];
+
 
 // ── Mock Data for Pins ────────────────────────────────────────────────────────
-const MOCK_ORGS = [
-  { id: 1, type: 'ngo', name: 'Green Earth Foundation', city: 'Bhopal', coordinates: [23.2599, 77.4126], icon: 'leaf', description: 'Local NGO planting trees.', activity: 'Tree plantation drive', website: '#', contact: 'contact@gef.org' },
-  { id: 2, type: 'govt', name: 'MP Pollution Control Board', city: 'Bhopal', coordinates: [23.25, 77.4], icon: 'building', description: 'Govt agency monitoring pollution.', website: '#', contact: 'info@mppcb.gov' }
-];
 
-const MOCK_LOCS = [
-  { id: 1, name: 'Bhopal Recycling Center', suburb: 'MP Nagar', coordinates: [23.233, 77.433], address: 'Zone 1, MP Nagar', hours: '9 AM - 6 PM', categories: ['plastic', 'paper', 'ewaste'] }
-];
 
 const MOCK_ENV = [
   { id: 1, city: 'Bhopal', coordinates: [23.2599, 77.4126], aqi: 120, aqiSeverity: 'medium', aqiLabel: 'Moderate', wasteLabel: '500 tonnes', greenCoverPct: 22, note: 'Slightly elevated AQI' }
@@ -136,8 +129,7 @@ function loadMapData(key, fallback) {
 }
 
 export default function MapPage() {
-  const [organizationsData] = useState(() => loadMapData('gh-map-orgs', MOCK_ORGS));
-  const [locationsData]     = useState(() => loadMapData('gh-map-locs', MOCK_LOCS));
+  const [organizationsData] = useState(() => loadMapData('gh-map-orgs-v2', MOCK_NATIONWIDE_ORGS));
   const [envData]           = useState(() => loadMapData('gh-map-env',  MOCK_ENV));
   const [apiLoading]        = useState(false);
   const [apiError]          = useState(null);
@@ -149,8 +141,6 @@ export default function MapPage() {
   const [mapZoom, setMapZoom]                 = useState(5);
   const [userLocation, setUserLocation]       = useState(null);
   const [filterOpen, setFilterOpen]           = useState(false);
-  const [dropOffCategory, setDropOffCategory] = useState('All');
-  const [radiusKm, setRadiusKm]               = useState(10);
   const [osmPins, setOsmPins]                 = useState([]);
   const [osmLoading, setOsmLoading]           = useState(false);
   const [osmError, setOsmError]               = useState('');
@@ -171,14 +161,6 @@ export default function MapPage() {
     return matchesType && matchesSearch;
   });
 
-  const dropOffCategories = ['All', ...new Set((locationsData || []).flatMap(l => l.categories))];
-  const filteredDropOffs  = (locationsData || []).filter(loc => {
-    const matchesCat = dropOffCategory === 'All' || loc.categories.includes(dropOffCategory);
-    const matchesSearch = !searchQuery ||
-      loc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      loc.suburb.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCat && matchesSearch;
-  });
 
   // ── Locate me + Overpass fetch ──────────────────────────────────────────────
   const handleLocateMe = useCallback(() => {
@@ -192,9 +174,9 @@ export default function MapPage() {
         setOsmLoading(true);
         setOsmError('');
         try {
-          const pins = await fetchOverpassRecycling(coords.latitude, coords.longitude, radiusKm);
+          const pins = await fetchOverpassRecycling(coords.latitude, coords.longitude, 10);
           setOsmPins(pins);
-          if (pins.length === 0) setOsmError(`No OSM recycling points found within ${radiusKm} km. Try a larger radius.`);
+          if (pins.length === 0) setOsmError(`No OSM recycling points found within 10 km. Try a larger radius.`);
         } catch (err) {
           setOsmError('Could not fetch recycling points (Overpass API). Check your connection.');
         }
@@ -202,7 +184,7 @@ export default function MapPage() {
       },
       () => alert('Could not access location. Check browser permissions.'),
     );
-  }, [radiusKm]);
+  }, []);
 
   const focusPin = (coords) => {
     setMapCenter(coords);
@@ -246,56 +228,7 @@ export default function MapPage() {
             aria-label="Search organizations and locations"
           />
 
-          {/* Layer Toggle */}
-          <div className="map-layer-toggle" role="group" aria-label="Map layer selection">
-            <span className="map-layer-label">Show:</span>
-            {[
-              { id: 'orgs', label: '<><Icon name="building" /> Orgs</>' },
-              { id: 'env',  label: '<><Icon name="wind" /> Air Quality</>' },
-              { id: 'both', label: '⊕ Both' },
-            ].map(l => (
-              <button
-                key={l.id}
-                className={`map-layer-btn ${activeLayer === l.id ? 'active' : ''}`}
-                onClick={() => setActiveLayer(l.id)}
-                aria-pressed={activeLayer === l.id}
-              >
-                {l.label}
-              </button>
-            ))}
-          </div>
 
-          {/* Radius filter */}
-          <div className="map-filter-section">
-            <p className="map-filter-heading"><Icon name="map-pin" /> Radius (from your location)</p>
-            <div className="map-chip-row">
-              {RADIUS_OPTIONS.map(r => (
-                <button
-                  key={r}
-                  className={`sorting-chip ${radiusKm === r ? 'active' : ''}`}
-                  onClick={() => setRadiusKm(r)}
-                  aria-pressed={radiusKm === r}
-                  id={`radius-btn-${r}`}
-                >
-                  {r} km
-                </button>
-              ))}
-            </div>
-            <button
-              className="btn btn-outline map-locate-btn"
-              onClick={handleLocateMe}
-              style={{ marginTop: '0.5rem' }}
-              id="locate-me-btn"
-            >
-              {osmLoading ? '<><Icon name="loader" /> Fetching…</>' : '<><Icon name="navigation" /> Use My Location</>'}
-            </button>
-            {osmError && <p style={{ color: 'var(--reward)', fontSize: '0.82rem', marginTop: '0.5rem' }}>{osmError}</p>}
-            {osmPins.length > 0 && !osmLoading && (
-              <p style={{ color: 'var(--primary)', fontSize: '0.82rem', marginTop: '0.25rem' }}>
-                <Icon name="recycle" /> {osmPins.length} recycling point{osmPins.length !== 1 ? 's' : ''} found via OpenStreetMap
-              </p>
-            )}
-          </div>
 
           {/* Org Type Filter */}
           {showOrgs && (
@@ -342,42 +275,6 @@ export default function MapPage() {
             </div>
           )}
 
-          {/* Drop-off filter */}
-          {!showEnv && (
-            <div className="map-filter-section">
-              <p className="map-filter-heading"><Icon name="recycle" /> Drop-off Hubs</p>
-              <div className="map-chip-row" style={{ overflowX: 'auto', paddingBottom: '0.25rem' }}>
-                {dropOffCategories.map(cat => (
-                  <button
-                    key={cat}
-                    className={`sorting-chip ${dropOffCategory === cat ? 'active' : ''}`}
-                    onClick={() => setDropOffCategory(cat)}
-                    style={{ textTransform: 'capitalize', whiteSpace: 'nowrap' }}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-              <div className="map-list" role="list">
-                {filteredDropOffs.map(loc => (
-                  <button
-                    key={loc.id}
-                    className="map-list-card"
-                    onClick={() => focusPin(loc.coordinates)}
-                    role="listitem"
-                    aria-label={`Focus on ${loc.name}`}
-                  >
-                    <span className="map-list-card-dot" style={{ background: 'var(--primary)' }} aria-hidden="true" />
-                    <span className="map-list-card-icon" aria-hidden="true"><Icon name="map-pin" /></span>
-                    <div className="map-list-card-info">
-                      <strong>{loc.name}</strong>
-                      <span>{loc.suburb}</span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* Env Data Legend (sidebar) */}
           {showEnv && (
@@ -526,31 +423,6 @@ export default function MapPage() {
               );
             })}
 
-            {/* Drop-off markers */}
-            {showOrgs && !showEnv && filteredDropOffs.map(loc => (
-              <Marker key={loc.id} position={loc.coordinates}>
-                <Popup maxWidth={260}>
-                  <div className="map-popup-card">
-                    <div className="map-popup-header" style={{ borderColor: 'var(--primary)' }}>
-                      <span className="map-popup-icon"><Icon name="recycle" /></span>
-                      <div>
-                        <h4 className="map-popup-title">{loc.name}</h4>
-                        <span className="map-popup-type" style={{ color: 'var(--primary)', background: 'rgba(46,125,50,0.1)' }}>
-                          Drop-off Hub
-                        </span>
-                      </div>
-                    </div>
-                    <p className="map-popup-desc">{loc.address}</p>
-                    <div className="map-popup-activity"><Icon name="clock" /> {loc.hours}</div>
-                    <div style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
-                      {loc.categories.map(c => (
-                        <span key={c} className="badge" style={{ fontSize: '0.65rem', textTransform: 'capitalize' }}>{c}</span>
-                      ))}
-                    </div>
-                  </div>
-                </Popup>
-              </Marker>
-            ))}
 
             {/* ── AQI Environmental circles ── */}
             {showEnv && envData.map(city => {

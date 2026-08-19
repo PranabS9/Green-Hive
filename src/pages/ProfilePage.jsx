@@ -2,31 +2,18 @@ import Icon from '../components/Icon';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import leaderboardData from '../data/leaderboard.json';
-import badgesData from '../data/badges.json';
 
 const MEDAL = [<Icon name="award" style={{ color: '#FFD700' }} />, <Icon name="award" style={{ color: '#C0C0C0' }} />, <Icon name="award" style={{ color: '#CD7F32' }} />];
 
-const QUICK_ACTIONS = [
-  { icon: 'recycle', label: 'Sort Waste', color: '#2E7D32', bg: 'rgba(46,125,50,0.1)',  page: 'recycling' },
-  { icon: 'utensils', label: 'Share',      color: '#0277BD', bg: 'rgba(2,119,189,0.1)',  page: 'share'     },
-  { icon: 'message-square', label: 'Messages', color: '#C2185B', bg: 'rgba(194,24,91,0.1)', page: 'messages'  },
-  { icon: 'book', label: 'Learn',      color: '#6A1B9A', bg: 'rgba(106,27,154,0.1)', page: 'learn'     },
-  { icon: 'map', label: 'Eco Map',    color: '#E8652A', bg: 'rgba(232,101,42,0.1)', page: 'map'       },
-];
 
-const IMPACT_STATS = [
-  { icon: 'recycle', value: '2,431', label: 'Community Recycled', color: '#2E7D32' },
-  { icon: 'utensils', value: '384',   label: 'Meals Shared',       color: '#0277BD' },
-  { icon: 'sprout', value: '127kg', label: 'CO₂ Saved',          color: '#558B2F' },
-  { icon: 'tree', value: '22',    label: 'Trees Equiv.',        color: '#33691E' },
-];
+
+
 
 export default function ProfilePage() {
   const { user, setUser, addToast, navigate, unreadTotal } = useApp();
   const [activeTab, setActiveTab] = useState('stats');
   const [editing, setEditing] = useState(false);
   const [formName, setFormName] = useState(user.name || '');
-  const [formHostel, setFormHostel] = useState(user.hostel || '');
 
   // Merged leaderboard: add user if they have points
   const combinedBoard = [...leaderboardData];
@@ -45,8 +32,9 @@ export default function ProfilePage() {
   const totalPossible = 100;
   const ecoPct = Math.min(100, Math.round((user.points / 500) * 100));
 
+
   const handleSave = () => {
-    setUser(prev => ({ ...prev, name: formName, hostel: formHostel }));
+    setUser(prev => ({ ...prev, name: formName }));
     setEditing(false);
     addToast('success', 'Profile Updated', 'Your changes have been saved.');
   };
@@ -57,7 +45,7 @@ export default function ProfilePage() {
       <div className="page-banner">
         <div className="container">
           <h1><Icon name="user" /> My Profile</h1>
-          <p>Track your eco-impact, badges, and community standing.</p>
+          <p>Track your eco-impact and community standing.</p>
         </div>
       </div>
 
@@ -96,24 +84,13 @@ export default function ProfilePage() {
                     placeholder="Your name"
                     style={{ maxWidth: '200px' }}
                   />
-                  <select
-                    id="profile-hostel-select"
-                    className="form-select"
-                    value={formHostel}
-                    onChange={e => setFormHostel(e.target.value)}
-                    style={{ maxWidth: '160px' }}
-                  >
-                    {['Block A','Block B','Block C','Block D','Off-Campus'].map(b => (
-                      <option key={b} value={b}>{b}</option>
-                    ))}
-                  </select>
+
                   <button id="profile-save-btn" className="btn btn-primary btn-sm" onClick={handleSave}>Save</button>
                   <button className="btn btn-ghost btn-sm" onClick={() => setEditing(false)}>Cancel</button>
                 </div>
               ) : (
                 <>
                   <h2 style={{ marginBottom: '0.3rem' }}>{user.name || 'Your Name'}</h2>
-                  <p style={{ fontSize: '0.9rem' }}><Icon name="map-pin" /> {user.hostel || 'Block A'}</p>
                 </>
               )}
             </div>
@@ -149,9 +126,9 @@ export default function ProfilePage() {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem' }}>
             <div className="tabs" role="tablist" aria-label="Profile sections">
               {[
-                { id: 'dashboard',   label: <><Icon name="bar-chart" /> My Dashboard</> },
+
                 { id: 'stats',       label: <><Icon name="globe" />  Eco Stats</>    },
-                { id: 'badges',      label: <><Icon name="award" /> Badges</>       },
+
                 { id: 'leaderboard', label: <><Icon name="trophy" />  Leaderboard</>  },
               ].map(t => (
                 <button
@@ -169,85 +146,6 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* Dashboard tab */}
-          {activeTab === 'dashboard' && (
-            <div id="profile-panel-dashboard" role="tabpanel" aria-labelledby="profile-tab-dashboard">
-              {/* Community Stats Strip */}
-              <div className="profile-impact-strip">
-                {IMPACT_STATS.map(s => (
-                  <div key={s.label} className="impact-stat">
-                    <span className="impact-stat-icon" aria-hidden="true"><Icon name={s.icon} /></span>
-                    <span className="impact-stat-value" style={{ color: s.color }}>{s.value}</span>
-                    <span className="impact-stat-label">{s.label}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Personal stat row */}
-              <div className="profile-personal-stats">
-                <div className="profile-stat-card">
-                  <span className="profile-stat-icon"><Icon name="star" /></span>
-                  <span className="profile-stat-num" id="stat-points">{user.points}</span>
-                  <span className="profile-stat-label">Eco Points</span>
-                </div>
-                <div className="profile-stat-card">
-                  <span className="profile-stat-icon"><Icon name="recycle" /></span>
-                  <span className="profile-stat-num" id="stat-recycled">{user.recycled}</span>
-                  <span className="profile-stat-label">Recycled</span>
-                </div>
-                <div className="profile-stat-card">
-                  <span className="profile-stat-icon"><Icon name="flame" /></span>
-                  <span className="profile-stat-num">{user.streak}</span>
-                  <span className="profile-stat-label">Day Streak</span>
-                </div>
-              </div>
-
-              {/* Quick actions */}
-              <h3 className="profile-section-title">Quick Actions</h3>
-              <div className="quick-actions-grid glass-panel" role="group" aria-label="Quick actions" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(90px, 1fr))', gap: '1rem', padding: '1.5rem', borderRadius: 'var(--radius-xl)' }}>
-                {QUICK_ACTIONS.map(a => (
-                  <button
-                    key={a.page}
-                    id={`quick-action-${a.page}`}
-                    className="quick-action-card hover-lift"
-                    style={{ '--qa-color': a.color, '--qa-bg': a.bg, position: 'relative' }}
-                    onClick={() => navigate(a.page)}
-                    aria-label={a.label}
-                  >
-                    <span className="qa-icon" aria-hidden="true"><Icon name={a.icon} /></span>
-                    <span className="qa-label">{a.label}</span>
-                    {a.page === 'messages' && unreadTotal > 0 && (
-                      <span className="unread-badge" style={{ position: 'absolute', top: '-5px', right: '-5px', background: 'var(--error)', color: 'white', fontSize: '0.7rem', fontWeight: 'bold', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', boxShadow: '0 2px 5px rgba(0,0,0,0.2)' }}>
-                        {unreadTotal > 9 ? '9+' : unreadTotal}
-                      </span>
-                    )}
-                  </button>
-                ))}
-              </div>
-
-              {/* Leaderboard preview */}
-              <h3 className="profile-section-title" style={{ marginTop: '2rem' }}><Icon name="trophy" /> Top Eco Champions</h3>
-              <div className="lb-cards">
-                {leaderboardData.slice(0, 3).map((u, i) => (
-                  <div key={u.id} className={`lb-card lb-rank-${i + 1}`}>
-                    <div className="lb-rank-medal">{i === 0 ? <Icon name="award" style={{ color: '#FFD700' }} /> : i === 1 ? <Icon name="award" style={{ color: '#C0C0C0' }} /> : <Icon name="award" style={{ color: '#CD7F32' }} />}</div>
-                    <div className="lb-avatar">{u.avatar}</div>
-                    <div className="lb-info">
-                      <span className="lb-name">{u.name}</span>
-                      <span className="lb-meta">{u.hostel} · {u.recycled} items</span>
-                    </div>
-                    <div className="lb-pts">
-                      <span className="lb-pts-num">{u.points}</span>
-                      <span className="lb-pts-unit">pts</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-                <button className="btn btn-outline btn-sm" onClick={() => setActiveTab('leaderboard')}>See full leaderboard →</button>
-              </div>
-            </div>
-          )}
 
           {/* Stats tab */}
           {activeTab === 'stats' && (
@@ -341,40 +239,6 @@ export default function ProfilePage() {
             </div>
           )}
 
-          {/* Badges tab */}
-          {activeTab === 'badges' && (
-            <div id="profile-panel-badges" role="tabpanel" aria-labelledby="profile-tab-badges">
-              <div className="section-header" style={{ marginBottom: '2rem' }}>
-                <h2><Icon name="award" /> Achievement <span className="text-gradient">Badges</span></h2>
-                <p>Complete actions to unlock badges and show off your eco-commitment.</p>
-              </div>
-              <div className="badge-grid">
-                {badgesData.map(badge => {
-                  const unlocked = user.badges.includes(badge.id);
-                  return (
-                    <div
-                      key={badge.id}
-                      className={`achievement-badge${unlocked ? '' : ' locked'}`}
-                      title={unlocked ? badge.name : `Locked: ${badge.desc}`}
-                      role="listitem"
-                      aria-label={`${badge.name} badge: ${unlocked ? 'Unlocked' : 'Locked - ' + badge.desc}`}
-                    >
-                      <div className="badge-icon" aria-hidden="true"><Icon name={badge.icon} /></div>
-                      <div className="badge-name">{badge.name}</div>
-                      <div className="badge-desc">{unlocked ? <><Icon name="check" size="0.9em" /> Unlocked</> : badge.desc}</div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div style={{ textAlign: 'center', marginTop: '2rem', padding: '1.5rem', background: 'var(--bg-card)', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-card)' }}>
-                <p>
-                  <strong>{user.badges.length}</strong> of <strong>{badgesData.length}</strong> badges unlocked
-                  {user.badges.length === 0 && ' — start recycling, sharing items, and taking quizzes to earn your first!'}
-                </p>
-              </div>
-            </div>
-          )}
 
           {/* Leaderboard tab */}
           {activeTab === 'leaderboard' && (
