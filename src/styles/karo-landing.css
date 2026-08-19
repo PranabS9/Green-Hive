@@ -298,12 +298,22 @@
   box-shadow: 0 4px 20px rgba(0,0,0,0.06);
   transition: transform 0.3s ease;
 }
-.karo-sector-card:hover { transform: translateY(-5px); }
+.karo-sector-card:hover { 
+  transform: translateY(-5px); 
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+.karo-sector-card:hover .karo-link {
+  text-decoration: underline;
+}
+.karo-sector-card:hover .karo-link svg {
+  transform: translateX(4px);
+}
 .karo-sector-img { width: 100%; height: 220px; object-fit: cover; }
 .karo-sector-content { padding: 2rem; }
 .karo-sector-title { font-size: 1.8rem; font-weight: 800; text-transform: lowercase; color: var(--karo-green); margin-bottom: 1rem; }
 .karo-sector-desc { color: #555; margin-bottom: 1.5rem; }
-.karo-link { color: var(--karo-green-light); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+.karo-link { color: var(--karo-green-light); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.2s ease; }
+.karo-link svg { transition: transform 0.2s ease; }
 
 /* 6. Impact Numbers */
 .karo-impact { text-align: center; }

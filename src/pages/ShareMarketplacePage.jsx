@@ -30,7 +30,7 @@ const HARDCODED_POSTS = [
     postedBy: 'Rahul M.',
     avatar: 'RM',
     postedAt: new Date(Date.now() - 3600000).toISOString(),
-    photo: null,
+    photo: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80',
     emoji: 'shirt',
   }
 ];

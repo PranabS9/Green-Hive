@@ -12,7 +12,7 @@ const YOUTH_INSIGHTS = [
 
 const SECTORS = [
   { img: 'https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=600&q=80', title: 'recycling', desc: 'Sort and deposit waste correctly at campus drop-off points to earn points.' },
-  { img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80', title: 'item share', desc: 'Reduce waste by donating or trading clothes, shoes, bags, and more with peers.' },
+  { img: 'https://images.unsplash.com/photo-1489987707023-afc827c1f8e1?auto=format&fit=crop&w=600&q=80', title: 'item share', desc: 'Reduce waste by donating or trading clothes, shoes, bags, and more with peers.' },
   { img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80', title: 'eco map', desc: 'Discover green zones, recycling hubs, and sustainable stores near you.' },
   { img: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80', title: 'learn & earn', desc: 'Take daily quizzes and scan initiative QR codes to build your eco-knowledge.' },
 ];
