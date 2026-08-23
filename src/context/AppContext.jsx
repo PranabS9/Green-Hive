@@ -11,16 +11,16 @@ const today = () => new Date().toISOString().slice(0, 10);
 const SEED_THREADS = [
   {
     id: 'thread_seed_1',
-    itemId: 1003,
-    itemTitle: 'HP 15s Laptop Bag',
-    participantName: 'Ananya K.',
+    itemId: 'mock_share_1',
+    itemTitle: 'Engineering Physics Textbook',
+    participantName: 'Arjun K.',
     participantAvatar: 'AK',
     unreadCount: 1,
     messages: [
       {
         id: 'm1',
         from: 'other',
-        text: 'Hi! Is the laptop bag still available?',
+        text: 'Hey! Is the textbook still available? I can meet you near the cafeteria at 5.',
         timestamp: new Date(Date.now() - 12 * 60000).toISOString(),
       },
     ],

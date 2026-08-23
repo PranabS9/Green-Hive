@@ -4,12 +4,11 @@ import { useApp } from '../context/AppContext';
 import SortingGuide from '../components/SortingGuide';
 
 const TIPS = [
-  { title: 'The 3-Second Rule', body: 'Before throwing something away, take 3 seconds to decide: Can I reuse this? Can I recycle it?' },
-  { title: 'Rinse Before Recycling', body: 'Food residue contaminates entire batches of recyclables. A quick rinse saves tonnes of material from landfill.' },
-  { title: 'Reduce First', body: 'The best waste is waste that never existed. Choose products with less packaging and buy only what you need.' },
-  { title: 'Compost at Home', body: 'Set up a small compost bin for kitchen scraps. Rich compost improves soil and reduces methane in landfills.' },
-  { title: 'Buy Second-Hand', body: 'Preloved items extend product life cycles and reduce demand for new manufacturing.' },
-  { title: 'Say No to Single-Use', body: 'Carry a reusable bag, bottle, and cup. Declining single-use items at source is the most effective action.' },
+  { title: 'The Pizza Box Rule', body: 'Greasy pizza boxes from the cafeteria CANNOT go in the paper recycling bin. Only clean cardboard can be recycled.' },
+  { title: 'Rinse Before Recycling', body: 'Food residue from those late-night takeout containers contaminates entire batches of recyclables. A quick rinse saves it all.' },
+  { title: 'E-Waste Bins are for E-Waste', body: 'Don\'t throw old batteries, broken charging cables, or dead mice in the regular trash. Drop them in the E-Waste bin near the library.' },
+  { title: 'Donate Your Books', body: 'At the end of the semester, don\'t throw away your course material or old lab coats. List them in the Share tab for juniors.' },
+  { title: 'Say No to Single-Use', body: 'Carry a reusable bottle. There are water stations in every hostel block and near the lecture halls.' },
 ];
 
 export default function RecyclingPage() {

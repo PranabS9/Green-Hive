@@ -54,13 +54,13 @@ export default function LoginPage({ onLogin }) {
           userData = {
             id: 'admin_id',
             name: 'admin',
-            hostel: 'Admin Block',
-            points: 1540,
-            recycled: 42,
-            donated: 12,
-            quizScore: 100,
-            badges: ['quiz-master'],
-            streak: 7,
+            hostel: 'Hostel Block C',
+            points: 250,
+            recycled: 12,
+            donated: 3,
+            quizScore: 40,
+            badges: [],
+            streak: 3,
             lastActionDate: new Date().toISOString().slice(0, 10),
           };
         } else {
