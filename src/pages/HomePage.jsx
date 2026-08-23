@@ -1,6 +1,6 @@
 import Icon from '../components/Icon';
 import React, { useState, useEffect } from 'react';
-import { useForm, ValidationError } from '@formspree/react';
+import { useForm } from '@formspree/react';
 import { useApp } from '../context/AppContext';
 
 const YOUTH_INSIGHTS = [
@@ -94,34 +94,6 @@ export default function HomePage() {
       </section>
 
 
-      {/* 6. Audience CTA Cards */}
-      <section className="karo-section karo-audience">
-        <span className="karo-eyebrow">we bring sustainability within your reach</span>
-        <h2 className="karo-heading" style={{ maxWidth: '800px', marginBottom: '1rem' }}>tailored experiences for every changemaker</h2>
-        <div className="karo-audience-grid">
-          <div className="karo-audience-card">
-            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800" className="karo-audience-bg" alt="Students" />
-            <div className="karo-audience-content">
-              <h3>Students</h3>
-              <button className="karo-btn" style={{ background: '#fff', color: 'var(--karo-green)' }} onClick={() => navigate('profile')}>Start Earning Points</button>
-            </div>
-          </div>
-          <div className="karo-audience-card">
-            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800" className="karo-audience-bg" alt="Campuses" />
-            <div className="karo-audience-content">
-              <h3>Campuses</h3>
-              <button className="karo-btn" style={{ background: '#fff', color: 'var(--karo-green)' }} onClick={() => navigate('map')}>Register Campus</button>
-            </div>
-          </div>
-          <div className="karo-audience-card">
-            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800" className="karo-audience-bg" alt="NGOs" />
-            <div className="karo-audience-content">
-              <h3>NGOs & Brands</h3>
-              <button className="karo-btn" style={{ background: '#fff', color: 'var(--karo-green)' }} onClick={() => navigate('map')}>Partner With Us</button>
-            </div>
-          </div>
-        </div>
-      </section>
 
 
 

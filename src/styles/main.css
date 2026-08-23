@@ -1232,48 +1232,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   gap: 0.5rem;
 }
 
-.eco-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
-.eco-stat {
-  background: var(--bg);
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
-  text-align: center;
-  border: 1px solid var(--border-card);
-  transition: transform var(--transition);
-}
-
-.eco-stat:hover {
-  transform: translateY(-3px);
-}
-
-.eco-stat .eco-icon {
-  font-size: 1.8rem;
-  margin-bottom: 0.4rem;
-}
-
-.eco-stat .eco-value {
-  font-size: 1.5rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.eco-stat .eco-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-secondary);
-  margin-top: 0.2rem;
-}
-
 /* ---------- Badge Achievement ---------- */
 .badge-grid {
   display: grid;
@@ -1763,8 +1721,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   .quiz-card { padding: 1.75rem; }
   .form-section { padding: 1.75rem; }
   .modal { padding: 1.75rem; }
-
-  .eco-stats-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 480px) {
@@ -4417,69 +4373,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 
 
 /* ==========================================================================
-   INTRO SPLASH — Leafy mascot animation
-   ========================================================================== */
-
-.intro-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: var(--bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 1;
-  transition: opacity 0.6s ease-out;
-  pointer-events: all;
-}
-
-.intro-splash--out {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.page-content--splash-active {
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.intro-splash-content {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.intro-splash-content--visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.intro-minimal-logo {
-  font-size: 4rem;
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-}
-
-.intro-minimal-text {
-  font-family: var(--font-primary);
-  font-size: 3.5rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
-  display: flex;
-  gap: 0.5rem;
-}
-
-.intro-minimal-text span {
-  color: var(--primary);
-}
-
-
-/* ==========================================================================
    HOME PAGE — Redesigned
    ========================================================================== */
 
@@ -5231,120 +5124,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   .profile-impact-strip { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ============================================================
-   INTRO SPLASH — Enhanced VFX
-   ============================================================ */
 
-/* Glow ring behind mascot */
-.intro-glow-ring {
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(102,187,106,0.35) 0%, transparent 70%);
-  animation: glowPulse 1.8s ease-out forwards;
-  pointer-events: none;
-}
-
-@keyframes glowPulse {
-  0%   { transform: scale(0.3); opacity: 0; }
-  40%  { transform: scale(1.2); opacity: 1; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-
-/* Leaf particles */
-.intro-particle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-  transition: none;
-}
-
-.intro-particle--fly {
-  animation: particleFly 0.9s cubic-bezier(0.2, 0, 0.6, 1) forwards;
-}
-
-@keyframes particleFly {
-  0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
-  25%  { opacity: 1; }
-  100% {
-    transform: translate(
-      calc(-50% + var(--tx, 80px)),
-      calc(-50% + var(--ty, -60px))
-    ) scale(1.1) rotate(30deg);
-    opacity: 0;
-  }
-}
-
-/* Mascot leaf — enhanced unfurl */
-.intro-leaf {
-  font-size: 5rem;
-  animation: leafUnfurl 0.7s cubic-bezier(0.2, 0, 0.3, 1) both;
-  display: inline-block;
-  filter: drop-shadow(0 0 16px rgba(102,187,106,0.6));
-}
-
-@keyframes leafUnfurl {
-  0%   { transform: scale(0.25) rotate(-25deg); opacity: 0; }
-  60%  { transform: scale(1.12) rotate(6deg);  opacity: 1; }
-  100% { transform: scale(1) rotate(0deg);     opacity: 1; }
-}
-
-/* Wordmark — slide up */
-.intro-wordmark {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-.intro-wordmark--visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Tagline */
-.intro-tagline {
-  opacity: 0;
-  transition: opacity 0.4s ease 0.25s;
-  margin-top: 0.75rem;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-.intro-tagline--visible { opacity: 1; }
-
-/* Underline sweep */
-.intro-underline {
-  height: 3px;
-  background: var(--yellow);
-  border-radius: var(--radius-full);
-  width: 0;
-  margin: 0.5rem auto 0;
-  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
-}
-.intro-underline--sweep { width: 120px; }
-
-/* Skip hint */
-.intro-skip-hint {
-  position: absolute;
-  bottom: 2rem;
-  font-size: 0.72rem;
-  color: rgba(255,255,255,0.4);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* Fade-out exit */
-.intro-splash--out {
-  animation: splashExit 0.5s cubic-bezier(0.4, 0, 1, 1) forwards !important;
-}
-
-@keyframes splashExit {
-  0%   { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-24px); }
-}
 
 /* ============================================================
    HOME HERO — Video enhancements
@@ -6744,142 +6524,19 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   overflow: hidden;
 }
 
-/* ── Animated background orbs ── */
-.login-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  pointer-events: none;
-  animation: orbDrift 8s ease-in-out infinite alternate;
-}
-.login-orb--1 {
-  width: 420px; height: 420px;
-  background: rgba(46,125,50,0.12);
-  top: -120px; left: -120px;
-  animation-delay: 0s;
-}
-.login-orb--2 {
-  width: 320px; height: 320px;
-  background: rgba(66,165,245,0.10);
-  bottom: -80px; right: -80px;
-  animation-delay: -3s;
-}
-.login-orb--3 {
-  width: 220px; height: 220px;
-  background: rgba(102,187,106,0.12);
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  animation-delay: -5s;
-}
-@keyframes orbDrift {
-  from { transform: translate(0,0) scale(1); }
-  to   { transform: translate(20px, 15px) scale(1.06); }
-}
-
-/* ── Two-panel wrapper ── */
-.login-wrapper {
-  display: flex;
-  width: 100%;
-  max-width: 860px;
-  min-height: 520px;
-  border-radius: 28px;
-  box-shadow: 0 24px 80px rgba(46,125,50,0.14), 0 4px 24px rgba(0,0,0,0.08);
-  overflow: hidden;
-  position: relative;
-  z-index: 1;
-  animation: fadeInUp 0.5s ease both;
-}
-
-/* ── Left brand panel ── */
-.login-brand-panel {
-  flex: 1;
-  background: linear-gradient(160deg, #2E7D32 0%, #1B5E20 60%, #0a3d0e 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3rem 2.5rem;
-  position: relative;
-  overflow: hidden;
-}
-.login-brand-panel::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 30% 20%, rgba(102,187,106,0.25) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(46,125,50,0.30) 0%, transparent 50%);
-}
-.login-brand-inner {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  color: #fff;
-}
-.login-brand-logo {
-  width: 72px; height: 72px;
-  background: rgba(255,255,255,0.15);
-  border: 2px solid rgba(255,255,255,0.3);
-  border-radius: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.2rem;
-  margin: 0 auto 1.25rem;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-}
-.login-brand-title {
-  font-family: var(--font-primary);
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  margin-bottom: 0.4rem;
-}
-.login-brand-tagline {
-  font-size: 0.95rem;
-  opacity: 0.85;
-  margin-bottom: 1rem;
-  font-weight: 500;
-  color: #ffffff;
-}
-.login-brand-desc {
-  font-size: 0.85rem;
-  opacity: 0.72;
-  line-height: 1.65;
-  max-width: 240px;
-  margin: 0 auto 1.75rem;
-  color: #ffffff;
-}
-.login-features-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-}
-.login-feature-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: rgba(255,255,255,0.15);
-  border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 100px;
-  padding: 0.28rem 0.75rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #fff;
-  backdrop-filter: blur(4px);
-  white-space: nowrap;
-}
-
-/* ── Right form card ── */
+/* ── Standalone Form Card ── */
 .login-card {
-  flex: 1;
   background: #fff;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 3rem 2.5rem;
-  min-width: 0;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(46,125,50,0.14), 0 4px 24px rgba(0,0,0,0.08);
+  animation: fadeInUp 0.5s ease both;
+  margin: auto;
 }
 .login-card-header {
   margin-bottom: 2rem;

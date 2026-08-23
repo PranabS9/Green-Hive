@@ -3,7 +3,6 @@ import { AppProvider, useApp } from './context/AppContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ToastContainer from './components/ToastContainer';
-import IntroSplash from './components/IntroSplash';
 import LoginPage from './pages/LoginPage';
 import HomePage from './pages/HomePage';
 import RecyclingPage from './pages/RecyclingPage';
@@ -16,19 +15,6 @@ import MessagesPage from './pages/MessagesPage';
 function AppContent() {
   const { page } = useApp();
 
-  // Intro splash: show once per session, skip if reduced motion
-  const prefersReduced = typeof window !== 'undefined'
-    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    : false;
-  const alreadyPlayed = typeof sessionStorage !== 'undefined'
-    ? !!sessionStorage.getItem('splashDone')
-    : true;
-  const [showSplash, setShowSplash] = useState(!alreadyPlayed && !prefersReduced);
-
-  const handleSplashDone = () => {
-    sessionStorage.setItem('splashDone', '1');
-    setShowSplash(false);
-  };
 
   const renderPage = () => {
     switch (page) {
@@ -47,8 +33,6 @@ function AppContent() {
 
   return (
     <div className="app-shell">
-      {/* Intro splash — renders above everything else */}
-      {showSplash && <IntroSplash onDone={handleSplashDone} />}
 
       {/* Skip to content */}
       <a
@@ -64,7 +48,7 @@ function AppContent() {
       <Navbar />
 
       {/* Page content — padded for top header + bottom tab bar */}
-      <div className={`page-content ${showSplash ? 'page-content--splash-active' : ''}`}>
+      <div className="page-content">
         {renderPage()}
       </div>
 

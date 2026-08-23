@@ -10,7 +10,7 @@ const MEDAL = [<Icon name="award" style={{ color: '#FFD700' }} />, <Icon name="a
 
 
 export default function ProfilePage() {
-  const { user, setUser, addToast, navigate, unreadTotal } = useApp();
+  const { user, setUser, addToast } = useApp();
   const [activeTab, setActiveTab] = useState('stats');
   const [editing, setEditing] = useState(false);
   const [formName, setFormName] = useState(user.name || '');
@@ -29,7 +29,7 @@ export default function ProfilePage() {
 
   const userRank = sorted.findIndex(u => u.id === 0) + 1;
 
-  const totalPossible = 100;
+
   const ecoPct = Math.min(100, Math.round((user.points / 500) * 100));
 
 
@@ -155,86 +155,45 @@ export default function ProfilePage() {
                 <div className="card" style={{ padding: '2rem' }}>
                   <h3 style={{ marginBottom: '1.5rem' }}><Icon name="globe" /> Eco Progress</h3>
 
-                  {/* Circular gauge (CSS) */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', flexWrap: 'wrap' }}>
-                    <div style={{ position: 'relative', width: '120px', height: '120px', flexShrink: 0 }}>
-                      <svg viewBox="0 0 120 120" style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
-                        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" strokeWidth="10" />
-                        <circle
-                          cx="60" cy="60" r="50" fill="none"
-                          stroke="url(#pgGrad)" strokeWidth="10"
-                          strokeDasharray={`${2 * Math.PI * 50 * ecoPct / 100} ${2 * Math.PI * 50}`}
-                          strokeLinecap="round"
-                          style={{ transition: 'stroke-dasharray 1s ease' }}
-                        />
-                        <defs>
-                          <linearGradient id="pgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="var(--primary)" />
-                            <stop offset="100%" stopColor="var(--accent)" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
-                        <span style={{ fontWeight: 800, fontSize: '1.4rem', color: 'var(--primary)' }}>{ecoPct}%</span>
-                        <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>of goal</span>
-                      </div>
+                  {/* Horizontal progress bar */}
+                  <div style={{ marginBottom: '1.5rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', fontWeight: 600 }}>
+                      <span>Eco Points</span>
+                      <span>{user.points} / 500</span>
                     </div>
-                    <div>
-                      <p style={{ marginBottom: '0.5rem', fontWeight: 600 }}>Goal: 500 eco-points</p>
-                      <p style={{ fontSize: '0.9rem' }}>{user.points} / 500 points earned</p>
-                      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>
-                        {Math.max(0, 500 - user.points)} more to unlock Tree Planter badge <Icon name="tree" />
-                      </p>
+                    <div style={{ height: '10px', background: 'var(--border)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
+                      <div style={{
+                        height: '100%', width: `${ecoPct}%`,
+                        background: 'linear-gradient(90deg, var(--primary), var(--accent))',
+                        borderRadius: 'var(--radius-full)',
+                        transition: 'width 1s ease',
+                      }} />
                     </div>
+                    <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
+                      {Math.max(0, 500 - user.points)} more to unlock Tree Planter badge <Icon name="tree" />
+                    </p>
                   </div>
 
-                  {/* Stat grid */}
-                  <div className="eco-stats-grid" style={{ marginTop: '1.5rem' }}>
+                  {/* Compact stat row */}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-card)' }}>
                     {[
                       { icon: 'recycle', value: user.recycled, label: 'Items Recycled'    },
                       { icon: 'utensils', value: user.donated,  label: 'Meals Shared'      },
                       { icon: 'brain', value: `${user.quizScore}%`, label: 'Best Quiz Score' },
                       { icon: 'flame', value: user.streak,    label: 'Day Streak'        },
                     ].map(s => (
-                      <div key={s.label} className="eco-stat">
-                        <div className="eco-icon" aria-hidden="true"><Icon name={s.icon} /></div>
-                        <div className="eco-value">{s.value}</div>
-                        <div className="eco-label">{s.label}</div>
+                      <div key={s.label} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <div style={{ color: 'var(--primary)', fontSize: '1.2rem' }} aria-hidden="true"><Icon name={s.icon} /></div>
+                        <div>
+                          <div style={{ fontWeight: 700, lineHeight: 1.1 }}>{s.value}</div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>{s.label}</div>
+                        </div>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Impact breakdown */}
-                <div className="card" style={{ padding: '2rem' }}>
-                  <h3 style={{ marginBottom: '1.5rem' }}><Icon name="sprout" /> Environmental Impact</h3>
-                  {[
-                    { label: 'CO₂ Saved',     value: `${(user.recycled * 0.8 + user.donated * 0.5).toFixed(1)} kg`, bar: Math.min(100, user.recycled * 2),    color: 'var(--primary)' },
-                    { label: 'Water Conserved',value: `${(user.recycled * 45).toFixed(0)} L`,                       bar: Math.min(100, user.recycled * 2.5),  color: 'var(--sky)' },
-                    { label: 'Items Donated',    value: `${user.donated} items`,                        bar: Math.min(100, user.donated * 5),     color: 'var(--earth)' },
-                    { label: 'Landfill Reduced',value: `${(user.recycled * 0.1).toFixed(2)} m³`,                    bar: Math.min(100, user.recycled * 3),    color: 'var(--yellow)' },
-                  ].map(item => (
-                    <div key={item.label} style={{ marginBottom: '1.25rem' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.35rem', fontSize: '0.88rem', fontWeight: 600 }}>
-                        <span>{item.label}</span>
-                        <span style={{ color: item.color }}>{item.value}</span>
-                      </div>
-                      <div style={{ height: '8px', background: 'var(--border)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
-                        <div style={{
-                          height: '100%', width: `${item.bar}%`,
-                          background: item.color,
-                          borderRadius: 'var(--radius-full)',
-                          transition: 'width 1s ease',
-                        }} />
-                      </div>
-                    </div>
-                  ))}
 
-                  <div className="alert alert-info" style={{ marginTop: '1rem' }}>
-                    <span><Icon name="info" /></span>
-                    <span style={{ fontSize: '0.82rem' }}>Estimates based on average recycling and item-sharing impact data.</span>
-                  </div>
-                </div>
               </div>
             </div>
           )}

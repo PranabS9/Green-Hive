@@ -116,12 +116,6 @@ function ThreadList({ threads, onSelect }) {
 }
 
 /* ── CHAT VIEW ───────────────────────────────────────────────────── */
-const QUICK_REPLIES = [
-  'Is this still available?',
-  'When can I collect?',
-  'What\'s the condition like?',
-  'Can you send more photos?',
-];
 
 function ChatView({ thread, onBack }) {
   const { sendMessage, receiveMessage } = useApp();
@@ -142,22 +136,7 @@ function ChatView({ thread, onBack }) {
     setTimeout(() => inputRef.current?.focus(), 150);
   }, []);
 
-  const simulateReply = useCallback((threadId) => {
-    const replies = [
-      "Sure, it's still available! When can you pick it up?",
-      "Yes! You can collect from the hostel gate any evening after 5pm.",
-      "Thanks for your interest! It's in great condition.",
-      "Sure, let me know a convenient time.",
-      "Great! Just ring me when you arrive.",
-    ];
-    setIsTyping(true);
-    typingTimer.current = setTimeout(() => {
-      receiveMessage(threadId, replies[Math.floor(Math.random() * replies.length)]);
-      setIsTyping(false);
-    }, 1400);
-  }, [receiveMessage]);
 
-  useEffect(() => () => clearTimeout(typingTimer.current), []);
 
   const handleSend = (text) => {
     const trimmed = (text || input).trim();
@@ -166,7 +145,6 @@ function ChatView({ thread, onBack }) {
     setInput('');
     setSendAnim(true);
     setTimeout(() => setSendAnim(false), 300);
-    simulateReply(thread.id);
   };
 
   const handleSubmit = (e) => {
@@ -217,27 +195,6 @@ function ChatView({ thread, onBack }) {
         )}
       </div>
 
-      {/* ── Item Reference Card ── */}
-      {thread.itemTitle && (
-        <div className="chat-item-ref-card" aria-label="Item being discussed">
-          <div className="chat-item-ref-icon" aria-hidden="true"><Icon name="package" /></div>
-          <div className="chat-item-ref-info">
-            <span className="chat-item-ref-label">Discussing item</span>
-            <span className="chat-item-ref-name">{thread.itemTitle}</span>
-          </div>
-          <button 
-            className="chat-item-ref-badge"
-            onClick={() => {
-              if (navigator.share) {
-                navigator.share({ title: thread.itemTitle, text: `Check out this item on Green Hive: ${thread.itemTitle}` }).catch(() => {});
-              }
-            }}
-            style={{ cursor: 'pointer', border: 'none', background: 'var(--primary)', color: '#fff', padding: '0.25rem 0.6rem', borderRadius: 'var(--radius-full)', fontSize: '0.7rem', fontWeight: 'bold' }}
-          >
-            SHARE
-          </button>
-        </div>
-      )}
 
       {/* ── Messages ── */}
       <div
@@ -302,19 +259,6 @@ function ChatView({ thread, onBack }) {
         <div ref={bottomRef} style={{ height: 4 }} />
       </div>
 
-      {/* ── Quick Reply Chips ── */}
-      <div className="chat-quick-replies" aria-label="Quick reply options">
-        {QUICK_REPLIES.map(q => (
-          <button
-            key={q}
-            className="chat-quick-chip"
-            onClick={() => handleSend(q)}
-            aria-label={`Quick reply: ${q}`}
-          >
-            {q}
-          </button>
-        ))}
-      </div>
 
       {/* ── Input Bar ── */}
       <form className="chat-input-bar" onSubmit={handleSubmit}>
@@ -397,26 +341,12 @@ export default function MessagesPage() {
       <div className="section" style={{ paddingTop: '2rem', paddingBottom: '2rem' }}>
         <div className="container" style={{ maxWidth: 680 }}>
 
-          {/* Search / filter stub */}
-          <div className="inbox-toolbar">
-            <input
-              type="search"
-              className="inbox-search"
-              placeholder="Search conversations…"
-              aria-label="Search conversations"
-              disabled
-              title="Search coming soon"
-            />
-            <button className="inbox-filter-btn" aria-label="Filter" disabled title="Filter coming soon">
-              <Icon name="settings" />
-            </button>
-          </div>
 
           <ThreadList threads={threads} onSelect={handleSelectThread} />
 
           {threads.length > 0 && (
             <p className="inbox-footer-hint">
-              <Icon name="lightbulb" /> Tap a conversation to continue chatting • Replies are simulated for demo
+              <Icon name="lightbulb" /> Tap a conversation to continue chatting
             </p>
           )}
         </div>

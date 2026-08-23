@@ -4,12 +4,7 @@ import React, { useState } from 'react';
 const DUMMY_USER = 'admin';
 const DUMMY_PASS = 'admin';
 
-const FEATURES = [
-  { icon: 'recycle', label: 'Track Recycling' },
-  { icon: 'handshake', label: 'Share Items' },
-  { icon: 'map', label: 'Eco Map' },
-  { icon: 'trophy', label: 'Earn Points' },
-];
+
 
 export default function LoginPage({ onLogin }) {
   const [username, setUsername] = useState('');
@@ -28,12 +23,24 @@ export default function LoginPage({ onLogin }) {
     setLoading(true);
     setTimeout(() => {
       const uname = username.trim();
-      const isAdmin = (uname.toLowerCase() === DUMMY_USER && password === DUMMY_PASS);
-
-      if (uname.toLowerCase() === DUMMY_USER && !isAdmin) {
-        setError('Incorrect password for admin account.');
-        setLoading(false);
-        return;
+      const unameLower = uname.toLowerCase();
+      
+      // Load or initialize passwords database
+      const pwdDbStr = localStorage.getItem('gh-passwords');
+      const pwdDb = pwdDbStr ? JSON.parse(pwdDbStr) : { [DUMMY_USER]: DUMMY_PASS };
+      
+      // Check if user exists in passwords DB
+      if (pwdDb[unameLower]) {
+        // Verify password
+        if (pwdDb[unameLower] !== password) {
+          setError('Incorrect password.');
+          setLoading(false);
+          return;
+        }
+      } else {
+        // Register new user password
+        pwdDb[unameLower] = password;
+        localStorage.setItem('gh-passwords', JSON.stringify(pwdDb));
       }
 
       localStorage.setItem('gh-auth', 'true');
@@ -42,8 +49,8 @@ export default function LoginPage({ onLogin }) {
       const existingDataStr = localStorage.getItem('gh-user');
       let userData = existingDataStr ? JSON.parse(existingDataStr) : null;
 
-      if (!userData || userData.name !== uname) {
-        if (isAdmin) {
+      if (!userData || userData.name.toLowerCase() !== unameLower) {
+        if (unameLower === DUMMY_USER) {
           userData = {
             id: 'admin_id',
             name: 'admin',
@@ -79,37 +86,7 @@ export default function LoginPage({ onLogin }) {
 
   return (
     <div className="login-page" aria-label="Login page">
-      {/* Animated background orbs */}
-      <div className="login-orb login-orb--1" aria-hidden="true" />
-      <div className="login-orb login-orb--2" aria-hidden="true" />
-      <div className="login-orb login-orb--3" aria-hidden="true" />
-
-      <div className="login-wrapper">
-        {/* Left panel — branding */}
-        <div className="login-brand-panel" aria-hidden="true">
-          <div className="login-brand-inner">
-            <div className="login-brand-logo">
-              <Icon name="leaf" />
-            </div>
-            <h2 className="login-brand-title">Green Hive</h2>
-            <p className="login-brand-tagline">
-              Together We Create Change <Icon name="leaf" />
-            </p>
-            <p className="login-brand-desc">
-              Your campus eco companion for tracking impact, sharing items, and building greener habits every day.
-            </p>
-            <div className="login-features-list">
-              {FEATURES.map(f => (
-                <div key={f.label} className="login-feature-chip">
-                  <Icon name={f.icon} /> {f.label}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Right panel — form */}
-        <div className="login-card" role="main">
+      <div className="login-card" role="main">
           <div className="login-card-header">
             <div className="login-logo-icon-sm" aria-hidden="true">
               <Icon name="leaf" />
@@ -194,11 +171,7 @@ export default function LoginPage({ onLogin }) {
             </button>
           </form>
 
-          <div className="login-hint-box">
-            <Icon name="info" />
-            <span>Demo: <strong>admin</strong> / <strong>admin</strong></span>
-          </div>
-        </div>
+
       </div>
     </div>
   );

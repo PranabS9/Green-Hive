@@ -330,36 +330,6 @@
 .karo-impact-val { font-size: 3.5rem; font-weight: 800; color: var(--karo-green); line-height: 1; margin-bottom: 0.5rem; }
 .karo-impact-lbl { font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; color: #666; }
 
-/* 7. Audience CTA Cards */
-.karo-audience { background: var(--karo-bg-light); }
-.karo-audience-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
-}
-.karo-audience-card {
-  position: relative;
-  height: 450px;
-  border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  padding: 2.5rem;
-}
-.karo-audience-card::before {
-  content: ''; position: absolute; top:0; left:0; width:100%; height:100%;
-  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 60%);
-  z-index: 1;
-}
-.karo-audience-bg {
-  position: absolute; top:0; left:0; width:100%; height:100%;
-  object-fit: cover; z-index: 0;
-}
-.karo-audience-content {
-  position: relative; z-index: 2; color: #fff; width: 100%;
-}
-.karo-audience-content h3 { font-size: 2.5rem; font-weight: 800; text-transform: lowercase; margin-bottom: 1rem; color: #fff; }
 
 /* 8. Services Grid */
 .karo-services-grid {
