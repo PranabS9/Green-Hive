@@ -169,9 +169,7 @@ export default function ProfilePage() {
                         transition: 'width 1s ease',
                       }} />
                     </div>
-                    <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
-                      {Math.max(0, 500 - user.points)} more to unlock Tree Planter badge <Icon name="tree" />
-                    </p>
+
                   </div>
 
                   {/* Compact stat row */}

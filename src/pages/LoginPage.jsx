@@ -59,7 +59,6 @@ export default function LoginPage({ onLogin }) {
             recycled: 12,
             donated: 3,
             quizScore: 40,
-            badges: [],
             streak: 3,
             lastActionDate: new Date().toISOString().slice(0, 10),
           };
@@ -72,7 +71,6 @@ export default function LoginPage({ onLogin }) {
             recycled: 0,
             donated: 0,
             quizScore: 0,
-            badges: [],
             streak: 0,
             lastActionDate: null,
           };

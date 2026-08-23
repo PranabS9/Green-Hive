@@ -11,10 +11,10 @@ const YOUTH_INSIGHTS = [
 ];
 
 const SECTORS = [
-  { img: 'https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=600&q=80', title: 'recycling', desc: 'Sort and deposit waste correctly at campus drop-off points to earn points.' },
-  { img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80', title: 'item share', desc: 'Reduce waste by donating or trading clothes, shoes, bags, and more with peers.' },
-  { img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80', title: 'eco map', desc: 'Discover green zones, recycling hubs, and sustainable stores near you.' },
-  { img: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80', title: 'learn & earn', desc: 'Take daily quizzes and scan initiative QR codes to build your eco-knowledge.' },
+  { img: 'https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=600&q=80', title: 'recycle karo', desc: 'Kachra sahi dustbin mein phek ke points kamao.' },
+  { img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80', title: 'saman share karo', desc: 'Apne purane kapde, books aur bags doston ke sath trade karo.' },
+  { img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80', title: 'eco map', desc: 'Campus ke aas-paas recycling bins aur green spots dhundo.' },
+  { img: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80', title: 'seekho aur kamao', desc: 'Daily quiz khelo aur environment ke baare mein seekh ke extra points lo.' },
 ];
 
 
@@ -44,7 +44,7 @@ export default function HomePage() {
         </div>
         
         <div className="karo-hero-content">
-          <h1 className="karo-heading" style={{ color: '#fff' }}>Swap gear, recycle right, <br/>and green your campus.</h1>
+          <h1 className="karo-heading" style={{ color: '#fff' }}>Purana saman swap karo, sahi dustbin use karo, <br/>aur campus ko clean rakho.</h1>
         </div>
       </section>
 
@@ -64,9 +64,9 @@ export default function HomePage() {
       <section className="karo-mission">
         <div className="karo-mission-text">
           <span className="karo-eyebrow">A student initiative</span>
-          <h2 className="karo-heading">Why we built this</h2>
+          <h2 className="karo-heading">Ye humne kyun banaya?</h2>
           <p style={{ fontSize: '1.2rem', lineHeight: '1.6', color: '#ccc', maxWidth: '600px' }}>
-            We were tired of seeing perfectly good electronics, mini-fridges, and textbooks dumped in the hostel hallways at the end of every semester. Green Hive is our way of making it easier for students to pass things on and find the right recycling bins on campus.
+            Har semester end pe hostel corridors mein achhe-bhale electronics aur textbooks kude mein feke hue dekh ke hum thak gaye the. Green Hive ek jugaad hai taki juniors ko free ka saman mil jaye, aur kachra sahi dustbin mein jaye.
           </p>
         </div>
         <div className="karo-mission-img" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200)' }} />
@@ -74,8 +74,8 @@ export default function HomePage() {
 
       {/* 4. Multi-Sector / Solutions */}
       <section className="karo-section karo-sectors">
-        <span className="karo-eyebrow">What you can do</span>
-        <h2 className="karo-heading">Everything you need in one place</h2>
+        <span className="karo-eyebrow">Karna kya hai?</span>
+        <h2 className="karo-heading">Sab kuch ek hi jagah pe</h2>
         <div className="karo-sector-grid">
           {SECTORS.map((s, i) => {
             const targetRoute = s.title === 'recycling' ? 'recycling' : s.title === 'item share' ? 'share' : s.title === 'eco map' ? 'map' : 'learn';
@@ -115,9 +115,9 @@ export default function HomePage() {
         <h2 className="karo-heading">Real stories from campus.</h2>
         <div className="karo-test-grid">
           {[
-            { q: "I managed to get my engineering graphics kit here for free instead of buying a new one. Saved me a lot!", auth: "Priya", title: "2nd Year Student" },
-            { q: "Finally I know where to drop off those dead batteries that have been sitting in my drawer all semester.", auth: "Rahul", title: "Hostel Block B" },
-            { q: "The sharing tab is basically just a free thrift store for our hostel. Found some great hoodies there.", auth: "Ananya", title: "3rd Year Student" }
+            { q: "Bhai, ED ka poora kit yahan free mein mil gaya naya kharidne ke bajaye. Paise bach gaye!", auth: "Priya", title: "2nd Year Student" },
+            { q: "Aakhir pata chala ki in kharab batteries ka karna kya hai jo semester bhar se drawer mein padi thi.", auth: "Rahul", title: "Hostel Block B" },
+            { q: "Sharing tab toh apna personal free thrift store ban gaya hai. Ek number hoodies mil gayi yahan.", auth: "Ananya", title: "3rd Year Student" }
           ].map((t, i) => (
             <div className="karo-test-card" key={i}>
               <div className="karo-test-quote">"{t.q}"</div>

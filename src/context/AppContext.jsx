@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import leaderboardData from '../data/leaderboard.json';
-import badgesData from '../data/badges.json';
 
 const AppContext = createContext(null);
 
@@ -47,7 +46,6 @@ export function AppProvider({ children }) {
       recycled: 0,
       donated: 0,
       quizScore: 0,
-      badges: [],
       streak: 0,
       lastActionDate: null,  // YYYY-MM-DD — used for streak calculation
     };
@@ -223,15 +221,6 @@ export function AppProvider({ children }) {
     setMealsAvailable(m => Math.max(0, m - 1));
   }, []);
 
-  // Unlock badge
-  const unlockBadge = useCallback((badgeId) => {
-    setUser(prev => {
-      if (prev.badges.includes(badgeId)) return prev;
-      addToast('award', 'Badge Unlocked!', badgesData.find(b => b.id === badgeId)?.name || badgeId);
-      return { ...prev, badges: [...prev.badges, badgeId] };
-    });
-  }, [addToast]);
-
   // Handle popstate for back/forward browser navigation
   useEffect(() => {
     const handlePopState = (e) => {
@@ -275,7 +264,6 @@ export function AppProvider({ children }) {
       incrementRecycled,
       incrementDonated,
       claimMeal,
-      unlockBadge,
       mealsAvailable,
       lastLoggedAction,
       logout,
