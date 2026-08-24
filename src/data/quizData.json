@@ -2,7 +2,12 @@
   {
     "id": 1,
     "question": "Which bin should you use for glass bottles?",
-    "options": ["Blue (Paper)", "Green (Glass/Metal)", "Red (Hazardous)", "Yellow (Plastic)"],
+    "options": [
+      "Blue (Paper)",
+      "Green (Glass/Metal)",
+      "Red (Hazardous)",
+      "Yellow (Plastic)"
+    ],
     "correct": 1,
     "explanation": "Glass and metal items go into the Green bin for recycling at specialized facilities.",
     "points": 10,
@@ -11,7 +16,12 @@
   {
     "id": 2,
     "question": "What does the Möbius loop (three arrows in a triangle) on a product mean?",
-    "options": ["The product is made of recycled material", "The product is recyclable", "The product is eco-friendly", "Both A and B – it depends on context"],
+    "options": [
+      "The product is made of recycled material",
+      "The product is recyclable",
+      "The product is eco-friendly",
+      "Both A and B – it depends on context"
+    ],
     "correct": 3,
     "explanation": "The Möbius loop means the product CAN be recycled (or contains recycled content). Check local guidelines.",
     "points": 10,
@@ -20,7 +30,12 @@
   {
     "id": 3,
     "question": "Which of these is NOT suitable for composting?",
-    "options": ["Vegetable peels", "Coffee grounds", "Meat and fish scraps", "Dried leaves"],
+    "options": [
+      "Vegetable peels",
+      "Coffee grounds",
+      "Meat and fish scraps",
+      "Dried leaves"
+    ],
     "correct": 2,
     "explanation": "Meat and fish attract pests and cause bad odour in compost pits. Stick to plant-based materials.",
     "points": 10,
@@ -43,7 +58,12 @@
   {
     "id": 5,
     "question": "Approximately how many years does a plastic bag take to decompose in landfill?",
-    "options": ["10 years", "50 years", "100 years", "500–1000 years"],
+    "options": [
+      "10 years",
+      "50 years",
+      "100 years",
+      "500–1000 years"
+    ],
     "correct": 3,
     "explanation": "Plastic bags can take up to 1000 years to break down. Even then they become microplastics.",
     "points": 10,
@@ -52,7 +72,12 @@
   {
     "id": 6,
     "question": "Which of the following is an example of e-waste?",
-    "options": ["Empty yoghurt container", "Old mobile phone", "Cardboard box", "Aluminium can"],
+    "options": [
+      "Empty yoghurt container",
+      "Old mobile phone",
+      "Cardboard box",
+      "Aluminium can"
+    ],
     "correct": 1,
     "explanation": "E-waste (electronic waste) includes old phones, laptops, batteries, and other electronics.",
     "points": 10,
@@ -61,7 +86,12 @@
   {
     "id": 7,
     "question": "What percentage of household waste can typically be composted?",
-    "options": ["10%", "25%", "50%", "70%"],
+    "options": [
+      "10%",
+      "25%",
+      "50%",
+      "70%"
+    ],
     "correct": 2,
     "explanation": "About 50% of household waste is organic and can be composted, reducing landfill volume significantly.",
     "points": 15,
@@ -70,7 +100,12 @@
   {
     "id": 8,
     "question": "Which type of plastic is the easiest to recycle?",
-    "options": ["PET (Type 1)", "PVC (Type 3)", "PS (Type 6)", "Other (Type 7)"],
+    "options": [
+      "PET (Type 1)",
+      "PVC (Type 3)",
+      "PS (Type 6)",
+      "Other (Type 7)"
+    ],
     "correct": 0,
     "explanation": "PET (Polyethylene Terephthalate), used in water bottles, is the most widely recycled plastic globally.",
     "points": 10,

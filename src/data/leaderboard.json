@@ -4,7 +4,11 @@
     "name": "Priya Sharma",
     "hostel": "Block A",
     "points": 1540,
-    "badges": ["eco-warrior", "food-hero", "quiz-master"],
+    "badges": [
+      "eco-warrior",
+      "food-hero",
+      "quiz-master"
+    ],
     "avatar": "🌿",
     "recycled": 42,
     "donated": 18,
@@ -15,7 +19,10 @@
     "name": "Arjun Mehta",
     "hostel": "Block C",
     "points": 1320,
-    "badges": ["eco-warrior", "recycling-champ"],
+    "badges": [
+      "eco-warrior",
+      "recycling-champ"
+    ],
     "avatar": "♻️",
     "recycled": 38,
     "donated": 10,
@@ -26,7 +33,10 @@
     "name": "Sneha Patel",
     "hostel": "Block B",
     "points": 1190,
-    "badges": ["food-hero", "tree-planter"],
+    "badges": [
+      "food-hero",
+      "tree-planter"
+    ],
     "avatar": "🌱",
     "recycled": 29,
     "donated": 22,
@@ -37,7 +47,9 @@
     "name": "Rahul Verma",
     "hostel": "Block D",
     "points": 980,
-    "badges": ["quiz-master"],
+    "badges": [
+      "quiz-master"
+    ],
     "avatar": "🍃",
     "recycled": 25,
     "donated": 8,
@@ -48,7 +60,9 @@
     "name": "Anika Joshi",
     "hostel": "Block A",
     "points": 870,
-    "badges": ["eco-warrior"],
+    "badges": [
+      "eco-warrior"
+    ],
     "avatar": "waves",
     "recycled": 20,
     "donated": 14,
@@ -59,7 +73,9 @@
     "name": "Kiran Nair",
     "hostel": "Block B",
     "points": 760,
-    "badges": ["recycling-champ"],
+    "badges": [
+      "recycling-champ"
+    ],
     "avatar": "🦋",
     "recycled": 18,
     "donated": 9,

@@ -446,12 +446,8 @@ function FactsSection({ onOpenProcess }) {
           <div
             key={i}
             className="fact-flipcard"
-            onClick={() => item.material && onOpenProcess(item.material)}
-            role={item.material ? "button" : "article"}
-            tabIndex={item.material ? 0 : undefined}
-            onKeyDown={e => e.key === 'Enter' && item.material && onOpenProcess(item.material)}
+            role="article"
             aria-label={item.fact}
-            style={{ cursor: item.material ? 'pointer' : 'default' }}
           >
             <div className="card" style={{ padding: '1.75rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
@@ -461,12 +457,7 @@ function FactsSection({ onOpenProcess }) {
                 </span>
               </div>
               <p style={{ fontSize: '0.9rem', lineHeight: '1.65', color: 'var(--text-primary)', marginBottom: '0.75rem', flexGrow: 1 }}>{item.fact}</p>
-              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: item.material ? '0.75rem' : '0' }}><Icon name="book" /> {item.source}</div>
-              {item.material && (
-                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--primary)' }}>
-                  <Icon name="search" /> Tap to see full process →
-                </div>
-              )}
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontStyle: 'italic' }}><Icon name="book" /> {item.source}</div>
             </div>
           </div>
         ))}

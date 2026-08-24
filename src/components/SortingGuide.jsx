@@ -346,13 +346,7 @@ export default function SortingGuide() {
         ))}
       </div>
 
-      {/* Context note */}
-      <div className="alert alert-success" style={{ marginTop: '1.5rem' }}>
-        <span aria-hidden="true"><Icon name="leaf" /></span>
-        <span>
-          <strong>Local facilities may vary.</strong> Check with your campus or municipal recycling centre for specific guidelines.
-        </span>
-      </div>
+
 
       {/* ── Detail Bottom Sheet ── */}
       {openCategory && category && (

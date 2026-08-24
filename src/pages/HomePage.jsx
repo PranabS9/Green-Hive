@@ -10,16 +10,6 @@ const YOUTH_INSIGHTS = [
   { stat: '3000+', insight: 'Single-use plastic cups are used in local cafeterias weekly.' },
 ];
 
-const SECTORS = [
-  { img: 'https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=600&q=80', title: 'recycle', desc: 'Earn points by throwing waste in the correct bin.' },
-  { img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80', title: 'share items', desc: 'Trade your old clothes, books, and bags with others.' },
-  { img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80', title: 'eco map', desc: 'Find recycling bins and green spots near you.' },
-  { img: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80', title: 'learn & earn', desc: 'Play daily quizzes, learn about the environment, and earn extra points.' },
-];
-
-
-
-
 export default function HomePage() {
   const { navigate } = useApp();
   const [slide, setSlide] = useState(0);
@@ -48,13 +38,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Scrolling Stats Ticker */}
-      <section className="karo-ticker-wrap">
-        <div className="karo-ticker">
-          {[...YOUTH_INSIGHTS, ...YOUTH_INSIGHTS].map((item, i) => (
-            <div className="karo-ticker-item" key={i}>
-              <span className="karo-ticker-stat">{item.stat}</span>
-              <span className="karo-ticker-lbl">{item.insight}</span>
+      {/* 2. Stats Section */}
+      <section style={{ width: '100%', background: 'var(--karo-green)', color: '#fff', padding: '4rem 0' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '3rem', maxWidth: '1200px', margin: '0 auto', padding: '0 2rem', textAlign: 'center' }}>
+          {YOUTH_INSIGHTS.map((item, i) => (
+            <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
+              <span style={{ fontSize: '3.5rem', fontWeight: 800, whiteSpace: 'nowrap', lineHeight: 1 }}>{item.stat}</span>
+              <span style={{ fontSize: '1rem', fontWeight: 500, lineHeight: 1.4, opacity: 0.8, maxWidth: '250px' }}>{item.insight}</span>
             </div>
           ))}
         </div>
@@ -71,36 +61,6 @@ export default function HomePage() {
         </div>
         <div className="karo-mission-img" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200)' }} />
       </section>
-
-      {/* 4. Multi-Sector / Solutions */}
-      <section className="karo-section karo-sectors">
-        <span className="karo-eyebrow">What to do?</span>
-        <h2 className="karo-heading">Everything in one place</h2>
-        <div className="karo-sector-grid">
-          {SECTORS.map((s, i) => {
-            const targetRoute = s.title === 'recycle' ? 'recycling' : s.title === 'share items' ? 'share' : s.title === 'eco map' ? 'map' : 'learn';
-            return (
-              <div className="karo-sector-card" key={i} onClick={() => navigate(targetRoute)} style={{ cursor: 'pointer' }}>
-                <img src={s.img} alt={s.title} className="karo-sector-img" />
-                <div className="karo-sector-content">
-                  <h3 className="karo-sector-title">{s.title}</h3>
-                  <p className="karo-sector-desc">{s.desc}</p>
-                  <a href="#" className="karo-link" onClick={(e) => { e.preventDefault(); navigate(targetRoute); }}>learn more <Icon name="arrow-right" /></a>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-
-
-
-
-
-
-
-
 
       {/* 10. Goals / Vision */}
       <section className="karo-section karo-testimonials">
