@@ -1,22 +1,5 @@
 import Icon from './Icon';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-/**
- * SortingGuide — category cards + full detail bottom sheet.
- *
- * Tapping a category card opens a <dialog> bottom sheet with:
- *   - Icon + headline + one-line summary
- *   - Sections: Pro Tip, Do (full list), Don't (full list), Did You Know
- *   - A clear CTA button ("Start Logging" → Log tab)
- *   - Close button + Escape key dismiss
- *   - Swipe-down gesture dismiss (direct DOM event listeners via useRef)
- *   - Focus management: focus moves into sheet on open, returns to trigger tile on close
- *
- * DOM Manipulation note (swipe-to-dismiss):
- *   Touch events (touchstart/touchmove/touchend) are attached directly to the
- *   sheet DOM node via addEventListener in a useEffect, not via React synthetic
- *   event handlers, because we need to call e.preventDefault() on touchmove to
- *   prevent scroll conflict — React's synthetic handlers are passive by default.
- */
 
 const CATEGORIES = [
   {
@@ -171,11 +154,10 @@ const CATEGORIES = [
 
 export default function SortingGuide() {
   const [activeFilter,  setActiveFilter]  = useState('all');
-  const [openCategory,  setOpenCategory]  = useState(null);  // category id | null
+  const [openCategory,  setOpenCategory]  = useState(null); 
   const [dismissing,    setDismissing]    = useState(false);
 
-  // Refs for focus management and swipe detection
-  const triggerRefs   = useRef({});  // map of id → button element
+  const triggerRefs   = useRef({}); 
   const sheetRef      = useRef(null);
   const closeBtnRef   = useRef(null);
   const swipeStartY   = useRef(null);
@@ -186,36 +168,30 @@ export default function SortingGuide() {
     ? CATEGORIES
     : CATEGORIES.filter(c => c.id === activeFilter);
 
-  // ── Open sheet ──────────────────────────────────────────
   const openSheet = useCallback((id) => {
     setOpenCategory(id);
     setDismissing(false);
   }, []);
 
-  // ── Close sheet with exit animation ─────────────────────
   const closeSheet = useCallback(() => {
     setDismissing(true);
     const prevId = openCategory;
     setTimeout(() => {
       setOpenCategory(null);
       setDismissing(false);
-      // Return focus to triggering tile
       if (prevId && triggerRefs.current[prevId]) {
         triggerRefs.current[prevId].focus();
       }
     }, 320);
   }, [openCategory]);
 
-  // Focus into sheet when it opens
   useEffect(() => {
     if (openCategory && closeBtnRef.current) {
-      // Small delay so the sheet slide-in animation has started
       const t = setTimeout(() => closeBtnRef.current?.focus(), 80);
       return () => clearTimeout(t);
     }
   }, [openCategory]);
 
-  // Escape key
   useEffect(() => {
     if (!openCategory) return;
     const onKey = (e) => { if (e.key === 'Escape') closeSheet(); };
@@ -223,18 +199,11 @@ export default function SortingGuide() {
     return () => window.removeEventListener('keydown', onKey);
   }, [openCategory, closeSheet]);
 
-  // Lock body scroll while sheet is open
   useEffect(() => {
     document.body.style.overflow = openCategory ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [openCategory]);
 
-  /**
-   * Swipe-to-dismiss — direct DOM touch listener.
-   * DOM Manipulation note: attached via addEventListener (not React synthetic event)
-   * so we can use { passive: false } on touchmove to call preventDefault and
-   * block scroll conflict while the user is dragging the sheet down.
-   */
   useEffect(() => {
     const el = sheetRef.current;
     if (!el || !openCategory) return;
@@ -247,7 +216,6 @@ export default function SortingGuide() {
       if (swipeStartY.current === null) return;
       const delta = e.touches[0].clientY - swipeStartY.current;
       if (delta > 0) {
-        // Only prevent scroll if dragging down
         e.preventDefault();
         el.style.transform = `translateY(${Math.min(delta * 0.6, 160)}px)`;
         el.style.transition = 'none';
@@ -279,7 +247,6 @@ export default function SortingGuide() {
   return (
     <section aria-label="Sorting guide">
 
-      {/* ── Category tile grid ── */}
       <div className="guide-grid" role="list">
         {visibleCats.map(cat => (
           <article
@@ -289,7 +256,6 @@ export default function SortingGuide() {
             role="listitem"
             style={{ '--cat-color': cat.color, '--cat-bg': cat.bgColor }}
           >
-            {/* Tap target — the whole card triggers the detail sheet */}
             <button
               ref={el => { triggerRefs.current[cat.id] = el; }}
               id={`guide-tile-btn-${cat.id}`}
@@ -298,7 +264,6 @@ export default function SortingGuide() {
               aria-haspopup="dialog"
               aria-expanded={openCategory === cat.id}
             >
-              {/* Colour accent bar on left */}
               <span className="guide-tile-accent" aria-hidden="true" />
 
               <span className="guide-tile-icon" aria-hidden="true" style={{ fontSize: '1.25rem' }}>{cat.emoji}</span>
@@ -310,7 +275,6 @@ export default function SortingGuide() {
                 </span>
               </span>
 
-              {/* Chevron */}
               <span className="guide-tile-chevron" aria-hidden="true">›</span>
             </button>
           </article>
@@ -319,17 +283,14 @@ export default function SortingGuide() {
 
 
 
-      {/* ── Detail Bottom Sheet ── */}
       {openCategory && category && (
         <>
-          {/* Backdrop */}
           <div
             className="guide-sheet-backdrop"
             onClick={closeSheet}
             aria-hidden="true"
           />
 
-          {/* Sheet */}
           <dialog
             open
             ref={sheetRef}
@@ -337,10 +298,8 @@ export default function SortingGuide() {
             aria-modal="true"
             aria-label={`${category.label} recycling guide`}
           >
-            {/* Drag handle — visual affordance for swipe */}
             <div className="guide-sheet-handle" aria-hidden="true" />
 
-            {/* ── Sheet header ── */}
             <header className="guide-sheet-header" style={{ '--cat-color': category.color }}>
               <div className="guide-sheet-title-row">
                 <span className="guide-sheet-icon" aria-hidden="true" style={{ fontSize: '1.5rem' }}>{category.emoji}</span>
@@ -360,10 +319,8 @@ export default function SortingGuide() {
               </button>
             </header>
 
-            {/* ── Scrollable body ── */}
             <div className="guide-sheet-body">
 
-              {/* Pro Tip */}
               <section className="guide-sheet-section" aria-label="Pro tip">
                 <div className="guide-sheet-tip-block">
                   <span className="guide-tip-icon" aria-hidden="true"><Icon name="lightbulb" /></span>
@@ -378,10 +335,8 @@ export default function SortingGuide() {
                 </div>
               </section>
 
-              {/* Do / Don't columns */}
               <section className="guide-sheet-section" aria-label="What to recycle and what to avoid">
                 <div className="guide-sheet-do-dont">
-                  {/* ✓ Do — full list, never truncated */}
                   <div className="guide-sheet-do">
                     <h3 className="guide-do-heading">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -397,7 +352,6 @@ export default function SortingGuide() {
                     </ul>
                   </div>
 
-                  {/* ✗ Don't — full list, never truncated */}
                   <div className="guide-sheet-dont">
                     <h3 className="guide-dont-heading">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -415,7 +369,6 @@ export default function SortingGuide() {
                 </div>
               </section>
 
-              {/* Did You Know */}
               <section className="guide-sheet-section guide-dyk" aria-label="Did you know">
                 <p className="guide-dyk-label">
                   <span aria-hidden="true"><Icon name="globe" /></span> Did You Know?
@@ -423,7 +376,6 @@ export default function SortingGuide() {
                 <p className="guide-dyk-text">{category.didYouKnow}</p>
               </section>
 
-              {/* ── CTA — leads somewhere, not a dead end ── */}
               <div className="guide-sheet-cta">
                 <button
                   className="btn btn-ghost guide-sheet-back-btn"

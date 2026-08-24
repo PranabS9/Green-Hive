@@ -127,9 +127,9 @@ export default function ProfilePage() {
             <div className="tabs" role="tablist" aria-label="Profile sections">
               {[
 
-                { id: 'stats',       label: <><Icon name="globe" />  Eco Stats</>    },
+                { id: 'stats', label: <><Icon name="globe" />  Eco Stats</> },
 
-                { id: 'leaderboard', label: <><Icon name="trophy" />  Leaderboard</>  },
+                { id: 'leaderboard', label: <><Icon name="trophy" />  Leaderboard</> },
               ].map(t => (
                 <button
                   key={t.id}
@@ -175,9 +175,9 @@ export default function ProfilePage() {
                   {/* Compact stat row */}
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '1.5rem', marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-card)' }}>
                     {[
-                      { icon: 'recycle', value: user.recycled, label: 'Items Recycled'    },
+                      { icon: 'recycle', value: user.recycled, label: 'Items Recycled' },
                       { icon: 'brain', value: `${user.quizScore}%`, label: 'Best Quiz Score' },
-                      { icon: 'flame', value: user.streak,    label: 'Day Streak'        },
+                      { icon: 'flame', value: user.streak, label: 'Day Streak' },
                     ].map(s => (
                       <div key={s.label} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                         <div style={{ color: 'var(--primary)', fontSize: '1.5rem', background: 'var(--bg-hover)', padding: '0.5rem', borderRadius: 'var(--radius-md)', display: 'flex' }} aria-hidden="true"><Icon name={s.icon} /></div>
@@ -215,11 +215,11 @@ export default function ProfilePage() {
                   return (
                     <div
                       key={u.id}
-                      className={`leaderboard-row${i < 3 ? ` top-${i+1}` : ''}${isCurrentUser ? '' : ''}`}
+                      className={`leaderboard-row${i < 3 ? ` top-${i + 1}` : ''}${isCurrentUser ? '' : ''}`}
                       style={isCurrentUser ? { background: 'rgba(46,125,50,0.08)', borderLeft: '3px solid var(--primary)' } : {}}
-                      aria-label={`Rank ${i+1}: ${u.name}, ${u.points} points`}
+                      aria-label={`Rank ${i + 1}: ${u.name}, ${u.points} points`}
                     >
-                      <div className={`rank-badge ${i < 3 ? `rank-${i+1}` : 'rank-other'}`}>
+                      <div className={`rank-badge ${i < 3 ? `rank-${i + 1}` : 'rank-other'}`}>
                         {i < 3 ? MEDAL[i] : i + 1}
                       </div>
                       <div className="rank-avatar" aria-hidden="true">{u.avatar ? <Icon name={u.avatar} /> : <Icon name="leaf" />}</div>

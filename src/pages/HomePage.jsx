@@ -23,7 +23,7 @@ export default function HomePage() {
 
   return (
     <main className="karo-page">
-      
+
       {/* 1. Hero Section */}
       <section className="karo-hero">
         <div className="karo-hero-slider">
@@ -32,9 +32,9 @@ export default function HomePage() {
           <div className={`karo-hero-slide ${slide === 2 ? 'active' : ''}`} style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&q=80&w=2000)' }} />
           <div className="karo-hero-overlay" />
         </div>
-        
+
         <div className="karo-hero-content">
-          <h1 className="karo-heading" style={{ color: '#fff' }}>Swap old items, use the right bins, <br/>and keep the environment clean.</h1>
+          <h1 className="karo-heading" style={{ color: '#fff' }}>Swap old items, use the right bins, <br />and keep the environment clean.</h1>
         </div>
       </section>
 
@@ -82,7 +82,7 @@ export default function HomePage() {
       <section className="karo-section karo-contact">
         <span className="karo-eyebrow">Get in touch</span>
         <h2 className="karo-heading">Contact the team</h2>
-        
+
         <form className="karo-form" onSubmit={handleSubmit}>
           {state.succeeded ? (
             <div style={{ textAlign: 'center', padding: '3rem 0', color: 'var(--karo-green)' }}>
@@ -100,7 +100,7 @@ export default function HomePage() {
                   </label>
                 ))}
               </div>
-              
+
               <div className="karo-form-grid">
                 <input type="text" name="name" className="karo-input" placeholder="Full Name *" required />
                 <input type="email" name="email" className="karo-input" placeholder="Your Email *" required />

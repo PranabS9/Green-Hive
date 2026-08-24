@@ -14,7 +14,7 @@ export default function Footer() {
             <Icon name="leaf" /> Green Hive
           </div>
           <p style={{ color: '#ccc', lineHeight: '1.6', fontSize: '0.9rem', marginBottom: '2rem' }}>
-            Together We Create Change.<br/> Empowering students and communities to reduce waste, share items, and build a greener tomorrow.
+            Together We Create Change.<br /> Empowering students and communities to reduce waste, share items, and build a greener tomorrow.
           </p>
 
         </div>
