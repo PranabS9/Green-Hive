@@ -1476,3 +1476,87 @@ p {
     padding: 1.75rem;
   }
 }
+
+
+/* ── Sorting Guide Bottom Sheet Restored Styles ── */
+.guide-sheet-tip-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--bg-card);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--primary);
+  border: 1px solid var(--border-card);
+}
+.guide-tip-icon {
+  color: var(--yellow);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.guide-tip-text {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  line-height: 1.5;
+  margin: 0;
+}
+.guide-sheet-do-dont {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 600px) {
+  .guide-sheet-do-dont {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.guide-do-heading,
+.guide-dont-heading {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  margin-top: 0;
+}
+.guide-do-heading { color: var(--green); }
+.guide-dont-heading { color: var(--red); }
+
+.guide-sheet-list-do li::before {
+  content: '•';
+  color: var(--green);
+  font-weight: bold;
+}
+.guide-sheet-list-dont li::before {
+  content: '•';
+  color: var(--red);
+  font-weight: bold;
+}
+
+.guide-dyk {
+  background: rgba(30,136,229,0.06);
+  border: 1px solid rgba(30,136,229,0.15);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-top: 1.5rem;
+}
+.guide-dyk-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--sky);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0;
+}
+.guide-dyk-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
