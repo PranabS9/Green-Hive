@@ -278,35 +278,6 @@ export default function SortingGuide() {
 
   return (
     <section aria-label="Sorting guide">
-      {/* ── Filter chip bar ── */}
-      <div className="sorting-filter-bar" role="group" aria-label="Filter by waste category">
-        <div className="sorting-filter-chips">
-          <button
-            id="sort-filter-all"
-            className={`sorting-chip${activeFilter === 'all' ? ' active' : ''}`}
-            style={activeFilter === 'all' ? { borderColor: 'var(--primary)', color: 'var(--primary)' } : {}}
-            onClick={() => setActiveFilter('all')}
-            aria-pressed={activeFilter === 'all'}
-          >
-            All
-          </button>
-          {CATEGORIES.map(cat => (
-            <button
-              key={cat.id}
-              id={`sort-filter-${cat.id}`}
-              className={`sorting-chip${activeFilter === cat.id ? ' active' : ''}`}
-              style={activeFilter === cat.id
-                ? { borderColor: cat.color, color: cat.color, boxShadow: `0 2px 10px ${cat.color}28` }
-                : {}
-              }
-              onClick={() => setActiveFilter(cat.id)}
-              aria-pressed={activeFilter === cat.id}
-            >
-              <span role="img" aria-hidden="true">{cat.emoji}</span> {cat.label.split(' ')[0]}
-            </button>
-          ))}
-        </div>
-      </div>
 
       {/* ── Category tile grid ── */}
       <div className="guide-grid" role="list">

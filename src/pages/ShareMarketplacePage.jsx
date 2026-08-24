@@ -381,9 +381,7 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
           >
             <Icon name="send" /> Post Item (+20 pts)
           </button>
-          <button type="button" className="btn btn-ghost" onClick={onCancel}>
-            Cancel
-          </button>
+
         </div>
       </form>
     </div>

@@ -153,7 +153,7 @@ export default function ProfilePage() {
               <div className="grid-2" style={{ gap: '2rem', alignItems: 'start' }}>
                 {/* Eco progress */}
                 <div className="card" style={{ padding: '2rem' }}>
-                  <h3 style={{ marginBottom: '1.5rem' }}><Icon name="globe" /> Eco Progress</h3>
+                  <h3 style={{ marginBottom: '1.5rem', fontFamily: 'var(--font-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem', margin: '0 0 1.5rem 0' }}><Icon name="globe" /> Eco Progress</h3>
 
                   {/* Horizontal progress bar */}
                   <div style={{ marginBottom: '1.5rem' }}>
@@ -173,18 +173,17 @@ export default function ProfilePage() {
                   </div>
 
                   {/* Compact stat row */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-card)' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '1.5rem', marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-card)' }}>
                     {[
                       { icon: 'recycle', value: user.recycled, label: 'Items Recycled'    },
-                      { icon: 'utensils', value: user.donated,  label: 'Meals Shared'      },
                       { icon: 'brain', value: `${user.quizScore}%`, label: 'Best Quiz Score' },
                       { icon: 'flame', value: user.streak,    label: 'Day Streak'        },
                     ].map(s => (
-                      <div key={s.label} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <div style={{ color: 'var(--primary)', fontSize: '1.2rem' }} aria-hidden="true"><Icon name={s.icon} /></div>
+                      <div key={s.label} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <div style={{ color: 'var(--primary)', fontSize: '1.5rem', background: 'var(--bg-hover)', padding: '0.5rem', borderRadius: 'var(--radius-md)', display: 'flex' }} aria-hidden="true"><Icon name={s.icon} /></div>
                         <div>
-                          <div style={{ fontWeight: 700, lineHeight: 1.1 }}>{s.value}</div>
-                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>{s.label}</div>
+                          <div style={{ fontWeight: 800, fontSize: '1.1rem', lineHeight: 1.2 }}>{s.value}</div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{s.label}</div>
                         </div>
                       </div>
                     ))}
