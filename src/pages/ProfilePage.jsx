@@ -7,8 +7,6 @@ const MEDAL = [<Icon name="award" style={{ color: '#FFD700' }} />, <Icon name="a
 
 
 
-
-
 export default function ProfilePage() {
   const { user, setUser, addToast } = useApp();
   const [activeTab, setActiveTab] = useState('stats');

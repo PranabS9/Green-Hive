@@ -62,6 +62,52 @@ export default function HomePage() {
         <div className="karo-mission-img" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200)' }} />
       </section>
 
+      {/* 4. Features Overview */}
+      <section className="karo-section" style={{ background: '#fff' }}>
+        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+          <span className="karo-eyebrow">Explore Green Hive</span>
+          <h2 className="karo-heading" style={{ color: 'var(--karo-green)' }}>Everything you need to go green</h2>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
+          {[
+            { icon: 'book', title: 'Learn & Earn', desc: 'Read facts, take quizzes, and earn points on our leaderboard.' },
+            { icon: 'trash-2', title: 'Smart Recycling', desc: 'Find out exactly which bin to use for everyday items.' },
+            { icon: 'shopping-bag', title: 'Marketplace', desc: 'Share old books, electronics, and clothes with the community.' }
+          ].map((feature, i) => (
+            <div key={i} style={{ padding: '2rem', background: 'var(--karo-bg-light)', borderRadius: '12px', textAlign: 'center', transition: 'transform 0.3s' }} className="feature-card">
+              <Icon name={feature.icon} style={{ fontSize: '3rem', color: 'var(--karo-green-light)', marginBottom: '1rem' }} />
+              <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', color: 'var(--karo-text-dark)' }}>{feature.title}</h3>
+              <p style={{ color: '#666', lineHeight: '1.6' }}>{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. How It Works */}
+      <section className="karo-section" style={{ background: 'var(--karo-bg-light)' }}>
+        <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+            <span className="karo-eyebrow">Simple Steps</span>
+            <h2 className="karo-heading" style={{ color: 'var(--karo-text-dark)' }}>How Green Hive Works</h2>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            {[
+              { step: '01', title: 'Sign Up', desc: 'Create your account to start tracking your green journey and points.' },
+              { step: '02', title: 'Learn & Sort', desc: 'Use our guides to sort your waste properly or take quizzes to learn more.' },
+              { step: '03', title: 'Share & Earn', desc: 'Post items you no longer need on the marketplace and earn rewards for being eco-friendly.' }
+            ].map((item, i) => (
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '2rem', background: '#fff', padding: '2rem', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.05)' }}>
+                <div style={{ fontSize: '3rem', fontWeight: 900, color: 'var(--karo-green)', opacity: 0.2 }}>{item.step}</div>
+                <div>
+                  <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem', color: 'var(--karo-text-dark)' }}>{item.title}</h3>
+                  <p style={{ color: '#666', lineHeight: '1.5', margin: 0 }}>{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 10. Goals / Vision */}
       <section className="karo-section karo-testimonials">
         <div className="karo-test-grid" style={{ marginTop: '3rem' }}>
