@@ -9,8 +9,6 @@ import RecyclingPage from './pages/RecyclingPage';
 import ShareMarketplacePage from './pages/ShareMarketplacePage';
 import LearnPage from './pages/LearnPage';
 import ProfilePage from './pages/ProfilePage';
-import MapPage from './pages/MapPage';
-import MessagesPage from './pages/MessagesPage';
 
 function AppContent() {
   const { page } = useApp();
@@ -22,9 +20,7 @@ function AppContent() {
       case 'recycling': return <RecyclingPage />;
       case 'share':     return <ShareMarketplacePage />;
       case 'learn':     return <LearnPage />;
-      case 'map':       return <MapPage />;
       case 'profile':   return <ProfilePage />;
-      case 'messages':  return <MessagesPage />;
       // legacy redirect (in case any deep link still says 'food')
       case 'food':      return <ShareMarketplacePage />;
       default:          return <HomePage />;

@@ -16,7 +16,8 @@
   font-family: var(--font-primary);
   color: var(--karo-text-dark);
   background: #ffffff;
-  overflow-x: hidden;
+  min-width: 1200px;
+  overflow-x: auto;
   line-height: 1.5;
 }
 
@@ -46,14 +47,8 @@
 }
 
 .karo-section {
-  padding: 80px 5%;
+  padding: 100px 8%;
   position: relative;
-}
-
-@media (min-width: 1024px) {
-  .karo-section {
-    padding: 120px 8%;
-  }
 }
 
 /* 1. Navbar Styles */
@@ -79,13 +74,8 @@
   text-decoration: none;
 }
 .karo-nav-links {
-  display: none;
-}
-@media (min-width: 1024px) {
-  .karo-nav-links {
-    display: flex;
-    gap: 2rem;
-  }
+  display: flex !important;
+  gap: 2rem;
 }
 .karo-nav-link {
   font-weight: 600;
@@ -117,32 +107,10 @@
 }
 .karo-btn:hover { background: var(--karo-green-dark); }
 .karo-hamburger {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0.5rem;
-}
-@media (min-width: 1024px) {
-  .karo-hamburger {
-    display: none;
-  }
-}
-.karo-hamburger span {
-  display: block;
-  width: 28px; height: 2px;
-  background: var(--karo-green);
-  transition: 0.3s;
+  display: none !important;
 }
 .nav-cta-btn {
-  display: none;
-}
-@media (min-width: 1024px) {
-  .nav-cta-btn {
-    display: block;
-  }
+  display: block;
 }
 
 /* Side Drawer */
@@ -261,21 +229,15 @@
   background: var(--karo-text-dark);
   color: #fff;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 3rem;
   padding: 0;
 }
-@media (min-width: 992px) {
-  .karo-mission { grid-template-columns: 1fr 1fr; }
-}
 .karo-mission-text {
-  padding: 80px 5%;
+  padding: 120px 10%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-@media (min-width: 1024px) {
-  .karo-mission-text { padding: 120px 10%; }
 }
 .karo-mission-text h2 { font-size: clamp(2.5rem, 4vw, 4rem); color: #fff; margin-bottom: 1.5rem; }
 .karo-mission-img {
@@ -397,8 +359,7 @@
 /* 13. Contact Form */
 .karo-contact { background: var(--karo-bg-light); }
 .karo-form { background: #fff; padding: 3rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-top: 3rem; }
-.karo-form-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-@media (min-width: 768px) { .karo-form-grid { grid-template-columns: 1fr 1fr; } }
+.karo-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 .karo-input { width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; font-size: 1rem; }
 .karo-input:focus { outline: none; border-color: var(--karo-green); }
 .karo-input.full { grid-column: 1 / -1; }

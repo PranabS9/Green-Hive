@@ -60,6 +60,7 @@ export function AppProvider({ children }) {
   // Current page
   const [page, setPage] = useState(() => {
     const path = window.location.pathname.replace('/', '');
+    if (path === 'map' || path === 'messages') return 'home';
     return path || 'home';
   });
 
@@ -238,12 +239,13 @@ export function AppProvider({ children }) {
 
   // Navigate
   const navigate = useCallback((p, replace = false) => {
-    setPage(p);
-    const url = p === 'home' ? '/' : `/${p}`;
+    const target = (p === 'map' || p === 'messages') ? 'home' : p;
+    setPage(target);
+    const url = target === 'home' ? '/' : `/${target}`;
     if (replace) {
-      window.history.replaceState({ page: p }, '', url);
+      window.history.replaceState({ page: target }, '', url);
     } else {
-      window.history.pushState({ page: p }, '', url);
+      window.history.pushState({ page: target }, '', url);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);

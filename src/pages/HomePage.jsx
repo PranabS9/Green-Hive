@@ -13,7 +13,6 @@ const YOUTH_INSIGHTS = [
 const SECTORS = [
   { img: 'https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=600&q=80', title: 'recycle', desc: 'Earn points by throwing waste in the correct bin.' },
   { img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80', title: 'share items', desc: 'Trade your old clothes, books, and bags with others.' },
-  { img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80', title: 'eco map', desc: 'Find recycling bins and green spots near you.' },
   { img: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80', title: 'learn & earn', desc: 'Play daily quizzes, learn about the environment, and earn extra points.' },
 ];
 
@@ -78,7 +77,7 @@ export default function HomePage() {
         <h2 className="karo-heading">Everything in one place</h2>
         <div className="karo-sector-grid">
           {SECTORS.map((s, i) => {
-            const targetRoute = s.title === 'recycle' ? 'recycling' : s.title === 'share items' ? 'share' : s.title === 'eco map' ? 'map' : 'learn';
+            const targetRoute = s.title === 'recycle' ? 'recycling' : s.title === 'share items' ? 'share' : 'learn';
             return (
               <div className="karo-sector-card" key={i} onClick={() => navigate(targetRoute)} style={{ cursor: 'pointer' }}>
                 <img src={s.img} alt={s.title} className="karo-sector-img" />

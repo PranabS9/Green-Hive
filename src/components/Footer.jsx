@@ -26,8 +26,8 @@ export default function Footer() {
             {[
               { label: 'Recycle E-Waste', page: 'recycling' },
               { label: 'Share Items', page: 'share' },
-              { label: 'Eco Map', page: 'map' },
-              { label: 'Learn & Earn', page: 'learn' }
+              { label: 'Learn & Earn', page: 'learn' },
+              { label: 'Your Profile', page: 'profile' }
             ].map(l => (
               <li key={l.page}>
                 <a href="#" onClick={(e) => { e.preventDefault(); navigate(l.page); }}>{l.label}</a>

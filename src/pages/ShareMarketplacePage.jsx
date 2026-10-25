@@ -104,10 +104,10 @@ function ItemDetailSheet({ item, onClose, onMessage }) {
 
           <button
             className="btn btn-primary share-msg-btn"
-            id={`message-poster-btn-${item.id}`}
+            id={`request-item-btn-${item.id}`}
             onClick={() => onMessage(item)}
           >
-            <Icon name="message" /> Message {item.postedBy.split(' ')[0]}
+            <Icon name="handshake" /> Request Item from {item.postedBy.split(' ')[0]}
           </button>
         </div>
       </div>
@@ -324,10 +324,8 @@ export default function ShareMarketplacePage() {
   };
 
   const handleMessagePoster = (item) => {
-    openThread(item);
     setSelectedItem(null);
-    addToast('message', 'Thread opened!', `Chat with ${item.postedBy.split(' ')[0]} about "${item.title}"`);
-    navigate('messages');
+    addToast('success', 'Request Sent!', `We notified ${item.postedBy.split(' ')[0]} about your interest in "${item.title}".`);
   };
 
   return (

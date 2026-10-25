@@ -86,6 +86,7 @@ input, textarea, [contenteditable="true"] {
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  min-width: 1200px;
 }
 
 body {
@@ -94,8 +95,9 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   min-height: 100vh;
+  min-width: 1200px;
   transition: background var(--transition), color var(--transition);
-  overflow-x: hidden;
+  overflow-x: auto;
 }
 
 a {
@@ -1680,55 +1682,12 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
 
 [data-theme="dark"] .alert-success { color: var(--accent); }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 1024px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
+/* ---------- Fixed Laptop Layout (Non-responsive) ---------- */
+.footer-grid {
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2rem;
 }
-
-@media (max-width: 768px) {
-  :root { --nav-height: 62px; }
-
-  .nav-links { display: none; }
-  .mobile-menu-btn { display: flex; }
-
-  .hero-content {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 2.5rem;
-    padding: 2.5rem 0;
-  }
-
-  .hero-text p { margin: 0 auto 2rem; }
-  .hero-cta { justify-content: center; }
-  .hero-stats { justify-content: center; }
-
-  .hero-visual-ring { width: 280px; height: 280px; }
-
-  .hero-float-card:nth-child(2) { top: 0; right: 0; }
-  .hero-float-card:nth-child(3) { bottom: 0; left: 0; }
-  .hero-float-card:nth-child(4) { display: none; }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
-  .section { padding: 3.5rem 0; }
-
-  .quiz-card { padding: 1.75rem; }
-  .form-section { padding: 1.75rem; }
-  .modal { padding: 1.75rem; }
-}
-
-@media (max-width: 480px) {
-  .waste-bins { gap: 0.75rem; }
-  .waste-bin { padding: 0.75rem 1rem; min-width: 80px; }
-  .hero-visual-ring { width: 230px; height: 230px; }
-  .badge-grid { grid-template-columns: repeat(3, 1fr); }
-}
+.mobile-menu-btn { display: none !important; }
 
 /* ============================================================
    UPGRADE ADDITIONS — Eco Dashboard Feature & Interaction
@@ -2489,18 +2448,12 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   --tabbar-h:   68px;
 }
 
-@media (max-width: 768px) {
-  :root {
-    --header-h:  52px;
-    --tabbar-h:  62px;
-  }
-}
-
 /* App-level wrapper */
 .app-shell {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-width: 1200px;
   background: var(--bg);
 }
 
@@ -3310,43 +3263,9 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   border: 2px solid rgba(255,255,255,0.4);
 }
 
-/* ── Responsive — stacked on mobile ─────────────────────── */
-@media (max-width: 768px) {
-  .home-hero-inner {
-    grid-template-columns: 1fr;
-  }
-
-  .home-hero-right {
-    order: -1; /* tree above greeting on small screens */
-    padding-top: 0;
-  }
-
-  .tree-container {
-    max-width: 260px;
-    margin: 0 auto;
-  }
-
-  .tree-container .hero-visual-ring {
-    width: 220px;
-    height: 220px;
-  }
-
-  /* Hide the floating stat cards on mobile — shown in stat row instead */
-  .tree-container .stat-card {
-    display: none;
-  }
-
-  .how-steps {
-    grid-template-columns: 1fr;
-  }
-
-  .impact-strip-inner {
-    gap: 0.5rem;
-  }
-
-  .impact-stat-label {
-    font-size: 0.6rem;
-  }
+/* ── Home Hero Inner Layout ── */
+.home-hero-inner {
+  grid-template-columns: 1fr 1fr;
 }
 
 @media (min-width: 1024px) {
@@ -3766,11 +3685,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   gap: 1rem;
 }
 
-@media (max-width: 480px) {
-  .guide-sheet-do-dont {
-    grid-template-columns: 1fr;
-  }
-}
+
 
 .guide-do-heading,
 .guide-dont-heading {
@@ -5119,10 +5034,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   margin-bottom: 1rem;
 }
 
-/* Mobile impact strip: 2x2 grid */
-@media (max-width: 480px) {
-  .profile-impact-strip { grid-template-columns: repeat(2, 1fr); }
-}
+
 
 
 
@@ -5617,13 +5529,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   padding: 0.85rem !important;
 }
 
-@media (max-width: 640px) {
-  .share-photo-grid { grid-template-columns: repeat(2, 1fr); }
-  .share-grid { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 400px) {
-  .share-grid { grid-template-columns: 1fr; }
-}
+
 
 /* ============================================================
    MAP — Inline legend overlay + radius
@@ -6640,18 +6546,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   font-family: var(--font-secondary);
 }
 
-/* ── Responsive: stack on mobile ── */
-@media (max-width: 640px) {
-  .login-wrapper { flex-direction: column; max-width: 420px; min-height: unset; }
-  .login-brand-panel { padding: 2rem 1.5rem; }
-  .login-brand-desc { display: none; }
-  .login-card { padding: 2rem 1.5rem; }
-}
-@media (max-width: 480px) {
-  .login-brand-panel { display: none; }
-  .login-card { border-radius: 28px; }
-  .login-wrapper { border-radius: 28px; }
-}
+
 
 /* ============================================================
    NAVBAR — User avatar menu & dropdown
