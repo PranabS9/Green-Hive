@@ -3,10 +3,8 @@ import leaderboardData from '../data/leaderboard.json';
 
 const AppContext = createContext(null);
 
-/** Returns today's date as a YYYY-MM-DD string for streak comparison */
 const today = () => new Date().toISOString().slice(0, 10);
 
-// ── Seed messages (one existing thread so inbox isn't empty on first load) ──
 const SEED_THREADS = [
   {
     id: 'thread_seed_1',
@@ -35,7 +33,6 @@ function loadThreads() {
 }
 
 export function AppProvider({ children }) {
-  // Current user (demo: user id 0)
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('gh-user');
     return saved ? JSON.parse(saved) : {
@@ -47,46 +44,30 @@ export function AppProvider({ children }) {
       donated: 0,
       quizScore: 0,
       streak: 0,
-      lastActionDate: null,  // YYYY-MM-DD — used for streak calculation
+      lastActionDate: null,
     };
   });
 
-  // Leaderboard
   const [leaderboard, setLeaderboard] = useState(leaderboardData);
-
-  // Toasts
   const [toasts, setToasts] = useState([]);
-
-  // Current page
   const [page, setPage] = useState(() => {
     const path = window.location.pathname.replace('/', '');
     if (path === 'map' || path === 'messages') return 'home';
     return path || 'home';
   });
 
-  // Meals available — live counter (home stat card)
   const [mealsAvailable, setMealsAvailable] = useState(6);
-
-  // Which action was just logged — triggers hero animation (null | 'recycling' | 'share')
   const [lastLoggedAction, setLastLoggedAction] = useState(null);
-
-  // ── Messages (DM threads) — persisted to localStorage ──────────────────────
   const [threads, setThreads] = useState(loadThreads);
 
-  // Persist threads to localStorage whenever they change
   useEffect(() => {
     try {
       localStorage.setItem('gh-threads', JSON.stringify(threads));
     } catch (_) {}
   }, [threads]);
 
-  /** Total unread count across all threads */
   const unreadTotal = threads.reduce((sum, t) => sum + t.unreadCount, 0);
 
-  /**
-   * openThread — find or create a 1:1 thread for a given share item.
-   * Returns the thread id so caller can navigate to messages.
-   */
   const openThread = useCallback((item) => {
     setThreads(prev => {
       const existing = prev.find(t => t.itemId === item.id);
@@ -145,17 +126,14 @@ export function AppProvider({ children }) {
     );
   }, []);
 
-  // Always keep light theme on the document
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'light');
   }, []);
 
-  // Persist user
   useEffect(() => {
     localStorage.setItem('gh-user', JSON.stringify(user));
   }, [user]);
 
-  // Add toast
   const addToast = useCallback((icon, title, message) => {
     const id = Date.now();
     setToasts(prev => [...prev, { id, icon, title, message }]);
@@ -168,15 +146,11 @@ export function AppProvider({ children }) {
     setToasts(prev => prev.filter(t => t.id !== id));
   }, []);
 
-  // Award points
   const awardPoints = useCallback((amount, reason) => {
     setUser(prev => ({ ...prev, points: prev.points + amount }));
     addToast('leaf', `+${amount} pts`, reason);
   }, [addToast]);
 
-  /**
-   * updateStreak — called whenever the user completes an eco action.
-   */
   const updateStreak = useCallback((prev) => {
     const lastDate = prev.lastActionDate;
     const todayStr = today();
@@ -191,7 +165,6 @@ export function AppProvider({ children }) {
     return { ...prev, streak: newStreak, lastActionDate: todayStr, _streakNewRecord: isNewRecord };
   }, []);
 
-  // Increment recycled count + update streak
   const incrementRecycled = useCallback((category = 'Items') => {
     setUser(prev => {
       const updated = updateStreak(prev);
@@ -205,7 +178,6 @@ export function AppProvider({ children }) {
     setTimeout(() => setLastLoggedAction(null), 1600);
   }, [updateStreak, addToast]);
 
-  // Increment donated + update streak + decrement meals available
   const incrementDonated = useCallback(() => {
     setUser(prev => {
       const updated = updateStreak(prev);
@@ -217,12 +189,10 @@ export function AppProvider({ children }) {
     setTimeout(() => setLastLoggedAction(null), 1600);
   }, [updateStreak]);
 
-  // Claim a meal — decrements mealsAvailable
   const claimMeal = useCallback(() => {
     setMealsAvailable(m => Math.max(0, m - 1));
   }, []);
 
-  // Handle popstate for back/forward browser navigation
   useEffect(() => {
     const handlePopState = (e) => {
       if (e.state && e.state.page) {
@@ -237,7 +207,6 @@ export function AppProvider({ children }) {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Navigate
   const navigate = useCallback((p, replace = false) => {
     const target = (p === 'map' || p === 'messages') ? 'home' : p;
     setPage(target);
@@ -250,7 +219,6 @@ export function AppProvider({ children }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  // Logout — clear auth flag and reload to show login screen
   const logout = useCallback(() => {
     localStorage.removeItem('gh-auth');
     window.location.reload();
@@ -269,7 +237,6 @@ export function AppProvider({ children }) {
       mealsAvailable,
       lastLoggedAction,
       logout,
-      // Messages
       threads,
       unreadTotal,
       openThread,

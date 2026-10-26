@@ -21,7 +21,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     if (!showLogout) return;
     const handle = (e) => {
@@ -34,12 +33,10 @@ export default function Navbar() {
 
   return (
     <header className={`karo-navbar ${scrolled ? 'scrolled' : ''}`}>
-      {/* Left: Logo */}
       <button className="karo-nav-logo" onClick={() => navigate('home')} style={{ background:'none', border:'none', cursor:'pointer' }}>
         <Icon name="leaf" /> Green Hive
       </button>
 
-      {/* Center: Desktop Nav */}
       <nav className="karo-nav-links">
         {NAV_LINKS.map(l => (
           <button
@@ -61,9 +58,7 @@ export default function Navbar() {
         ))}
       </nav>
 
-      {/* Right: User Menu */}
       <div className="karo-nav-actions">
-        {/* User profile / Logout dropdown */}
         <div className="nav-user-menu" style={{ position: 'relative' }}>
           <button
             className="nav-avatar-btn"

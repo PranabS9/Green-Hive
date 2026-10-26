@@ -1,6 +1,3 @@
-/* ============================================================
-   KARO SAMBHAV STYLE HOMEPAGE REDESIGN (Green Hive)
-   ============================================================ */
 :root {
   --karo-green: #1B5E20;
   --karo-green-light: #2E7D32;
@@ -11,7 +8,7 @@
   --header-h: 80px;
 }
 
-/* Typography Overrides for Landing Page */
+
 .karo-page {
   font-family: var(--font-primary);
   color: var(--karo-text-dark);
@@ -51,7 +48,7 @@
   position: relative;
 }
 
-/* 1. Navbar Styles */
+
 .karo-navbar {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -113,7 +110,7 @@
   display: block;
 }
 
-/* Side Drawer */
+
 .karo-drawer {
   position: fixed;
   top: 0; right: -100%;
@@ -146,7 +143,7 @@
 }
 .karo-drawer-link span { font-size: 1rem; opacity: 0.5; font-family: monospace; }
 
-/* 2. Hero Section */
+
 .karo-hero {
   height: 100vh;
   position: relative;
@@ -197,7 +194,7 @@
 .karo-countdown-val { font-size: 2rem; font-weight: 800; }
 .karo-countdown-lbl { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; }
 
-/* 3. Scrolling Stats Ticker */
+
 .karo-ticker-wrap {
   width: 100%;
   background: var(--karo-green);
@@ -224,7 +221,7 @@
   100% { transform: translateX(-50%); }
 }
 
-/* 4. Mission Section */
+
 .karo-mission {
   background: var(--karo-text-dark);
   color: #fff;
@@ -245,7 +242,7 @@
   background-size: cover; background-position: center;
 }
 
-/* 5. Multi-Sector / Solutions */
+
 .karo-sectors { background: var(--karo-bg-light); }
 .karo-sectors h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 3rem; max-width: 800px; }
 .karo-sector-grid {
@@ -277,7 +274,7 @@
 .karo-link { color: var(--karo-green-light); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.2s ease; }
 .karo-link svg { transition: transform 0.2s ease; }
 
-/* 6. Impact Numbers */
+
 .karo-impact { text-align: center; }
 .karo-impact h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 4rem; }
 .karo-impact-grid {
@@ -293,7 +290,7 @@
 .karo-impact-lbl { font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; color: #666; }
 
 
-/* 8. Services Grid */
+
 .karo-services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -313,7 +310,7 @@
 .karo-service-icon { font-size: 2.5rem; color: var(--karo-green); margin-bottom: 1rem; }
 .karo-service-lbl { font-weight: 700; font-size: 1rem; }
 
-/* 9. Gallery Carousel */
+
 .karo-gallery { background: var(--karo-bg-light); padding: 80px 0; overflow: hidden; }
 .karo-gallery-scroll {
   display: flex; gap: 2rem; padding: 0 5%; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -328,7 +325,7 @@
 .karo-gallery-caption { font-weight: 700; font-size: 1.1rem; }
 .karo-gallery-meta { font-size: 0.85rem; color: #666; }
 
-/* 10. Partners Logo Strip */
+
 .karo-partners { text-align: center; }
 .karo-partners-scroll {
   margin-top: 3rem; overflow: hidden; white-space: nowrap; position: relative;
@@ -340,7 +337,7 @@
 .karo-partner-logo { height: 60px; object-fit: contain; filter: grayscale(100%); opacity: 0.6; transition: 0.3s; }
 .karo-partner-logo:hover { filter: grayscale(0%); opacity: 1; }
 
-/* 11. Testimonials */
+
 .karo-testimonials { background: var(--karo-green); color: #fff; }
 .karo-testimonials h2 { color: #fff; }
 .karo-test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; margin-top: 4rem; }
@@ -349,14 +346,14 @@
 .karo-test-author { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; }
 .karo-test-title { font-size: 0.85rem; opacity: 0.7; }
 
-/* 12. News Section */
+
 .karo-news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem; }
 .karo-news-card { display: flex; flex-direction: column; }
 .karo-news-img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem; }
 .karo-news-tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--karo-green-light); margin-bottom: 0.5rem; }
 .karo-news-title { font-size: 1.4rem; font-weight: 800; text-transform: lowercase; margin-bottom: 1rem; }
 
-/* 13. Contact Form */
+
 .karo-contact { background: var(--karo-bg-light); }
 .karo-form { background: #fff; padding: 3rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-top: 3rem; }
 .karo-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
@@ -366,7 +363,7 @@
 .karo-role-radios { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 .karo-radio-label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 600; }
 
-/* 14. Footer */
+
 .karo-footer { background: #111; color: #fff; padding: 80px 5% 40px; }
 .karo-footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4rem; margin-bottom: 4rem; }
 .karo-footer-col h4 { font-size: 1.2rem; font-weight: 800; text-transform: lowercase; margin-bottom: 1.5rem; color: var(--karo-green-light); }

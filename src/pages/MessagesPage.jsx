@@ -2,7 +2,7 @@ import Icon from '../components/Icon';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useApp } from '../context/AppContext';
 
-/* ── helpers ── */
+
 function formatTime(iso) {
   if (!iso) return '';
   const d = new Date(iso);
@@ -24,7 +24,7 @@ function formatDay(iso) {
   return d.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
 }
 
-/* ── Avatar ── */
+
 function Avatar({ initials = '?', size = 44 }) {
   const colors = [
     '#2E7D32', '#1565C0', '#E8652A', '#F9A825', '#6A1B9A', '#00838F',
@@ -41,7 +41,7 @@ function Avatar({ initials = '?', size = 44 }) {
   );
 }
 
-/* ── THREAD LIST ─────────────────────────────────────────────────── */
+
 function ThreadList({ threads, onSelect }) {
   if (threads.length === 0) {
     return (
@@ -67,13 +67,13 @@ function ThreadList({ threads, onSelect }) {
             role="listitem"
             aria-label={`Chat with ${t.participantName}${hasUnread ? `, ${t.unreadCount} unread` : ''}`}
           >
-            {/* Left: avatar with online dot */}
+            
             <div className="thread-avatar-wrap" aria-hidden="true">
               <Avatar initials={t.participantAvatar} size={50} />
               <span className="thread-online-dot" />
             </div>
 
-            {/* Middle: name + preview */}
+            
             <div className="thread-info">
               <div className="thread-top-row">
                 <span className={`thread-name ${hasUnread ? 'thread-name--bold' : ''}`}>
@@ -106,7 +106,7 @@ function ThreadList({ threads, onSelect }) {
               </div>
             </div>
 
-            {/* Right arrow */}
+            
             <span className="thread-chevron" aria-hidden="true">›</span>
           </button>
         );
@@ -115,7 +115,7 @@ function ThreadList({ threads, onSelect }) {
   );
 }
 
-/* ── CHAT VIEW ───────────────────────────────────────────────────── */
+
 
 function ChatView({ thread, onBack }) {
   const { sendMessage, receiveMessage } = useApp();
@@ -126,12 +126,12 @@ function ChatView({ thread, onBack }) {
   const inputRef  = useRef(null);
   const typingTimer = useRef(null);
 
-  /* Auto-scroll to latest message */
+  
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [thread.messages.length]);
 
-  /* Focus input on open */
+  
   useEffect(() => {
     setTimeout(() => inputRef.current?.focus(), 150);
   }, []);
@@ -152,7 +152,7 @@ function ChatView({ thread, onBack }) {
     handleSend();
   };
 
-  /* Group messages by day */
+  
   const grouped = [];
   let lastDay = null;
   thread.messages.forEach(msg => {
@@ -166,7 +166,7 @@ function ChatView({ thread, onBack }) {
 
   return (
     <div className="chat-view-full">
-      {/* ── Chat Header ── */}
+      
       <div className="chat-header-bar">
         <button
           className="chat-back-btn"
@@ -196,14 +196,14 @@ function ChatView({ thread, onBack }) {
       </div>
 
 
-      {/* ── Messages ── */}
+      
       <div
         className="chat-messages-area"
         role="log"
         aria-label="Chat messages"
         aria-live="polite"
       >
-        {/* Empty state */}
+        
         {thread.messages.length === 0 && (
           <div className="chat-empty">
             <div className="chat-empty-avatar" aria-hidden="true">
@@ -216,7 +216,7 @@ function ChatView({ thread, onBack }) {
           </div>
         )}
 
-        {/* Messages with day dividers */}
+        
         {grouped.map(item =>
           item.type === 'divider' ? (
             <div key={item.key} className="chat-day-divider" role="separator">
@@ -244,7 +244,7 @@ function ChatView({ thread, onBack }) {
           )
         )}
 
-        {/* Typing indicator */}
+        
         {isTyping && (
           <div className="chat-bubble-row chat-bubble-row--other" aria-label="Typing">
             <div className="chat-bubble-avatar" aria-hidden="true">
@@ -260,13 +260,13 @@ function ChatView({ thread, onBack }) {
       </div>
 
 
-      {/* ── Input Bar ── */}
+      
       <form className="chat-input-bar" onSubmit={handleSubmit}>
         <button
           type="button"
           className="chat-attach-btn"
           aria-label="Attach photo"
-          onClick={() => {}} /* stub */
+          onClick={() => {}} 
         >
           <Icon name="paperclip" />
         </button>
@@ -298,7 +298,7 @@ function ChatView({ thread, onBack }) {
   );
 }
 
-/* ── MESSAGES PAGE (root) ────────────────────────────────────────── */
+
 export default function MessagesPage() {
   const { threads, markRead, unreadTotal } = useApp();
   const [activeThread, setActiveThread] = useState(null);
@@ -308,7 +308,7 @@ export default function MessagesPage() {
     setActiveThread(t);
   };
 
-  /* Keep activeThread live with incoming messages */
+  
   const liveThread = activeThread
     ? (threads.find(t => t.id === activeThread.id) ?? activeThread)
     : null;
@@ -323,7 +323,7 @@ export default function MessagesPage() {
 
   return (
     <main id="main-content" className="messages-page messages-page--inbox page-content">
-      {/* Banner */}
+      
       <div className="page-banner">
         <div className="container">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>

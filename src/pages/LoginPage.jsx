@@ -25,27 +25,22 @@ export default function LoginPage({ onLogin }) {
       const uname = username.trim();
       const unameLower = uname.toLowerCase();
       
-      // Load or initialize passwords database
       const pwdDbStr = localStorage.getItem('gh-passwords');
       const pwdDb = pwdDbStr ? JSON.parse(pwdDbStr) : { [DUMMY_USER]: DUMMY_PASS };
       
-      // Check if user exists in passwords DB
       if (pwdDb[unameLower]) {
-        // Verify password
         if (pwdDb[unameLower] !== password) {
           setError('Incorrect password.');
           setLoading(false);
           return;
         }
       } else {
-        // Register new user password
         pwdDb[unameLower] = password;
         localStorage.setItem('gh-passwords', JSON.stringify(pwdDb));
       }
 
       localStorage.setItem('gh-auth', 'true');
 
-      // Initialize or load user profile based on username
       const existingDataStr = localStorage.getItem('gh-user');
       let userData = existingDataStr ? JSON.parse(existingDataStr) : null;
 
@@ -94,7 +89,6 @@ export default function LoginPage({ onLogin }) {
           </div>
 
           <form onSubmit={handleSubmit} className="login-form" id="login-form" noValidate>
-            {/* Username */}
             <div className="form-group">
               <label className="form-label" htmlFor="login-username">
                 Username
@@ -117,7 +111,6 @@ export default function LoginPage({ onLogin }) {
               </div>
             </div>
 
-            {/* Password */}
             <div className="form-group">
               <label className="form-label" htmlFor="login-password">
                 Password
@@ -148,14 +141,12 @@ export default function LoginPage({ onLogin }) {
               </div>
             </div>
 
-            {/* Error */}
             {error && (
               <div className="login-error" role="alert" aria-live="polite">
                 <Icon name="alert-triangle" /> {error}
               </div>
             )}
 
-            {/* Submit */}
             <button
               id="login-submit-btn"
               type="submit"

@@ -7,9 +7,6 @@ import schemesData from '../data/schemes.json';
 import factsData from '../data/facts.json';
 import recyclingMaterials from '../data/recyclingMaterials.json';
 
-/* ─────────────────────────────────────────────────────────────
-   QUIZ COMPONENT — shows correct answer when wrong + end review
-   ───────────────────────────────────────────────────────────── */
 function QuizComponent({ onComplete }) {
   const { awardPoints, addToast, unlockBadge } = useApp();
   const [current,    setCurrent]    = useState(0);
@@ -58,7 +55,6 @@ function QuizComponent({ onComplete }) {
   const finalScore = done ? score : 0;
   const pctScore   = Math.round(finalScore / totalPts * 100);
 
-  /* ── Results / Review screen ── */
   if (done) {
     if (showReview) {
       return (
@@ -128,7 +124,6 @@ function QuizComponent({ onComplete }) {
     );
   }
 
-  /* ── Question screen ── */
   return (
     <div className="quiz-card" role="form" aria-label="Eco quiz">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
@@ -184,9 +179,6 @@ function QuizComponent({ onComplete }) {
   );
 }
 
-/* ─────────────────────────────────────────────────────────────
-   WASTE SORTING GAME — highlights correct bin on wrong pick
-   ───────────────────────────────────────────────────────────── */
 const GAME_BINS = [
   { id: 'recycling', label: 'Recycle',   icon: 'recycle',  color: 'bin-green',  accepts: ['recycling'] },
   { id: 'organic',   label: 'Compost',   icon: 'sprout',  color: 'bin-earth',  accepts: ['organic']   },
@@ -315,11 +307,6 @@ function WasteGame() {
   );
 }
 
-
-
-/* ─────────────────────────────────────────────────────────────
-   RECYCLING PROCESS MODAL
-   ───────────────────────────────────────────────────────────── */
 function RecyclingProcessModal({ material, onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -359,9 +346,6 @@ function RecyclingProcessModal({ material, onClose }) {
   );
 }
 
-/* ─────────────────────────────────────────────────────────────
-   SCHEMES BROWSER
-   ───────────────────────────────────────────────────────────── */
 function SchemesBrowser() {
   const [filter, setFilter] = useState('All');
   const categories     = ['All', ...new Set(schemesData.map(s => s.category))];
@@ -393,9 +377,6 @@ function SchemesBrowser() {
   );
 }
 
-/* ─────────────────────────────────────────────────────────────
-   DID YOU KNOW — flipcard facts with search
-   ───────────────────────────────────────────────────────────── */
 const INDIA_FACTS = [
   { icon: 'factory', fact: "India generates over 3.5 million tonnes of plastic waste annually — the CPCB EPR portal mandates producers to collect it back. Only ~30% is formally recycled.", source: 'CPCB EPR Portal, 2023', material: 'plastic',  region: '🇮🇳 India' },
   { icon: 'truck', fact: "India is the world's third-largest e-waste generator at 3.2 million MT/year. Karo Sambhav and Attero offer free authorised pickup across 500+ cities.",            source: 'Global E-Waste Monitor, 2024', material: 'ewaste',  region: '🇮🇳 India' },
@@ -419,7 +400,6 @@ function FactsSection({ onOpenProcess }) {
 
   return (
     <div>
-      {/* Search */}
       <div style={{ position: 'relative', marginBottom: '2rem' }}>
         <span style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}><Icon name="search" /></span>
         <input
@@ -475,9 +455,6 @@ function FactsSection({ onOpenProcess }) {
   );
 }
 
-/* ─────────────────────────────────────────────────────────────
-   LEARN PAGE
-   ───────────────────────────────────────────────────────────── */
 export default function LearnPage() {
   const [activeTab,       setActiveTab]       = useState('quiz');
   const [processMaterial, setProcessMaterial] = useState(null);

@@ -8,7 +8,6 @@ export default function Footer() {
   return (
     <footer className="karo-footer" role="contentinfo">
       <div className="karo-footer-grid">
-        {/* Brand Column */}
         <div className="karo-footer-col">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.5rem', fontWeight: '800', color: 'var(--karo-green-light)', marginBottom: '1rem' }}>
             <Icon name="leaf" /> Green Hive
@@ -16,10 +15,8 @@ export default function Footer() {
           <p style={{ color: '#ccc', lineHeight: '1.6', fontSize: '0.9rem', marginBottom: '2rem' }}>
             Together We Create Change.<br/> Empowering students and communities to reduce waste, share items, and build a greener tomorrow.
           </p>
-
         </div>
 
-        {/* Take Action */}
         <div className="karo-footer-col">
           <h4>take action</h4>
           <ul className="karo-footer-links">
@@ -36,7 +33,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Other Links */}
         <div className="karo-footer-col">
           <h4>other links</h4>
           <ul className="karo-footer-links">

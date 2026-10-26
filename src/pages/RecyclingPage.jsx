@@ -17,7 +17,6 @@ export default function RecyclingPage() {
 
   return (
     <main id="main-content">
-      {/* Banner */}
       <div className="page-banner" role="banner">
         <div className="container">
           <h1><Icon name="recycle" /> Recycling Guide</h1>
@@ -25,7 +24,6 @@ export default function RecyclingPage() {
         </div>
       </div>
 
-      {/* Tabs — sticky below header */}
       <div style={{ background: 'var(--bg-card)', borderBottom: '1px solid var(--border-card)', padding: '0.75rem 0', position: 'sticky', top: 'var(--header-h)', zIndex: 100 }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'center' }}>
           <div className="tabs" role="tablist" aria-label="Recycling sections">
@@ -51,20 +49,16 @@ export default function RecyclingPage() {
 
       <div className="section">
         <div className="container">
-
-          {/* ── Guide Tab — SortingGuide component ── */}
           {activeTab === 'guide' && (
             <div id="recycling-panel-guide" role="tabpanel" aria-labelledby="recycling-tab-guide">
               <div className="section-header" style={{ marginBottom: '1.5rem' }}>
                 <h2>What Goes <span className="text-gradient">Where?</span></h2>
                 <p>Filter by category, then tap a card to expand do/don't tips and a pro tip.</p>
               </div>
-              {/* Upgraded SortingGuide with sticky filter + accordion */}
               <SortingGuide />
             </div>
           )}
 
-          {/* ── Tips Tab ── */}
           {activeTab === 'tips' && (
             <div id="recycling-panel-tips" role="tabpanel" aria-labelledby="recycling-tab-tips">
               <div className="section-header" style={{ marginBottom: '2rem' }}>
@@ -84,7 +78,6 @@ export default function RecyclingPage() {
                 ))}
               </div>
 
-              {/* Did you know */}
               <div style={{
                 marginTop: '2.5rem',
                 background: 'linear-gradient(135deg, rgba(46,125,50,0.08), rgba(102,187,106,0.05))',

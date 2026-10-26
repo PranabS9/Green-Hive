@@ -24,7 +24,6 @@ export default function HomePage() {
   const [slide, setSlide] = useState(0);
   const [state, handleSubmit] = useForm('xzepkqod');
 
-  // Hero Slider
   useEffect(() => {
     const timer = setInterval(() => setSlide(s => (s + 1) % 3), 5000);
     return () => clearInterval(timer);
@@ -32,8 +31,6 @@ export default function HomePage() {
 
   return (
     <main className="karo-page">
-      
-      {/* 1. Hero Section */}
       <section className="karo-hero">
         <div className="karo-hero-slider">
           <div className={`karo-hero-slide ${slide === 0 ? 'active' : ''}`} style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=2000)' }} />
@@ -47,7 +44,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Scrolling Stats Ticker */}
       <section className="karo-ticker-wrap">
         <div className="karo-ticker">
           {[...YOUTH_INSIGHTS, ...YOUTH_INSIGHTS].map((item, i) => (
@@ -59,7 +55,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Mission / Rethink Section */}
       <section className="karo-mission">
         <div className="karo-mission-text">
           <span className="karo-eyebrow">A community initiative</span>
@@ -71,7 +66,6 @@ export default function HomePage() {
         <div className="karo-mission-img" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200)' }} />
       </section>
 
-      {/* 4. Multi-Sector / Solutions */}
       <section className="karo-section karo-sectors">
         <span className="karo-eyebrow">What to do?</span>
         <h2 className="karo-heading">Everything in one place</h2>
@@ -92,16 +86,6 @@ export default function HomePage() {
         </div>
       </section>
 
-
-
-
-
-
-
-
-
-
-      {/* 10. Goals / Vision */}
       <section className="karo-section karo-testimonials">
         <div className="karo-test-grid" style={{ marginTop: '3rem' }}>
           {[
@@ -117,7 +101,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 12. Contact Form */}
       <section className="karo-section karo-contact">
         <span className="karo-eyebrow">Get in touch</span>
         <h2 className="karo-heading">Contact the team</h2>

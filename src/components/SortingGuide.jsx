@@ -1,22 +1,5 @@
 import Icon from './Icon';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-/**
- * SortingGuide — category cards + full detail bottom sheet.
- *
- * Tapping a category card opens a <dialog> bottom sheet with:
- *   - Icon + headline + one-line summary
- *   - Sections: Pro Tip, Do (full list), Don't (full list), Did You Know
- *   - A clear CTA button ("Start Logging" → Log tab)
- *   - Close button + Escape key dismiss
- *   - Swipe-down gesture dismiss (direct DOM event listeners via useRef)
- *   - Focus management: focus moves into sheet on open, returns to trigger tile on close
- *
- * DOM Manipulation note (swipe-to-dismiss):
- *   Touch events (touchstart/touchmove/touchend) are attached directly to the
- *   sheet DOM node via addEventListener in a useEffect, not via React synthetic
- *   event handlers, because we need to call e.preventDefault() on touchmove to
- *   prevent scroll conflict — React's synthetic handlers are passive by default.
- */
 
 const CATEGORIES = [
   {
@@ -48,24 +31,25 @@ const CATEGORIES = [
   {
     id: 'plastic',
     label: 'Plastics',
-    emoji: '🥤',
-    color: '#D81B60',
-    bgColor: 'rgba(216,27,96,0.07)',
-    summary: 'Check the number in the triangle — only #1 and #2 are accepted at most kerbsides.',
+    emoji: '🧴',
+    color: '#00897B',
+    bgColor: 'rgba(0,137,123,0.08)',
+    summary: 'Check the resin code (1–7) on the bottom. Rinse clean before recycling.',
     accept: [
-      'PET bottles #1 — water, soda, juice',
-      'HDPE containers #2 — milk jugs, shampoo bottles',
-      'PP containers #5 — yoghurt tubs, bottle caps',
-      'Clean plastic bags (at grocery store drop-offs, not kerbside)',
+      'Type 1 (PET): water & soda bottles',
+      'Type 2 (HDPE): milk jugs, shampoo bottles',
+      'Type 5 (PP): yogurt tubs, bottle caps',
+      'Clean food containers (clear)',
+      'Detergent & cleaning bottles',
     ],
     avoid: [
-      'PVC #3 — pipes, cling film, some flooring',
-      'Polystyrene / styrofoam #6 — cups, trays, peanuts',
-      'Multi-layer sachets, pouches, and wrappers',
-      'Straws, cutlery, stirrers',
-      'Soiled or food-contaminated containers',
+      'Plastic bags & film (clogs sorter belts)',
+      'Polystyrene / Styrofoam (Type 6)',
+      'Black plastic trays (optical sorters miss them)',
+      'Crisp packets & metallised films',
+      'Unrinsed bottles with food residue',
     ],
-    didYouKnow: 'A plastic bottle takes up to 450 years to decompose. Recycling it uses 75% less energy than making a new one.',
+    didYouKnow: 'Plastic takes up to 500 years to decompose. Recycling one plastic bottle saves enough energy to power a 60W lightbulb for 3 hours.',
     cta: 'Log Plastic Recycling',
     ctaCategory: 'plastic',
   },
@@ -73,109 +57,112 @@ const CATEGORIES = [
     id: 'glass',
     label: 'Glass',
     emoji: '🍾',
-    color: '#7B1FA2',
-    bgColor: 'rgba(123,31,162,0.07)',
-    summary: 'Infinitely recyclable without quality loss — rinse, lid off, and never break it.',
+    color: '#43A047',
+    bgColor: 'rgba(67,160,71,0.08)',
+    summary: '100% infinitely recyclable with zero loss of quality or purity.',
     accept: [
-      'Glass bottles — beverages, condiments, wine',
-      'Glass jars — jam, pickles, pasta sauce',
-      'Clear, amber (brown), and green glass',
+      'Glass bottles (all colours)',
+      'Food jars (jam, sauce, pickle)',
+      'Beverage & condiment bottles',
+      'Cosmetic glass jars (clean)',
     ],
     avoid: [
-      'Mirrors & window glass — different composition',
-      'Light bulbs & CFL tubes — hazardous, separate disposal',
-      'Ceramic & porcelain mugs, plates',
-      'Pyrex & Borosilicate cookware',
-      'Crystal glassware',
+      'Window panes & mirrors (different melt point)',
+      'Drinking glasses & cookware (Pyrex)',
+      'Lightbulbs (contain metal & gases)',
+      'Ceramics, porcelain, or stoneware',
+      'Broken glass placed loose in bin',
     ],
-    didYouKnow: 'Glass can be recycled endlessly — a bottle made today could be back on a shelf in as little as 30 days.',
+    didYouKnow: 'Glass can be recycled endlessly without loss in quality or purity. A glass bottle can go from a recycling bin to a shop shelf in just 30 days.',
     cta: 'Log Glass Recycling',
     ctaCategory: 'glass',
   },
   {
     id: 'metal',
-    label: 'Metals',
+    label: 'Metals & Cans',
     emoji: '🥫',
-    color: '#546E7A',
-    bgColor: 'rgba(84,110,122,0.08)',
-    summary: 'Aluminium and steel cans are highly valuable — crush them to save bin space.',
+    color: '#F4511E',
+    bgColor: 'rgba(244,81,30,0.08)',
+    summary: 'Aluminium cans are the most cost-effective and circular material to recycle.',
     accept: [
-      'Steel / tin cans — food cans, paint tins',
-      'Aluminium cans — beverage cans',
-      'Aluminium foil — clean and scrunched into a ball',
-      'Metal lids and bottle caps',
-      'Empty aerosols (with cap off) — check locally',
+      'Aluminium drink cans',
+      'Steel / tin food cans',
+      'Clean aluminium foil & foil trays (scrunched)',
+      'Metal bottle caps & jar lids',
+      'Empty aerosol cans (completely empty)',
     ],
     avoid: [
-      'Pressurised aerosol cans that are not empty',
-      'Sharp or jagged scrap metal',
-      'Car parts, batteries, and electronics',
-      'Foil with food residue',
+      'Full or pressurized aerosol cans',
+      'Paint cans with wet paint inside',
+      'Scrap metal / car parts',
+      'Wire hangers or metal cables',
+      'Batteries of any type (fire hazard!)',
     ],
-    didYouKnow: 'Recycling aluminium uses only 5% of the energy needed to make new aluminium from ore. One can powers a TV for 3 hours.',
+    didYouKnow: 'Recycling aluminium uses 95% less energy than producing it from raw bauxite. One recycled can saves enough energy to run a TV for 2 hours.',
     cta: 'Log Metal Recycling',
     ctaCategory: 'metal',
   },
   {
     id: 'organic',
-    label: 'Organic / Compost',
-    emoji: '🌱',
-    color: '#795548',
-    bgColor: 'rgba(121,85,72,0.08)',
-    summary: 'Kitchen and garden waste that becomes rich fertiliser — layer wet and dry.',
+    label: 'Compost & Organics',
+    emoji: '🌿',
+    color: '#689F38',
+    bgColor: 'rgba(104,159,56,0.08)',
+    summary: 'Divert organic waste from landfills to cut methane emissions and create rich soil.',
     accept: [
-      'Vegetable & fruit peels and scraps',
-      'Coffee grounds & paper filters',
-      'Tea bags (remove any metal staple)',
-      'Eggshells',
-      'Dried leaves & garden trimmings',
-      'Plain bread & grains (in small amounts)',
+      'Fruit & vegetable peels, cores, scraps',
+      'Coffee grounds & paper coffee filters',
+      'Loose leaf tea & unbleached tea bags',
+      'Eggshells (crushed)',
+      'Leaves, grass clippings, small twigs',
+      'Paper napkins (unsoiled with grease)',
     ],
     avoid: [
-      'Meat, fish, and shellfish — attracts pests',
-      'Dairy products — creates odour',
-      'Oily, spicy, or heavily sauced cooked food',
-      'Pet faeces & cat litter',
-      'Diseased plants',
+      'Meat, bones & fish (attracts pests)',
+      'Dairy products, cheese & butter',
+      'Cooking oil, grease, or fats',
+      'Pet waste / cat litter (pathogens)',
+      'Treated or painted wood chips',
+      'Diseased plants or weeds with seed heads',
     ],
-    didYouKnow: 'Food waste produces methane in landfill — 25× more potent than CO₂. Composting can divert up to 30% of household waste.',
-    cta: 'Log Organic Recycling',
+    didYouKnow: 'Food waste in landfills produces methane, a greenhouse gas 28x more potent than CO2. Composting converts that carbon into nutrient-dense soil instead.',
+    cta: 'Log Organic Waste',
     ctaCategory: 'organic',
   },
   {
     id: 'ewaste',
     label: 'E-Waste',
     emoji: '🔌',
-    color: '#F9A825',
-    bgColor: 'rgba(249,168,37,0.08)',
-    summary: 'Never bin electronics — toxic materials leach into soil and water.',
+    color: '#8E24AA',
+    bgColor: 'rgba(142,36,170,0.08)',
+    summary: 'Electronics contain precious metals and toxic substances — never bin them.',
     accept: [
-      'Old phones, tablets, and laptops',
-      'All battery types — lithium, alkaline, NiMH',
-      'Chargers, cables, and adapters',
-      'CFL & LED bulbs',
-      'Small appliances — cameras, kettles, fans',
-      'Ink & toner cartridges',
+      'Old smartphones, tablets & chargers',
+      'Laptops, desktop PCs & accessories',
+      'Cables, cords, power adapters & plugs',
+      'Small appliances (toasters, kettles)',
+      'Batteries (tape terminals, drop at depot)',
+      'Printers & ink/toner cartridges',
     ],
     avoid: [
-      'Putting any e-waste in the general bin',
-      'Burning or home-dismantling — toxic fumes',
-      'Selling to unregistered scrap dealers',
-      'Pouring battery acid or liquid from devices',
+      'Putting e-waste in standard kerbside bins',
+      'Damaged / swollen lithium batteries',
+      'CRTs / old box monitors (special handling)',
+      'Fluorescent tubes (contain mercury vapour)',
+      'Disassembling electronics before disposal',
     ],
-    didYouKnow: 'E-waste is the fastest-growing waste stream globally. A tonne of phone circuit boards contains 100× more gold than a tonne of gold ore.',
-    cta: 'Find Drop-off Point',
+    didYouKnow: 'One tonne of circuit boards contains more gold than 17 tonnes of gold ore. E-waste recycling recovers gold, silver, copper, and rare-earth elements safely.',
+    cta: 'Find E-Waste Drop-off',
     ctaCategory: 'ewaste',
   },
 ];
 
 export default function SortingGuide() {
   const [activeFilter,  setActiveFilter]  = useState('all');
-  const [openCategory,  setOpenCategory]  = useState(null);  // category id | null
+  const [openCategory,  setOpenCategory]  = useState(null);
   const [dismissing,    setDismissing]    = useState(false);
 
-  // Refs for focus management and swipe detection
-  const triggerRefs   = useRef({});  // map of id → button element
+  const triggerRefs   = useRef({});
   const sheetRef      = useRef(null);
   const closeBtnRef   = useRef(null);
   const swipeStartY   = useRef(null);
@@ -186,36 +173,30 @@ export default function SortingGuide() {
     ? CATEGORIES
     : CATEGORIES.filter(c => c.id === activeFilter);
 
-  // ── Open sheet ──────────────────────────────────────────
   const openSheet = useCallback((id) => {
     setOpenCategory(id);
     setDismissing(false);
   }, []);
 
-  // ── Close sheet with exit animation ─────────────────────
   const closeSheet = useCallback(() => {
     setDismissing(true);
     const prevId = openCategory;
     setTimeout(() => {
       setOpenCategory(null);
       setDismissing(false);
-      // Return focus to triggering tile
       if (prevId && triggerRefs.current[prevId]) {
         triggerRefs.current[prevId].focus();
       }
     }, 320);
   }, [openCategory]);
 
-  // Focus into sheet when it opens
   useEffect(() => {
     if (openCategory && closeBtnRef.current) {
-      // Small delay so the sheet slide-in animation has started
       const t = setTimeout(() => closeBtnRef.current?.focus(), 80);
       return () => clearTimeout(t);
     }
   }, [openCategory]);
 
-  // Escape key
   useEffect(() => {
     if (!openCategory) return;
     const onKey = (e) => { if (e.key === 'Escape') closeSheet(); };
@@ -223,18 +204,11 @@ export default function SortingGuide() {
     return () => window.removeEventListener('keydown', onKey);
   }, [openCategory, closeSheet]);
 
-  // Lock body scroll while sheet is open
   useEffect(() => {
     document.body.style.overflow = openCategory ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [openCategory]);
 
-  /**
-   * Swipe-to-dismiss — direct DOM touch listener.
-   * DOM Manipulation note: attached via addEventListener (not React synthetic event)
-   * so we can use { passive: false } on touchmove to call preventDefault and
-   * block scroll conflict while the user is dragging the sheet down.
-   */
   useEffect(() => {
     const el = sheetRef.current;
     if (!el || !openCategory) return;
@@ -247,7 +221,6 @@ export default function SortingGuide() {
       if (swipeStartY.current === null) return;
       const delta = e.touches[0].clientY - swipeStartY.current;
       if (delta > 0) {
-        // Only prevent scroll if dragging down
         e.preventDefault();
         el.style.transform = `translateY(${Math.min(delta * 0.6, 160)}px)`;
         el.style.transition = 'none';
@@ -274,11 +247,8 @@ export default function SortingGuide() {
     };
   }, [openCategory, closeSheet]);
 
-
-
   return (
     <section aria-label="Sorting guide">
-      {/* ── Filter chip bar ── */}
       <div className="sorting-filter-bar" role="group" aria-label="Filter by waste category">
         <div className="sorting-filter-chips">
           <button
@@ -308,7 +278,6 @@ export default function SortingGuide() {
         </div>
       </div>
 
-      {/* ── Category tile grid ── */}
       <div className="guide-grid" role="list">
         {visibleCats.map(cat => (
           <article
@@ -318,7 +287,6 @@ export default function SortingGuide() {
             role="listitem"
             style={{ '--cat-color': cat.color, '--cat-bg': cat.bgColor }}
           >
-            {/* Tap target — the whole card triggers the detail sheet */}
             <button
               ref={el => { triggerRefs.current[cat.id] = el; }}
               id={`guide-tile-btn-${cat.id}`}
@@ -327,26 +295,20 @@ export default function SortingGuide() {
               aria-haspopup="dialog"
               aria-expanded={openCategory === cat.id}
             >
-              {/* Colour accent bar on left */}
               <span className="guide-tile-accent" aria-hidden="true" />
-
               <span className="guide-tile-icon" aria-hidden="true" style={{ fontSize: '1.25rem' }}>{cat.emoji}</span>
-
               <span className="guide-tile-text">
                 <span className="guide-tile-label">{cat.label}</span>
                 <span className="guide-tile-hint">
                   {cat.accept.length} accepted · {cat.avoid.length} to avoid
                 </span>
               </span>
-
-              {/* Chevron */}
               <span className="guide-tile-chevron" aria-hidden="true">›</span>
             </button>
           </article>
         ))}
       </div>
 
-      {/* Context note */}
       <div className="alert alert-success" style={{ marginTop: '1.5rem' }}>
         <span aria-hidden="true"><Icon name="leaf" /></span>
         <span>
@@ -354,17 +316,14 @@ export default function SortingGuide() {
         </span>
       </div>
 
-      {/* ── Detail Bottom Sheet ── */}
       {openCategory && category && (
         <>
-          {/* Backdrop */}
           <div
             className="guide-sheet-backdrop"
             onClick={closeSheet}
             aria-hidden="true"
           />
 
-          {/* Sheet */}
           <dialog
             open
             ref={sheetRef}
@@ -372,10 +331,8 @@ export default function SortingGuide() {
             aria-modal="true"
             aria-label={`${category.label} recycling guide`}
           >
-            {/* Drag handle — visual affordance for swipe */}
             <div className="guide-sheet-handle" aria-hidden="true" />
 
-            {/* ── Sheet header ── */}
             <header className="guide-sheet-header" style={{ '--cat-color': category.color }}>
               <div className="guide-sheet-title-row">
                 <span className="guide-sheet-icon" aria-hidden="true" style={{ fontSize: '1.5rem' }}>{category.emoji}</span>
@@ -395,10 +352,7 @@ export default function SortingGuide() {
               </button>
             </header>
 
-            {/* ── Scrollable body ── */}
             <div className="guide-sheet-body">
-
-              {/* Pro Tip */}
               <section className="guide-sheet-section" aria-label="Pro tip">
                 <div className="guide-sheet-tip-block">
                   <span className="guide-tip-icon" aria-hidden="true"><Icon name="lightbulb" /></span>
@@ -413,10 +367,8 @@ export default function SortingGuide() {
                 </div>
               </section>
 
-              {/* Do / Don't columns */}
               <section className="guide-sheet-section" aria-label="What to recycle and what to avoid">
                 <div className="guide-sheet-do-dont">
-                  {/* ✓ Do — full list, never truncated */}
                   <div className="guide-sheet-do">
                     <h3 className="guide-do-heading">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -432,7 +384,6 @@ export default function SortingGuide() {
                     </ul>
                   </div>
 
-                  {/* ✗ Don't — full list, never truncated */}
                   <div className="guide-sheet-dont">
                     <h3 className="guide-dont-heading">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -450,7 +401,6 @@ export default function SortingGuide() {
                 </div>
               </section>
 
-              {/* Did You Know */}
               <section className="guide-sheet-section guide-dyk" aria-label="Did you know">
                 <p className="guide-dyk-label">
                   <span aria-hidden="true"><Icon name="globe" /></span> Did You Know?
@@ -458,7 +408,6 @@ export default function SortingGuide() {
                 <p className="guide-dyk-text">{category.didYouKnow}</p>
               </section>
 
-              {/* ── CTA — leads somewhere, not a dead end ── */}
               <div className="guide-sheet-cta">
                 <button
                   className="btn btn-ghost guide-sheet-back-btn"
@@ -468,7 +417,6 @@ export default function SortingGuide() {
                   ← Back to Guide
                 </button>
               </div>
-
             </div>
           </dialog>
         </>

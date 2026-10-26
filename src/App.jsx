@@ -21,7 +21,6 @@ function AppContent() {
       case 'share':     return <ShareMarketplacePage />;
       case 'learn':     return <LearnPage />;
       case 'profile':   return <ProfilePage />;
-      // legacy redirect (in case any deep link still says 'food')
       case 'food':      return <ShareMarketplacePage />;
       default:          return <HomePage />;
     }
@@ -29,8 +28,6 @@ function AppContent() {
 
   return (
     <div className="app-shell">
-
-      {/* Skip to content */}
       <a
         href="#main-content"
         className="skip-link"
@@ -40,17 +37,13 @@ function AppContent() {
         Skip to main content
       </a>
 
-      {/* Top header + bottom tab bar */}
       <Navbar />
 
-      {/* Page content — padded for top header + bottom tab bar */}
       <div className="page-content">
         {renderPage()}
       </div>
 
       <Footer />
-
-      {/* Toasts */}
       <ToastContainer />
     </div>
   );

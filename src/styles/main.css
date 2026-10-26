@@ -1,14 +1,7 @@
-/* ============================================================
-   GREEN HIVE – Main CSS Design System
-   "Together We Create Change"
-   ============================================================ */
-
-/* ---------- Google Fonts ---------- */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&display=swap');
 @import './profile-premium.css';
 @import './karo-landing.css';
 
-/* ---------- CSS Variables: Light Mode ---------- */
 :root {
   --primary:       #2E7D32;
   --primary-dark:  #1B5E20;
@@ -22,7 +15,6 @@
   --yellow:        #FDD835;
   --yellow-light:  #FFF59D;
 
-  /* Reward accent — reserved ONLY for streaks, points, celebrations */
   --reward:        #E8652A;
   --reward-light:  rgba(232,101,42,0.12);
 
@@ -55,27 +47,21 @@
   --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
   --transition-slow: 0.45s cubic-bezier(0.4,0,0.2,1);
 
-  /* Typography system */
   --font-primary:   'Outfit', sans-serif;
   --font-secondary: 'Inter', sans-serif;
-  --font-display:   'DM Serif Display', serif;  /* big numbers/headlines only */
-  --font-mono:      'JetBrains Mono', monospace; /* stat labels, timestamps */
+  --font-display:   'DM Serif Display', serif;
+  --font-mono:      'JetBrains Mono', monospace;
 
   --nav-height: 70px;
   --max-width: 1200px;
 }
 
-
-
-
-/* ---------- Base Reset ---------- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* Hide blinking cursor globally (e.g. if caret browsing is on or contentEditable leaked), except on actual inputs */
 * {
   caret-color: transparent;
 }
@@ -122,7 +108,6 @@ ul, ol {
   list-style: none;
 }
 
-/* ---------- Scrollbar ---------- */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -134,14 +119,12 @@ ul, ol {
   border-radius: var(--radius-full);
 }
 
-/* ---------- Typography ---------- */
 h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; }
 h2 { font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-weight: 700; line-height: 1.25; }
 h3 { font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 600; line-height: 1.35; }
 h4 { font-size: 1.1rem; font-weight: 600; }
 p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-secondary); }
 
-/* ---------- Utilities ---------- */
 .container {
   width: 100%;
   max-width: var(--max-width);
@@ -194,7 +177,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   background-clip: text;
 }
 
-/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -260,7 +242,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   transform: translateY(0) scale(0.98);
 }
 
-/* ---------- Cards ---------- */
 .card {
   background: var(--bg-card);
   border-radius: var(--radius-lg);
@@ -282,7 +263,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   border-radius: var(--radius-lg);
 }
 
-/* ---------- Badges ---------- */
 .badge-tag {
   display: inline-flex;
   align-items: center;
@@ -300,7 +280,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
 .badge-earth  { background: rgba(141,110,99,0.15);  color: var(--earth); }
 .badge-yellow { background: rgba(253,216,53,0.18);  color: #F57F17; }
 
-/* ---------- Grid Layouts ---------- */
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -319,7 +298,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   gap: 2rem;
 }
 
-/* ---------- Navbar ---------- */
 .navbar {
   position: fixed;
   top: 0;
@@ -450,7 +428,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   transition: all var(--transition);
 }
 
-/* ---------- Mobile Nav ---------- */
 .mobile-nav {
   position: fixed;
   top: var(--nav-height);
@@ -480,7 +457,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   border-radius: var(--radius-md);
 }
 
-/* ---------- Hero Section ---------- */
 .hero {
   min-height: 100vh;
   display: flex;
@@ -584,7 +560,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   letter-spacing: 0.05em;
 }
 
-/* Hero Visual */
 .hero-visual {
   display: flex;
   align-items: center;
@@ -668,7 +643,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   animation-delay: 1.5s;
 }
 
-/* ---------- Feature Cards ---------- */
 .feature-card {
   padding: 2rem;
   display: flex;
@@ -714,7 +688,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   margin-bottom: 0.25rem;
 }
 
-/* ---------- Recycling Page ---------- */
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -770,7 +743,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
 .category-organic { border-left-color: var(--earth); }
 .category-ewaste { border-left-color: var(--yellow); }
 
-/* ---------- Quiz Component ---------- */
 .quiz-card {
   max-width: 680px;
   margin: 0 auto;
@@ -891,7 +863,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   color: #fff;
 }
 
-/* ---------- Waste Game ---------- */
 .waste-game {
   max-width: 700px;
   margin: 0 auto;
@@ -993,7 +964,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   letter-spacing: 0.06em;
 }
 
-/* ---------- Food Share Page ---------- */
 .food-card {
   padding: 0;
   overflow: hidden;
@@ -1070,7 +1040,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   color: var(--primary);
 }
 
-/* ---------- Donation Form ---------- */
 .form-section {
   background: var(--bg-card);
   border-radius: var(--radius-xl);
@@ -1118,7 +1087,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   min-height: 100px;
 }
 
-/* ---------- Leaderboard ---------- */
 .leaderboard {
   background: var(--bg-card);
   border-radius: var(--radius-xl);
@@ -1225,7 +1193,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   text-transform: uppercase;
 }
 
-/* ---------- Profile / Eco-Tracker ---------- */
 .progress-ring {
   display: flex;
   align-items: center;
@@ -1234,7 +1201,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   gap: 0.5rem;
 }
 
-/* ---------- Badge Achievement ---------- */
 .badge-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -1279,7 +1245,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   font-family: var(--font-secondary);
 }
 
-/* ---------- Tip Cards ---------- */
 .tip-card {
   padding: 1.5rem;
   display: flex;
@@ -1306,7 +1271,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   margin-bottom: 0.3rem;
 }
 
-/* ---------- Page Title Banner ---------- */
 .page-banner {
   background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent) 100%);
   padding: 3rem 0;
@@ -1338,7 +1302,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   z-index: 1;
 }
 
-/* ---------- Footer ---------- */
 .footer {
   background: var(--primary-dark);
   color: rgba(255,255,255,0.9);
@@ -1442,7 +1405,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   transform: translateY(-3px);
 }
 
-/* ---------- Toast Notification ---------- */
 .toast-container {
   position: fixed;
   bottom: 2rem;
@@ -1489,7 +1451,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   font-family: var(--font-secondary);
 }
 
-/* ---------- Points Popup ---------- */
 .points-popup {
   position: fixed;
   top: 50%;
@@ -1516,7 +1477,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   opacity: 0.85;
 }
 
-/* ---------- Modal ---------- */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1569,7 +1529,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   border-color: #E57373;
 }
 
-/* ---------- Animations ---------- */
 @keyframes rotate {
   to { transform: rotate(360deg); }
 }
@@ -1623,7 +1582,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
 .animate-fade-up-delay-3 { animation-delay: 0.3s; }
 .animate-fade-up-delay-4 { animation-delay: 0.4s; }
 
-/* ---------- Tabs ---------- */
 .tabs {
   display: flex;
   gap: 0.5rem;
@@ -1657,7 +1615,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   box-shadow: var(--shadow-green);
 }
 
-/* ---------- Info Alert ---------- */
 .alert {
   padding: 1rem 1.25rem;
   border-radius: var(--radius-md);
@@ -1682,40 +1639,28 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
 
 [data-theme="dark"] .alert-success { color: var(--accent); }
 
-/* ---------- Fixed Laptop Layout (Non-responsive) ---------- */
 .footer-grid {
   grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 2rem;
 }
 .mobile-menu-btn { display: none !important; }
 
-/* ============================================================
-   UPGRADE ADDITIONS — Eco Dashboard Feature & Interaction
-   ============================================================ */
-
-/* ---------- New Keyframes ---------- */
-
-/* Modal centered pop-in (works with flexbox centering) */
 @keyframes modalPopIn {
   from { opacity: 0; transform: scale(0.88) translateY(16px); }
   to   { opacity: 1; transform: scale(1)    translateY(0);    }
 }
 
-
-/* Tree breathing — continuous subtle scale + gentle rock */
 @keyframes breathe {
   0%, 100% { transform: scale(1) rotate(0deg); }
   30%       { transform: scale(1.025) rotate(0.4deg); }
   60%       { transform: scale(1.015) rotate(-0.3deg); }
 }
 
-/* Recycling icon slow idle rotation */
 @keyframes spin-idle {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
 
-/* Recycling icon burst — fast spin + bounce on log event */
 @keyframes spin-burst {
   0%   { transform: rotate(0deg)   scale(1); }
   40%  { transform: rotate(540deg) scale(1.3); }
@@ -1723,83 +1668,70 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   100% { transform: rotate(720deg) scale(1); }
 }
 
-/* Tree canopy pulse — triggered after logging an action */
 @keyframes canopy-pulse {
   0%   { filter: drop-shadow(0 0 0px rgba(102,187,106,0)); }
   40%  { filter: drop-shadow(0 0 18px rgba(102,187,106,0.7)); }
   100% { filter: drop-shadow(0 0 0px rgba(102,187,106,0)); }
 }
 
-/* Leaf particle burst — individual leaf floats upward */
 @keyframes leaf-burst {
   0%   { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
   100% { opacity: 0; transform: translateY(-70px) scale(0.4) rotate(200deg); }
 }
 
-/* Background decoration drift — slow parallax */
 @keyframes decor-drift {
   0%, 100% { transform: translate(0, 0) rotate(0deg); }
   33%       { transform: translate(4px, -6px) rotate(5deg); }
   66%       { transform: translate(-3px, 3px) rotate(-3deg); }
 }
 
-/* Stat card count-up flash — brief glow on value change */
 @keyframes count-flash {
   0%   { color: var(--primary); }
   40%  { color: var(--reward); transform: scale(1.12); }
   100% { color: var(--primary); transform: scale(1); }
 }
 
-/* Stat card lift pop — card lifts on update */
 @keyframes card-pop {
   0%   { transform: translateY(0) scale(1); box-shadow: var(--shadow-sm); }
   40%  { transform: translateY(-8px) scale(1.03); box-shadow: var(--shadow-lg); }
   100% { transform: translateY(0) scale(1); box-shadow: var(--shadow-sm); }
 }
 
-/* SVG checkmark stroke draw-in */
 @keyframes checkmark-draw {
   from { stroke-dashoffset: 60; opacity: 0; }
   to   { stroke-dashoffset: 0;  opacity: 1; }
 }
 
-/* FAB menu items expand radially */
 @keyframes fab-item-in {
   from { opacity: 0; transform: scale(0.4) translateY(10px); }
   to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-/* Bottom sheet slide-up */
 @keyframes sheet-up {
   from { transform: translateY(100%); opacity: 0; }
   to   { transform: translateY(0);    opacity: 1; }
 }
 
-/* Bottom sheet slide-down dismiss */
 @keyframes sheet-down {
   from { transform: translateY(0);    opacity: 1; }
   to   { transform: translateY(100%); opacity: 0; }
 }
 
-/* Reward badge pulse — streak/points celebration */
 @keyframes reward-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(232,101,42,0.5); }
   50%       { box-shadow: 0 0 0 8px rgba(232,101,42,0); }
 }
 
-/* Stat card entrance — staggered fade + slide on mount */
 @keyframes stat-card-enter {
   from { opacity: 0; transform: translateY(16px) scale(0.95); }
   to   { opacity: 1; transform: translateY(0)    scale(1); }
 }
 
-/* Photo thumbnail pop-in */
 @keyframes thumb-pop {
   from { opacity: 0; transform: scale(0.85); }
   to   { opacity: 1; transform: scale(1); }
 }
 
-/* ── Tree Animation Classes ───────────────────────────── */
 .tree-breathe {
   animation: breathe 5s ease-in-out infinite;
   transform-origin: center 60%;
@@ -1821,7 +1753,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   animation: canopy-pulse 0.9s ease-out;
 }
 
-/* ── Stat Card Component ──────────────────────────────── */
 .stat-card {
   position: absolute;
   background: var(--bg-card);
@@ -1834,7 +1765,7 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   gap: 0.65rem;
   font-size: 0.82rem;
   font-weight: 600;
-  /* Stagger via CSS custom property set inline */
+
   animation: stat-card-enter 0.5s ease both;
   animation-delay: calc(var(--card-index, 0) * 80ms);
   transition: transform var(--transition), box-shadow var(--transition);
@@ -1899,7 +1830,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   font-family: var(--font-mono);
 }
 
-/* ── Leaf Particle Burst ─────────────────────────────── */
 .leaf-particle {
   position: absolute;
   pointer-events: none;
@@ -1908,7 +1838,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   z-index: 10;
 }
 
-/* ── FAB — Floating Action Button ────────────────────── */
 .fab-wrapper {
   position: fixed;
   bottom: 2rem;
@@ -1944,7 +1873,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   background: linear-gradient(135deg, #555, #333);
 }
 
-/* Radial menu items — positioned as arc above FAB */
 .fab-radial-menu {
   position: absolute;
   bottom: 100%;
@@ -2000,7 +1928,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   flex-shrink: 0;
 }
 
-/* ── Bottom Sheet ─────────────────────────────────────── */
 .bottom-sheet-overlay {
   position: fixed;
   inset: 0;
@@ -2064,7 +1991,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
 
 .sheet-close:hover { background: rgba(229,115,115,0.1); border-color: #E57373; }
 
-/* Category chips inside bottom sheet */
 .category-chips {
   display: flex;
   flex-wrap: wrap;
@@ -2097,7 +2023,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   box-shadow: var(--shadow-sm);
 }
 
-/* Quantity stepper */
 .qty-stepper {
   display: flex;
   align-items: center;
@@ -2148,7 +2073,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   margin-top: 0.25rem;
 }
 
-/* Streak badge — uses --reward only */
 .streak-badge {
   display: inline-flex;
   align-items: center;
@@ -2165,7 +2089,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   animation: reward-pulse 2s ease infinite;
 }
 
-/* Checkmark success — drawn in via SVG stroke-dashoffset */
 .checkmark-wrap {
   display: flex;
   flex-direction: column;
@@ -2205,7 +2128,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   color: var(--primary);
 }
 
-/* More toggle in bottom sheet */
 .more-toggle {
   background: none;
   border: none;
@@ -2222,7 +2144,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
 
 .more-toggle:hover { color: var(--primary); }
 
-/* ── Sorting Guide — Sticky Filter Bar ───────────────── */
 .sorting-filter-bar {
   position: sticky;
   top: calc(var(--nav-height) + 60px);
@@ -2267,7 +2188,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   box-shadow: var(--shadow-sm);
 }
 
-/* Accordion expand — CSS grid rows trick for smooth collapse */
 .guide-card-body {
   display: grid;
   grid-template-rows: 0fr;
@@ -2340,7 +2260,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
 .guide-do ul li::before { content: '✓'; color: var(--accent); font-weight: 700; margin-right: 0.35rem; }
 .guide-dont ul li::before { content: '✗'; color: #E57373; font-weight: 700; margin-right: 0.35rem; }
 
-/* ── Food Share Camera ────────────────────────────────── */
 .photo-capture-zone {
   border: 2px dashed var(--border-card);
   border-radius: var(--radius-lg);
@@ -2409,7 +2328,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   background: #000;
 }
 
-/* ── Reduced Motion — override all animations to simple fades ── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2419,7 +2337,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
     transition-duration: 0.01ms !important;
   }
 
-  /* Keep only opacity fades as deliberate moments */
   .animate-fade-up,
   .stat-card,
   .fab-menu-item,
@@ -2438,17 +2355,11 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   }
 }
 
-/* ============================================================
-   APP SHELL — New layout system
-   ============================================================ */
-
-/* ── CSS variable overrides for app layout ── */
 :root {
   --header-h:   58px;
   --tabbar-h:   68px;
 }
 
-/* App-level wrapper */
 .app-shell {
   display: flex;
   flex-direction: column;
@@ -2457,7 +2368,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   background: var(--bg);
 }
 
-/* Skip link */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -2472,16 +2382,14 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   text-decoration: none;
 }
 
-/* Page content area — padded for header + bottom tab bar */
 .page-content {
   padding-top: var(--header-h);
   padding-bottom: var(--tabbar-h);
   flex: 1;
-  /* Ensure smooth scroll within app */
+
   overflow-x: hidden;
 }
 
-/* ── Top Header Bar ─────────────────────────────────────── */
 .top-header {
   position: fixed;
   top: 0;
@@ -2550,7 +2458,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   gap: 0.6rem;
 }
 
-/* Points pill in top header */
 .pts-pill {
   display: flex;
   align-items: center;
@@ -2595,7 +2502,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   border-color: var(--border);
 }
 
-/* ── Bottom Tab Bar ─────────────────────────────────────── */
 .bottom-tab-bar {
   position: fixed;
   bottom: 0;
@@ -2609,7 +2515,7 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   border-top: 1px solid var(--border);
   display: flex;
   align-items: stretch;
-  /* Safe area for iOS notch */
+
   padding-bottom: env(safe-area-inset-bottom, 0px);
   box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
 }
@@ -2662,7 +2568,6 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   font-weight: 700;
 }
 
-/* Active pill indicator */
 .bottom-tab-indicator {
   position: absolute;
   top: 0;
@@ -2684,37 +2589,28 @@ p  { font-size: 1rem; color: var(--text-secondary); font-family: var(--font-seco
   box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
 }
 
-/* ── Override old navbar styles (now unused) ─────────────── */
 .navbar, .mobile-nav { display: none !important; }
 
-/* ── Page banner — adjust top padding for new header ─────── */
 .page-banner {
   padding-top: calc(var(--header-h) + 2.5rem) !important;
 }
 
-/* ── Section top padding in other pages ─────────────────── */
 .recycling-tab-bar,
 div[style*="sticky"][style*="top: var(--nav-height)"] {
   top: var(--header-h) !important;
 }
-
-/* ============================================================
-   HOME PAGE — App Dashboard
-   ============================================================ */
 
 .home-app {
   padding: 0;
   overflow-x: hidden;
 }
 
-/* ── Hero Section ───────────────────────────────────────── */
 .home-hero-section {
   position: relative;
   overflow: hidden;
   padding: 1.5rem 1.25rem 0;
 }
 
-/* Decorative radial blob behind hero */
 .home-hero-blob {
   position: absolute;
   inset: -40px -40px auto -40px;
@@ -2744,14 +2640,12 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   margin: 0 auto;
 }
 
-/* Left col */
 .home-hero-left {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-/* Greeting */
 .home-greeting {
   display: flex;
   flex-direction: column;
@@ -2774,7 +2668,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   margin: 0;
 }
 
-/* Streak + tip pill row */
 .home-pill-row {
   display: flex;
   align-items: flex-start;
@@ -2782,7 +2675,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   flex-wrap: wrap;
 }
 
-/* Tip pill */
 .tip-pill {
   display: inline-flex;
   align-items: center;
@@ -2804,7 +2696,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   white-space: nowrap;
 }
 
-/* Stat row */
 .home-stat-row {
   display: flex;
   gap: 0.75rem;
@@ -2867,7 +2758,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   white-space: nowrap;
 }
 
-/* Quick action 2×2 grid */
 .quick-actions-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2941,7 +2831,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   position: relative;
 }
 
-/* Right col — tree */
 .home-hero-right {
   display: flex;
   align-items: center;
@@ -2955,7 +2844,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   max-width: 340px;
 }
 
-/* Override hero-visual to work inside home layout */
 .tree-container .hero-visual {
   position: static;
   animation: none;
@@ -2971,7 +2859,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   padding: 0.65rem 0.85rem;
 }
 
-/* ── Community Impact Strip ─────────────────────────────── */
 .impact-strip {
   margin: 1.5rem 1.25rem 0;
   background: linear-gradient(135deg, var(--primary-dark), var(--primary));
@@ -3027,7 +2914,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   white-space: nowrap;
 }
 
-/* ── Home Sections ──────────────────────────────────────── */
 .home-section {
   padding: 1.5rem 1.25rem 0;
   max-width: var(--max-width);
@@ -3063,7 +2949,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 
 .home-section-link:hover { color: var(--primary-dark); text-decoration: underline; }
 
-/* ── Leaderboard Cards ──────────────────────────────────── */
 .lb-cards {
   display: flex;
   flex-direction: column;
@@ -3161,7 +3046,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   font-family: var(--font-mono);
 }
 
-/* ── How It Works — compact ─────────────────────────────── */
 .how-steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -3213,7 +3097,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   margin: 0;
 }
 
-/* ── Home CTA ───────────────────────────────────────────── */
 .home-cta {
   margin: 1.5rem 1.25rem 0;
 }
@@ -3263,7 +3146,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   border: 2px solid rgba(255,255,255,0.4);
 }
 
-/* ── Home Hero Inner Layout ── */
 .home-hero-inner {
   grid-template-columns: 1fr 1fr;
 }
@@ -3295,22 +3177,15 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   }
 }
 
-/* ── Fix RecyclingPage tab sticky position ───────────────── */
 .recycling-sticky-tabs {
   top: var(--header-h) !important;
 }
 
-/* ── Fix page-banner padding for inner pages ─────────────── */
 .page-banner {
   padding-top: 2.5rem !important;
   padding-bottom: 2.5rem;
 }
 
-/* ============================================================
-   TREE HERO — Simplified / Calmer
-   ============================================================ */
-
-/* Replace dashed ring with soft radial glow */
 .hero-visual {
   position: relative;
   display: flex;
@@ -3332,14 +3207,12 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   z-index: 0;
 }
 
-/* Remove old dashed ring styles */
 .hero-visual-ring {
   border: none !important;
   box-shadow: none !important;
   background: transparent !important;
 }
 
-/* Tier hint label below tree */
 .tree-tier-hint {
   text-align: center;
   font-size: 0.72rem;
@@ -3352,13 +3225,8 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   transition: opacity var(--transition);
 }
 
-/* ============================================================
-   HOME STAT ROW — Points hierarchy
-   ============================================================ */
-
-/* Points card — the hierarchy lead */
 .home-stat-lead {
-  flex: 1.6 !important;   /* wider than secondary items */
+  flex: 1.6 !important;
 }
 
 .home-stat-lead .home-stat-num {
@@ -3370,7 +3238,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   font-size: 0.68rem !important;
 }
 
-/* Secondary column — stacked smaller pair */
 .home-stat-secondary-col {
   flex: 1;
   display: flex;
@@ -3378,7 +3245,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   gap: 0.5rem;
 }
 
-/* Small stat items inside secondary col */
 .home-stat-sm {
   padding: 0.6rem 0.65rem !important;
 }
@@ -3387,11 +3253,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   font-size: 1rem !important;
 }
 
-/* ============================================================
-   SORTING GUIDE — Tile list layout
-   ============================================================ */
-
-/* Override old grid to a clean list */
 .guide-grid {
   display: flex;
   flex-direction: column;
@@ -3399,7 +3260,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   margin-top: 1rem;
 }
 
-/* Category tile card */
 .guide-card-tile {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
@@ -3415,7 +3275,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   transform: translateX(3px);
 }
 
-/* Full-card button */
 .guide-tile-btn {
   display: flex;
   align-items: center;
@@ -3436,7 +3295,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   border-radius: var(--radius-md);
 }
 
-/* Left accent bar */
 .guide-tile-accent {
   position: absolute;
   top: 0;
@@ -3452,7 +3310,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   font-size: 1.9rem;
   line-height: 1;
   flex-shrink: 0;
-  margin-left: 0.25rem; /* offset from accent bar */
+  margin-left: 0.25rem;
 }
 
 .guide-tile-text {
@@ -3483,7 +3341,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   display: block;
 }
 
-/* Right chevron */
 .guide-tile-chevron {
   font-size: 1.25rem;
   color: var(--text-muted);
@@ -3496,10 +3353,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   color: var(--cat-color, var(--primary));
   transform: translateX(3px);
 }
-
-/* ============================================================
-   GUIDE DETAIL BOTTOM SHEET
-   ============================================================ */
 
 .guide-sheet-backdrop {
   position: fixed;
@@ -3554,12 +3407,10 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   to   { opacity: 0; transform: translate(-50%, -50%) scale(0.88); }
 }
 
-/* Drag handle — hidden for centered modal layout */
 .guide-sheet-handle {
   display: none;
 }
 
-/* Header */
 .guide-sheet-header {
   display: flex;
   align-items: flex-start;
@@ -3582,7 +3433,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   font-size: 2.4rem;
   line-height: 1;
   flex-shrink: 0;
-  /* colour tinted background behind icon */
+
   width: 52px;
   height: 52px;
   background: var(--cat-color, var(--primary));
@@ -3591,7 +3442,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   align-items: center;
   justify-content: center;
   opacity: 0.9;
-  /* use CSS filter trick for emoji on coloured bg */
+
   filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15));
 }
 
@@ -3633,17 +3484,15 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   border-color: #E5393520;
 }
 
-/* Scrollable body */
 .guide-sheet-body {
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0 0 1rem;
-  /* Nice scroll on iOS */
+
   -webkit-overflow-scrolling: touch;
 }
 
-/* Sections */
 .guide-sheet-section {
   padding: 1.1rem 1.25rem;
   border-bottom: 1px solid var(--border-card);
@@ -3653,7 +3502,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   border-bottom: none;
 }
 
-/* Pro tip block */
 .guide-sheet-tip-block {
   display: flex;
   gap: 0.85rem;
@@ -3678,14 +3526,11 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   margin: 0;
 }
 
-/* Do/Don't grid */
 .guide-sheet-do-dont {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
-
-
 
 .guide-do-heading,
 .guide-dont-heading {
@@ -3746,7 +3591,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   top: 0.08em;
 }
 
-/* Did you know */
 .guide-dyk {
   background: linear-gradient(135deg, rgba(46,125,50,0.05), rgba(165,214,167,0.04));
 }
@@ -3772,7 +3616,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   margin: 0;
 }
 
-/* CTA section */
 .guide-sheet-cta {
   padding: 1rem 1.25rem 1.5rem;
   display: flex;
@@ -3795,10 +3638,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   font-size: 0.85rem;
   padding: 0.7rem 1.5rem;
 }
-
-/* ============================================================
-   SCHEME SCANNER & BROWSER (Learn Tab)
-   ============================================================ */
 
 .scanner-container {
   background: var(--bg-card);
@@ -3917,7 +3756,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   border-left: 3px solid var(--primary);
 }
 
-/* Schemes Browser Grid */
 .schemes-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -3982,11 +3820,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   text-decoration: underline;
 }
 
-/* ============================================================
-   RESPONSIVE WEBSITE STRUCTURE
-   ============================================================ */
-
-/* Desktop top navigation links */
 .top-nav-links {
   display: none;
   align-items: center;
@@ -4017,27 +3850,24 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   background: rgba(46,125,50,0.1);
 }
 
-/* Responsive Overrides (Tablet & Desktop) */
 @media (min-width: 768px) {
-  
-  /* Navigation */
+
   .top-nav-links {
     display: flex;
   }
-  
+
   .bottom-tab-bar {
-    display: none; /* Hide bottom tabs on desktop */
+    display: none;
   }
 
   .page-content {
-    padding-bottom: 2rem; /* Remove huge padding for hidden tab bar */
+    padding-bottom: 2rem;
   }
 
   .page-banner {
     padding-top: calc(var(--header-h) + 3rem) !important;
   }
 
-  /* Home Hero: side-by-side grid */
   .home-hero-inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -4051,19 +3881,16 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
     margin-top: 0;
   }
 
-  /* Quick Actions Grid: 4 columns */
   .quick-actions-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  /* Sorting Guide tiles grid: 2 columns */
   .guide-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
   }
-  
-  /* Food Share listings: 3 columns */
+
   .food-share-grid, .grid-3 {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -4072,21 +3899,16 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 }
 
 @media (min-width: 1024px) {
-  /* Sorting Guide: 3 columns */
+
   .guide-grid {
     grid-template-columns: 1fr 1fr 1fr;
   }
-  
+
   .home-stat-row {
     margin-top: 2rem;
   }
 }
 
-/* ==========================================================================
-   ENHANCEMENTS: Intro Animation, Hero Video, Map Feature
-   ========================================================================== */
-
-/* ── Hero Video Background ── */
 .home-hero-video-wrapper {
   position: absolute;
   top: 0;
@@ -4094,7 +3916,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: inherit; /* inherit from home-hero-section */
+  border-radius: inherit;
   z-index: 0;
 }
 
@@ -4114,7 +3936,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   width: 100%;
   height: 100%;
   background-color: var(--bg-default);
-  opacity: 0.85; /* Light mode overlay */
+  opacity: 0.85;
   z-index: 1;
 }
 
@@ -4125,10 +3947,9 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 
 .home-hero-inner {
   position: relative;
-  z-index: 2; /* Sit above the video overlay */
+  z-index: 2;
 }
 
-/* ── Intro Loading Animation ── */
 .intro-animation-wrapper {
   display: inline-flex;
   align-items: center;
@@ -4181,7 +4002,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   animation-delay: 0.6s;
 }
 
-/* Rest of page fade up when intro is active */
 .intro-active .home-pill-row,
 .intro-active .home-stat-row,
 .intro-active .home-hero-right,
@@ -4190,7 +4010,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   opacity: 0;
   transform: translateY(20px);
   animation: introFadeUp 0.8s ease-out forwards;
-  animation-delay: 1.2s; /* start fading in after intro sequence */
+  animation-delay: 1.2s;
 }
 
 @keyframes introFadeUp {
@@ -4224,12 +4044,11 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   }
 }
 
-/* ── Interactive Map Layout ── */
 .map-layout-container {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  height: calc(100vh - var(--header-h) - var(--nav-height) - 180px); /* Fill available space roughly */
+  height: calc(100vh - var(--header-h) - var(--nav-height) - 180px);
   min-height: 600px;
 }
 
@@ -4237,7 +4056,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  height: 300px; /* on mobile, fixed height for list */
+  height: 300px;
 }
 
 .map-locations-list {
@@ -4273,25 +4092,18 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
-/* Desktop Map Layout */
 @media (min-width: 768px) {
   .map-layout-container {
     flex-direction: row;
     height: calc(100vh - var(--header-h) - 120px);
   }
-  
+
   .map-sidebar {
     width: 350px;
     height: 100%;
   }
 }
 
-
-/* ==========================================================================
-   HOME PAGE — Redesigned
-   ========================================================================== */
-
-/* ── Hero ── */
 .home-hero-section {
   position: relative;
   min-height: clamp(480px, 75vh, 720px);
@@ -4313,7 +4125,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   display: block;
 }
 
-/* Strong directional scrim: dark on left, transparent right */
 .home-hero-scrim {
   position: absolute;
   inset: 0;
@@ -4327,7 +4138,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   z-index: 1;
 }
 
-/* Ensure text is above everything */
 .home-hero-content {
   position: relative;
   z-index: 2;
@@ -4413,7 +4223,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   border-color: #fff;
 }
 
-/* ── Youth Insights ── */
 .youth-insights-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -4468,7 +4277,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   margin-top: auto;
 }
 
-/* ── How Helps section ── */
 .home-section-alt {
   background: var(--bg-card);
   border-top: 1px solid var(--border-card);
@@ -4529,7 +4337,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   letter-spacing: 0.02em;
 }
 
-/* ── Why Green Hive ── */
 .why-gh-list {
   display: flex;
   flex-direction: column;
@@ -4574,7 +4381,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   line-height: 1.5;
 }
 
-/* ── Home CTA ── */
 .home-cta {
   background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
   padding: 4rem 1.5rem;
@@ -4619,7 +4425,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 
 .btn-ghost-white:hover { background: rgba(255,255,255,0.22); }
 
-/* ── Reduced motion: skip animations ── */
 @media (prefers-reduced-motion: reduce) {
   .intro-leaf, .intro-wordmark, .intro-underline, .intro-tagline,
   .home-hero-eyebrow, .home-hero-headline, .home-hero-sub, .home-hero-ctas {
@@ -4628,11 +4433,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
     clip-path: none !important;
   }
 }
-
-
-/* ==========================================================================
-   MAP PAGE — Enhanced
-   ========================================================================== */
 
 .map-page-outer {
   display: flex;
@@ -4646,7 +4446,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   width: 100%;
 }
 
-/* Sidebar */
 .map-sidebar {
   display: flex;
   flex-direction: column;
@@ -4673,7 +4472,7 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   height: 4px;
   background: var(--border-card);
   border-radius: var(--radius-full);
-  display: none; /* shown only on mobile */
+  display: none;
 }
 
 .map-handle-label {
@@ -4685,7 +4484,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   display: none;
 }
 
-/* Search */
 .map-search-input {
   width: 100%;
   padding: 0.6rem 0.9rem;
@@ -4701,7 +4499,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 
 .map-search-input:focus { border-color: var(--primary); }
 
-/* Layer toggle */
 .map-layer-toggle {
   display: flex;
   align-items: center;
@@ -4735,7 +4532,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   border-color: var(--primary);
 }
 
-/* Filter section */
 .map-filter-section { display: flex; flex-direction: column; gap: 0.75rem; }
 
 .map-filter-heading {
@@ -4752,7 +4548,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   gap: 0.4rem;
 }
 
-/* Org type chips */
 .map-org-chip {
   padding: 0.3rem 0.7rem;
   border-radius: var(--radius-full);
@@ -4770,7 +4565,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 .map-chip-municipal.active { border-color: #B8860B; color: #7A5C00; background: rgba(253,216,53,0.15); }
 .map-chip-community.active { border-color: #E8652A; color: #E8652A; background: rgba(232,101,42,0.1); }
 
-/* Location list */
 .map-list {
   display: flex;
   flex-direction: column;
@@ -4832,17 +4626,15 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 .map-type-badge { font-weight: 700; }
 .map-empty { color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 1rem 0; }
 
-/* Env legend */
 .map-env-legend { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .map-env-legend-title { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.25rem; }
 .map-legend-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; }
 .map-legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
 .map-env-disclaimer { font-size: 0.7rem; color: var(--text-muted); line-height: 1.4; margin-top: 0.5rem; }
 
-/* Locate me */
-.map-locate-btn { 
-  width: 100%; 
-  justify-content: center; 
+.map-locate-btn {
+  width: 100%;
+  justify-content: center;
   border-radius: 50px;
   padding: 0.6rem 1rem;
   font-weight: 600;
@@ -4857,7 +4649,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   background: rgba(46,125,50,0.05);
 }
 
-/* Map FAB (mobile only) */
 .map-filter-fab {
   position: fixed;
   bottom: calc(var(--nav-height, 70px) + 1rem);
@@ -4871,12 +4662,11 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   border: none;
   cursor: pointer;
   box-shadow: var(--shadow-green);
-  display: none; /* show on mobile */
+  display: none;
   align-items: center;
   justify-content: center;
 }
 
-/* Map view container */
 .map-view-container {
   flex: 1;
   border-radius: var(--radius-lg);
@@ -4886,7 +4676,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   min-height: 350px;
 }
 
-/* Popup card styles */
 .map-popup-card { padding: 0.25rem; min-width: 200px; max-width: 280px; }
 .map-popup-header {
   display: flex;
@@ -4910,13 +4699,11 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 .map-popup-link { text-decoration: none; }
 .map-popup-contact { font-size: 0.72rem; color: var(--text-muted); }
 
-/* Env popup */
 .map-env-popup-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-top: 0.75rem; }
 .map-env-stat { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
 .map-env-stat-val { font-size: 1.1rem; font-weight: 800; }
 .map-env-stat-lbl { font-size: 0.65rem; color: var(--text-muted); text-align: center; }
 
-/* Desktop map layout */
 @media (min-width: 768px) {
   .map-page-outer {
     flex-direction: row;
@@ -4933,7 +4720,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   .map-handle-bar, .map-handle-label { display: none; }
 }
 
-/* Mobile map — sidebar as bottom sheet */
 @media (max-width: 767px) {
   .map-page-outer {
     position: relative;
@@ -4972,11 +4758,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   .map-handle-label { display: block; }
   .map-filter-fab { display: flex; }
 }
-
-
-/* ==========================================================================
-   PROFILE PAGE — My Dashboard tab additions
-   ========================================================================== */
 
 .profile-impact-strip {
   display: grid;
@@ -5034,14 +4815,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   margin-bottom: 1rem;
 }
 
-
-
-
-
-/* ============================================================
-   HOME HERO — Video enhancements
-   ============================================================ */
-
 .home-hero-section {
   position: relative;
   min-height: 88vh;
@@ -5058,7 +4831,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   ) !important;
 }
 
-/* Reduce-motion: hide video, show poster */
 @media (prefers-reduced-motion: reduce) {
   .home-hero-video {
     display: none !important;
@@ -5069,10 +4841,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
     background-position: center;
   }
 }
-
-/* ============================================================
-   MESSAGES — top-bar badge
-   ============================================================ */
 
 .msg-icon-btn {
   position: relative;
@@ -5107,15 +4875,10 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   100% { transform: scale(1); }
 }
 
-/* ============================================================
-   MESSAGES PAGE
-   ============================================================ */
-
 .messages-page {
   min-height: calc(100vh - var(--nav-height) * 2);
 }
 
-/* Thread list */
 .msg-thread-list {
   display: flex;
   flex-direction: column;
@@ -5217,7 +4980,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   color: var(--text-muted);
 }
 
-/* Chat view */
 .chat-view {
   display: flex;
   flex-direction: column;
@@ -5332,10 +5094,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 }
 .chat-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-/* ============================================================
-   SHARE MARKETPLACE
-   ============================================================ */
-
 .share-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -5403,7 +5161,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   color: var(--text-muted);
 }
 
-/* Photo grid in form */
 .share-photo-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -5465,7 +5222,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 }
 .share-photo-slot--add span:first-child { font-size: 1.4rem; }
 
-/* Share detail sheet */
 .share-detail-overlay {
   align-items: flex-end;
   padding-bottom: 0;
@@ -5529,12 +5285,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   padding: 0.85rem !important;
 }
 
-
-
-/* ============================================================
-   MAP — Inline legend overlay + radius
-   ============================================================ */
-
 .map-legend-overlay {
   position: absolute;
   bottom: 1.5rem;
@@ -5569,10 +5319,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   padding: 0.5rem 0.9rem 0.75rem;
   border-top: 1px solid var(--border-card);
 }
-
-/* ============================================================
-   LEARN — Recycling Process Modal
-   ============================================================ */
 
 .process-modal-overlay {
   align-items: center;
@@ -5693,7 +5439,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   max-height: 200px;
 }
 
-/* Fact card hover CTA */
 .fact-card-clickable {
   transition: transform var(--transition), box-shadow var(--transition);
   outline: 2px solid transparent;
@@ -5719,9 +5464,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   .share-detail-sheet { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 }
 
-/* ============================================================
-   MODAL — shared base (if not already present)
-   ============================================================ */
 .modal-close-btn {
   background: none;
   border: none;
@@ -5736,34 +5478,25 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 }
 .modal-close-btn:hover { color: var(--text-primary); }
 
-/* ============================================================
-   MESSAGES PAGE — Complete Rewrite (overrides older rules)
-   ============================================================ */
+.messages-page--inbox {  }
 
-/* In inbox mode: normal page layout */
-.messages-page--inbox { /* inherits page-content padding naturally */ }
-
-/* In chat mode: adjust height to fill screen and hide footer */
 .messages-page--chat {
   padding-bottom: 0 !important;
   margin: 0 !important;
   overflow: hidden;
-  height: calc(100dvh - var(--header-h)); /* Subtract header height so it fits perfectly without page scroll */
+  height: calc(100dvh - var(--header-h));
   display: flex;
   flex-direction: column;
 }
 
-/* Hide footer when chat is active */
 .app-shell:has(.messages-page--chat) .karo-footer {
   display: none !important;
 }
 
-/* Remove bottom padding from parent when chat is active */
 .page-content:has(.messages-page--chat) {
   padding-bottom: 0 !important;
 }
 
-/* Chat container — fills all available height, no overlap */
 .chat-view-full {
   display: flex;
   flex-direction: column;
@@ -5772,7 +5505,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   overflow: hidden;
 }
 
-/* ── Chat Header ─────────────────────────────────────────── */
 .chat-header-bar {
   display: flex;
   align-items: center;
@@ -5850,7 +5582,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   flex-shrink: 0;
 }
 
-/* ── Item Reference Card ─────────────────────────────────── */
 .chat-item-ref-card {
   display: flex;
   align-items: center;
@@ -5903,7 +5634,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   letter-spacing: 0.06em;
 }
 
-/* ── Messages Scroll Area ────────────────────────────────── */
 .chat-messages-area {
   flex: 1;
   overflow-y: auto;
@@ -5912,13 +5642,12 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   flex-direction: column;
   gap: 0.15rem;
   background: var(--bg);
-  /* Subtle chat bg pattern */
+
   background-image:
     radial-gradient(circle at 15% 85%, rgba(46,125,50,0.04) 0%, transparent 45%),
     radial-gradient(circle at 85% 15%, rgba(102,187,106,0.03) 0%, transparent 45%);
 }
 
-/* ── Empty State ─────────────────────────────────────────── */
 .chat-empty {
   display: flex;
   flex-direction: column;
@@ -5939,7 +5668,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   font-family: var(--font-secondary);
 }
 
-/* ── Day Divider ─────────────────────────────────────────── */
 .chat-day-divider {
   display: flex;
   align-items: center;
@@ -5964,7 +5692,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   border: 1px solid var(--border-card);
 }
 
-/* ── Message Bubbles ─────────────────────────────────────── */
 .chat-bubble-row {
   display: flex;
   align-items: flex-end;
@@ -6031,7 +5758,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 .chat-time--me    { text-align: right; }
 .chat-time--other { text-align: left; }
 
-/* ── Typing Indicator ────────────────────────────────────── */
 .chat-typing-indicator {
   display: inline-flex;
   align-items: center;
@@ -6056,7 +5782,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   30%           { transform: translateY(-5px); opacity: 1; }
 }
 
-/* ── Quick Reply Chips ───────────────────────────────────── */
 .chat-quick-replies {
   display: flex;
   gap: 0.4rem;
@@ -6085,7 +5810,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 .chat-quick-chip:hover  { background: var(--primary); color: #fff; transform: translateY(-1px); }
 .chat-quick-chip:active { transform: scale(0.95); }
 
-/* ── Input Bar ───────────────────────────────────────────── */
 .chat-input-bar {
   display: flex;
   align-items: center;
@@ -6155,7 +5879,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   100% { transform: scale(1); }
 }
 
-/* ── Inbox: Thread List ──────────────────────────────────── */
 .thread-list {
   display: flex;
   flex-direction: column;
@@ -6264,7 +5987,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 
 .thread-chevron { color: var(--text-muted); font-size: 1.4rem; flex-shrink: 0; line-height: 1; }
 
-/* Inbox toolbar */
 .inbox-toolbar { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
 
 .inbox-search {
@@ -6316,13 +6038,11 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   line-height: 1.7;
 }
 
-/* Empty inbox */
 .msg-empty-state { text-align: center; padding: 4rem 1.5rem; }
 .msg-empty-icon  { font-size: 3.5rem; margin-bottom: 1rem; }
 .msg-empty-state h3 { color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.15rem; }
 .msg-empty-state p  { font-size: 0.87rem; line-height: 1.7; max-width: 280px; margin: 0 auto; color: var(--text-muted); }
 
-/* Shared avatar */
 .msg-avatar {
   border-radius: 50%;
   display: flex;
@@ -6335,7 +6055,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   user-select: none;
 }
 
-/* Mobile tweaks */
 @media (max-width: 480px) {
   .chat-item-pill           { display: none; }
   .chat-bubble-group        { max-width: 80%; }
@@ -6344,11 +6063,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   .chat-item-ref-card       { padding: 0.45rem 0.75rem; }
 }
 
-/* ============================================================
-   LEARN PAGE — IMPROVED COMPONENTS
-   ============================================================ */
-
-/* Quiz option letter badge */
 .quiz-option-letter {
   display: inline-flex;
   align-items: center;
@@ -6368,7 +6082,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 .quiz-option.correct .quiz-option-letter { background: #4caf50; color: #fff; }
 .quiz-option.wrong   .quiz-option-letter { background: #ef5350; color: #fff; }
 
-/* Correct bin highlight in waste game */
 .waste-bin.bin-correct-highlight {
   outline: 3px solid #4caf50;
   outline-offset: 2px;
@@ -6376,7 +6089,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   background: rgba(76, 175, 80, 0.12) !important;
 }
 
-/* ── Fact flip-cards ────────────────────────────────────────── */
 .fact-flipcard {
   perspective: 900px;
   cursor: pointer;
@@ -6409,16 +6121,10 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   transform: rotateY(180deg);
 }
 
-/* Make grid-3 rows equal height when flipcards are used */
 .grid-3 .fact-flipcard {
   height: 100%;
 }
 
-/* ============================================================
-   LOGIN PAGE
-   ============================================================ */
-
-/* ── Page layout ── */
 .login-page {
   min-height: 100dvh;
   display: flex;
@@ -6430,7 +6136,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   overflow: hidden;
 }
 
-/* ── Standalone Form Card ── */
 .login-card {
   background: #fff;
   display: flex;
@@ -6473,7 +6178,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   font-family: var(--font-secondary);
 }
 
-/* ── Form ── */
 .login-form {
   display: flex;
   flex-direction: column;
@@ -6546,11 +6250,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
   font-family: var(--font-secondary);
 }
 
-
-
-/* ============================================================
-   NAVBAR — User avatar menu & dropdown
-   ============================================================ */
 .nav-avatar-btn {
   width: 36px;
   height: 36px;
@@ -6626,7 +6325,6 @@ div[style*="sticky"][style*="top: var(--nav-height)"] {
 .nav-dropdown-item--danger { color: var(--reward); }
 .nav-dropdown-item--danger:hover { background: rgba(232,101,42,0.08); color: var(--reward); }
 
-/* ── Bottom tab unread badge ── */
 .bottom-tab-badge {
   position: absolute;
   top: 4px;

@@ -15,7 +15,6 @@ export default function ProfilePage() {
   const [editing, setEditing] = useState(false);
   const [formName, setFormName] = useState(user.name || '');
 
-  // Merged leaderboard: add user if they have points
   const combinedBoard = [...leaderboardData];
   if (user.points > 0) {
     const existing = combinedBoard.find(u => u.id === 0);
@@ -41,7 +40,6 @@ export default function ProfilePage() {
 
   return (
     <main id="main-content">
-      {/* Banner */}
       <div className="page-banner">
         <div className="container">
           <h1><Icon name="user" /> My Profile</h1>
@@ -51,7 +49,6 @@ export default function ProfilePage() {
 
       <div className="section">
         <div className="container">
-          {/* Profile header card */}
           <div style={{
             background: 'var(--bg-card)',
             borderRadius: 'var(--radius-xl)',
@@ -64,7 +61,6 @@ export default function ProfilePage() {
             flexWrap: 'wrap',
             boxShadow: 'var(--shadow-md)',
           }}>
-            {/* Avatar */}
             <div style={{
               width: '90px', height: '90px', borderRadius: '50%',
               background: 'linear-gradient(135deg,var(--primary),var(--accent))',
@@ -72,7 +68,6 @@ export default function ProfilePage() {
               fontSize: '2.5rem', boxShadow: 'var(--shadow-green)', flexShrink: 0,
             }} aria-hidden="true"><Icon name="leaf" /></div>
 
-            {/* Info */}
             <div style={{ flex: 1 }}>
               {editing ? (
                 <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
@@ -95,7 +90,6 @@ export default function ProfilePage() {
               )}
             </div>
 
-            {/* Points & rank */}
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontSize: '2rem', fontWeight: 800, background: 'linear-gradient(135deg,var(--primary),var(--accent))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
@@ -122,7 +116,6 @@ export default function ProfilePage() {
             )}
           </div>
 
-          {/* Tabs */}
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem' }}>
             <div className="tabs" role="tablist" aria-label="Profile sections">
               {[
@@ -147,15 +140,12 @@ export default function ProfilePage() {
           </div>
 
 
-          {/* Stats tab */}
           {activeTab === 'stats' && (
             <div id="profile-panel-stats" role="tabpanel" aria-labelledby="profile-tab-stats">
               <div className="grid-2" style={{ gap: '2rem', alignItems: 'start' }}>
-                {/* Eco progress */}
                 <div className="card" style={{ padding: '2rem' }}>
                   <h3 style={{ marginBottom: '1.5rem' }}><Icon name="globe" /> Eco Progress</h3>
 
-                  {/* Horizontal progress bar */}
                   <div style={{ marginBottom: '1.5rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', fontWeight: 600 }}>
                       <span>Eco Points</span>
@@ -172,7 +162,6 @@ export default function ProfilePage() {
 
                   </div>
 
-                  {/* Compact stat row */}
                   <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-card)' }}>
                     {[
                       { icon: 'recycle', value: user.recycled, label: 'Items Recycled'    },
@@ -197,7 +186,6 @@ export default function ProfilePage() {
           )}
 
 
-          {/* Leaderboard tab */}
           {activeTab === 'leaderboard' && (
             <div id="profile-panel-leaderboard" role="tabpanel" aria-labelledby="profile-tab-leaderboard">
               <div className="section-header" style={{ marginBottom: '2rem' }}>

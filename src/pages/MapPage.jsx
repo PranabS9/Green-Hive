@@ -5,7 +5,7 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { MOCK_NATIONWIDE_ORGS } from '../data/mapPlaceholders';
 
-// ── Fix default Leaflet marker icon ──────────────────────────────────────────
+
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
@@ -13,7 +13,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl:     'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
-// ── Org category config ───────────────────────────────────────────────────────
+
 const ORG_CATEGORIES = {
   ngo:       { label: 'NGO',            color: '#2E7D32', bg: 'rgba(46,125,50,0.15)',   emoji: 'leaf', chipClass: 'map-chip-ngo'       },
   govt:      { label: 'Govt. Agency',   color: '#0277BD', bg: 'rgba(2,119,189,0.15)',   emoji: 'landmark', chipClass: 'map-chip-govt'      },
@@ -21,7 +21,7 @@ const ORG_CATEGORIES = {
   community: { label: 'Community',      color: '#E8652A', bg: 'rgba(232,101,42,0.15)',  emoji: 'people', chipClass: 'map-chip-community' },
 };
 
-// ── AQI severity — uses existing palette tokens as inline values ──────────────
+
 const ENV_SEVERITY = {
   low:    { color: '#2E7D32', label: 'Good / Low (0–100 AQI)',   opacity: 0.30 },
   medium: { color: '#FDD835', label: 'Moderate (101–200 AQI)',   opacity: 0.40 },
@@ -30,14 +30,14 @@ const ENV_SEVERITY = {
 
 
 
-// ── Mock Data for Pins ────────────────────────────────────────────────────────
+
 
 
 const MOCK_ENV = [
   { id: 1, city: 'Bhopal', coordinates: [23.2599, 77.4126], aqi: 120, aqiSeverity: 'medium', aqiLabel: 'Moderate', wasteLabel: '500 tonnes', greenCoverPct: 22, note: 'Slightly elevated AQI' }
 ];
 
-// ── Custom DivIcon factory ────────────────────────────────────────────────────
+
 function createOrgIcon(type) {
   const cat = ORG_CATEGORIES[type] || ORG_CATEGORIES.ngo;
   return L.divIcon({
@@ -73,7 +73,7 @@ const recyclingIcon = L.divIcon({
   popupAnchor: [0, -18],
 });
 
-// ── ChangeView helper ─────────────────────────────────────────────────────────
+
 function ChangeView({ center, zoom }) {
   const map = useMap();
   const prevCenter = useRef(null);
@@ -87,11 +87,10 @@ function ChangeView({ center, zoom }) {
   return null;
 }
 
-// ── AQI radius: scale 0–500 AQI → 3 km–15 km radius ─────────────────────────
-// (much smaller than previous 20–100 km so circles are visible on city zoom)
+
 const aqiRadius = (aqi) => Math.max(3000, Math.min(15000, aqi * 50));
 
-// ── Overpass API fetch for recycling centres ─────────────────────────────────
+
 async function fetchOverpassRecycling(lat, lon, radiusKm) {
   const r = radiusKm * 1000;
   const query = `
@@ -117,7 +116,7 @@ async function fetchOverpassRecycling(lat, lon, radiusKm) {
   }));
 }
 
-// ── Main MapPage Component ────────────────────────────────────────────────────
+
 function loadMapData(key, fallback) {
   try {
     const saved = localStorage.getItem(key);
@@ -162,7 +161,7 @@ export default function MapPage() {
   });
 
 
-  // ── Locate me + Overpass fetch ──────────────────────────────────────────────
+
   const handleLocateMe = useCallback(() => {
     if (!('geolocation' in navigator)) { alert('Geolocation not supported.'); return; }
     navigator.geolocation.getCurrentPosition(
@@ -194,7 +193,7 @@ export default function MapPage() {
 
   return (
     <main id="main-content">
-      {/* Banner */}
+      
       <div className="page-banner" role="banner">
         <div className="container">
           <h1><Icon name="map" /> Eco Map — India</h1>
@@ -203,9 +202,9 @@ export default function MapPage() {
       </div>
 
       <div className="map-page-outer">
-        {/* ── Sidebar ─────────────────────────────────────────────── */}
+        
         <aside className={`map-sidebar ${filterOpen ? 'open' : ''}`} aria-label="Map filter panel">
-          {/* Mobile drag handle */}
+          
           <div
             className="map-bottom-sheet-handle"
             onClick={() => setFilterOpen(p => !p)}
@@ -218,7 +217,7 @@ export default function MapPage() {
             <span className="map-handle-label">Filters &amp; Locations</span>
           </div>
 
-          {/* Search */}
+          
           <input
             type="search"
             className="map-search-input"
@@ -230,7 +229,7 @@ export default function MapPage() {
 
 
 
-          {/* Org Type Filter */}
+          
           {showOrgs && (
             <div className="map-filter-section">
               <p className="map-filter-heading">Organization Type</p>
@@ -247,7 +246,7 @@ export default function MapPage() {
                 ))}
               </div>
 
-              {/* Org list */}
+              
               <div className="map-list" role="list">
                 {filteredOrgs.length === 0 && (
                   <p className="map-empty">No organizations match your filters.</p>
@@ -276,7 +275,7 @@ export default function MapPage() {
           )}
 
 
-          {/* Env Data Legend (sidebar) */}
+          
           {showEnv && (
             <div className="map-filter-section">
               <p className="map-filter-heading">Air Quality Index (AQI)</p>
@@ -297,7 +296,7 @@ export default function MapPage() {
           )}
         </aside>
 
-        {/* Mobile filter toggle FAB */}
+        
         <button
           className="map-filter-fab"
           onClick={() => setFilterOpen(p => !p)}
@@ -307,7 +306,7 @@ export default function MapPage() {
           <Icon name="search" />
         </button>
 
-        {/* ── Map View ──────────────────────────────────────────── */}
+        
         <div className="map-view-container" style={{ position: 'relative' }}>
           {apiLoading && (
             <div className="map-loading-overlay" style={{ position: 'absolute', inset: 0, zIndex: 1000, background: 'rgba(255,255,255,0.8)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
@@ -327,7 +326,7 @@ export default function MapPage() {
             </div>
           )}
 
-          {/* In-map AQI legend overlay */}
+          
           {showEnv && (
             <div className="map-legend-overlay" role="complementary" aria-label="AQI legend">
               <button
@@ -365,14 +364,14 @@ export default function MapPage() {
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
 
-            {/* User location */}
+            
             {userLocation && (
               <Marker position={userLocation}>
                 <Popup><strong>You are here</strong></Popup>
               </Marker>
             )}
 
-            {/* OSM Recycling pins (Overpass) */}
+            
             {osmPins.map(pin => (
               <Marker key={pin.id} position={[pin.lat, pin.lon]} icon={recyclingIcon}>
                 <Popup maxWidth={240}>
@@ -387,7 +386,7 @@ export default function MapPage() {
               </Marker>
             ))}
 
-            {/* Organization markers */}
+            
             {showOrgs && filteredOrgs.map(org => {
               const cat = ORG_CATEGORIES[org.type];
               return (
@@ -424,7 +423,7 @@ export default function MapPage() {
             })}
 
 
-            {/* ── AQI Environmental circles ── */}
+            
             {showEnv && envData.map(city => {
               const sev = ENV_SEVERITY[city.aqiSeverity] || ENV_SEVERITY.medium;
               return (

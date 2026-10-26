@@ -1,5 +1,5 @@
 import Icon from '../components/Icon';
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 
 const CATEGORIES = ['All', 'Clothes', 'Shoes', 'Other'];
@@ -30,7 +30,7 @@ const HARDCODED_POSTS = [
     postedBy: 'Arjun K.',
     avatar: 'AK',
     postedAt: new Date(Date.now() - 3600000).toISOString(),
-    photo: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80',
+    photo: null,
     emoji: 'book',
   },
   {
@@ -58,12 +58,11 @@ const HARDCODED_POSTS = [
     postedBy: 'Rahul M.',
     avatar: 'RM',
     postedAt: new Date(Date.now() - 172800000).toISOString(),
-    photo: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80',
+    photo: null,
     emoji: 'shirt',
   }
 ];
 
-/* ── Item Detail Sheet ──────────────────────────────────────── */
 function ItemDetailSheet({ item, onClose, onMessage }) {
   const cond = CONDITION_COLORS[item.condition] || CONDITION_COLORS.Good;
   return (
@@ -77,12 +76,8 @@ function ItemDetailSheet({ item, onClose, onMessage }) {
       <div className="share-detail-sheet">
         <button className="modal-close-btn" onClick={onClose} aria-label="Close detail">✕</button>
 
-        {/* Photo / Emoji hero */}
         <div className="share-detail-hero">
-          {item.photo
-            ? <img src={item.photo} alt={item.title} className="share-detail-img" />
-            : <span className="share-detail-emoji"><Icon name={item.emoji} /></span>
-          }
+          <span className="share-detail-emoji"><Icon name={item.emoji} /></span>
         </div>
 
         <div className="share-detail-body">
@@ -115,7 +110,6 @@ function ItemDetailSheet({ item, onClose, onMessage }) {
   );
 }
 
-/* ── Add Post Form ───────────────────────────────────────────── */
 function AddPostForm({ onSubmit, onCancel, userName }) {
   const [form, setForm] = useState({
     title: '',
@@ -124,30 +118,12 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
     description: '',
     pickup: '',
   });
-  const [photos, setPhotos] = useState([]); // single dataURL array
-  const fileInputRef = useRef();
-
-  const handlePhotoChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = ev => setPhotos([ev.target.result]);
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const removePhoto = idx => setPhotos(p => p.filter((_, i) => i !== idx));
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (photos.length === 0) {
-      alert("Please add a photo of the item.");
-      return;
-    }
     onSubmit({
       ...form,
-      photos,
-      photo: photos[0] || null,
+      photo: null,
       emoji: form.category === 'Clothes' ? 'shirt' : form.category === 'Shoes' ? 'footprints' : 'package',
       postedBy: userName || 'You',
       avatar: (userName || 'You').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(),
@@ -223,45 +199,6 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
           />
         </div>
 
-        <div className="form-group">
-          <label className="form-label">
-            Photo *
-          </label>
-          <div className="share-photo-grid">
-            {photos.map((src, i) => (
-              <div key={i} className="share-photo-slot share-photo-slot--filled">
-                <img src={src} alt="Uploaded item" />
-                <button
-                  type="button"
-                  className="share-photo-remove"
-                  onClick={() => removePhoto(i)}
-                  aria-label="Remove photo"
-                >✕</button>
-              </div>
-            ))}
-            {photos.length === 0 && (
-              <button
-                type="button"
-                className="share-photo-slot share-photo-slot--add"
-                onClick={() => fileInputRef.current?.click()}
-                aria-label="Add photo"
-              >
-                <span><Icon name="camera" /></span>
-                <span>Add Photo</span>
-              </button>
-            )}
-          </div>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            multiple
-            style={{ display: 'none' }}
-            onChange={handlePhotoChange}
-            id="share-photo-input"
-          />
-        </div>
-
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <button type="submit" id="share-submit-btn" className="btn btn-primary" style={{ flex: 1 }}>
             <Icon name="send" /> Post Item (+20 pts)
@@ -275,11 +212,13 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
   );
 }
 
-/* ── Main Page ───────────────────────────────────────────────── */
 function loadListings() {
   try {
     const saved = localStorage.getItem('gh-shares');
-    if (saved) return JSON.parse(saved);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return parsed.map(item => ({ ...item, photo: null }));
+    }
   } catch (_) {}
   return HARDCODED_POSTS;
 }
@@ -292,7 +231,6 @@ export default function ShareMarketplacePage() {
   const [selectedItem, setSelectedItem] = useState(null);
   const [formSuccess, setFormSuccess] = useState(false);
 
-  // Persist listings to localStorage on every change
   useEffect(() => {
     try {
       localStorage.setItem('gh-shares', JSON.stringify(listings));
@@ -330,7 +268,6 @@ export default function ShareMarketplacePage() {
 
   return (
     <main id="main-content">
-      {/* Banner */}
       <div className="page-banner">
         <div className="container">
           <h1><Icon name="handshake" /> Share &amp; Give</h1>
@@ -341,9 +278,7 @@ export default function ShareMarketplacePage() {
       <div className="section">
         <div className="container">
 
-          {/* Top bar */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
-            {/* Category filter pills */}
             <div className="tabs" role="group" aria-label="Filter item listings">
               {CATEGORIES.map(c => (
                 <button
@@ -367,7 +302,6 @@ export default function ShareMarketplacePage() {
             </button>
           </div>
 
-          {/* Success alert */}
           {formSuccess && (
             <div className="alert alert-success" style={{ marginBottom: '1.5rem', animation: 'fadeInUp 0.3s ease' }}>
               <span><Icon name="award" /></span>
@@ -375,7 +309,6 @@ export default function ShareMarketplacePage() {
             </div>
           )}
 
-          {/* Add post form */}
           {showForm && (
             <AddPostForm
               onSubmit={handleAddPost}
@@ -384,7 +317,6 @@ export default function ShareMarketplacePage() {
             />
           )}
 
-          {/* Item grid */}
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-muted)' }}>
               <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="handshake" /></div>
@@ -406,12 +338,8 @@ export default function ShareMarketplacePage() {
                     onKeyDown={e => e.key === 'Enter' && setSelectedItem(item)}
                     id={`share-card-${item.id}`}
                   >
-                    {/* Photo / Emoji */}
                     <div className="share-card-img-wrap">
-                      {item.photo
-                        ? <img src={item.photo} alt={item.title} className="share-card-img" />
-                        : <span className="share-card-emoji"><Icon name={item.emoji} /></span>
-                      }
+                      <span className="share-card-emoji"><Icon name={item.emoji} /></span>
                       <span className={`share-card-cond-badge badge-tag ${cond.cls}`}>
                         {cond.label}
                       </span>
@@ -435,7 +363,6 @@ export default function ShareMarketplacePage() {
           )}
 
 
-          {/* Impact note */}
           <div style={{ textAlign: 'center', marginTop: '3rem', padding: '2rem', background: 'var(--bg-card)', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-card)' }}>
             <p style={{ fontSize: '1rem' }}>
               <Icon name="sprout" /> <strong>{listings.length} items listed</strong> for sharing in your community
@@ -449,7 +376,6 @@ export default function ShareMarketplacePage() {
         </div>
       </div>
 
-      {/* Item detail sheet */}
       {selectedItem && (
         <ItemDetailSheet
           item={selectedItem}

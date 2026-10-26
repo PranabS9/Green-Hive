@@ -1,4 +1,3 @@
-/* Profile Premium Classes */
 .glass-panel {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
@@ -27,7 +26,6 @@
   box-shadow: 0 10px 20px rgba(0,0,0,0.4);
 }
 
-/* Animations for unread badge */
 @keyframes pulse-badge {
   0% { transform: scale(1); }
   50% { transform: scale(1.1); }
