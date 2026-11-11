@@ -1,6 +1,7 @@
 import Icon from '../components/Icon';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
+import { learnService } from '../services';
 import quizQuestions from '../data/quizData.json';
 import wasteCategories from '../data/wasteCategories.json';
 import schemesData from '../data/schemes.json';
@@ -9,17 +10,24 @@ import recyclingMaterials from '../data/recyclingMaterials.json';
 
 function QuizComponent({ onComplete }) {
   const { awardPoints, addToast, unlockBadge } = useApp();
-  const [current,    setCurrent]    = useState(0);
-  const [selected,   setSelected]   = useState(null);
-  const [score,      setScore]      = useState(0);
-  const [answered,   setAnswered]   = useState(false);
-  const [done,       setDone]       = useState(false);
-  const [history,    setHistory]    = useState([]);
-  const [showReview, setShowReview] = useState(false);
+  const [questions,   setQuestions]   = useState(quizQuestions);
+  const [current,     setCurrent]     = useState(0);
+  const [selected,    setSelected]    = useState(null);
+  const [score,       setScore]       = useState(0);
+  const [answered,    setAnswered]    = useState(false);
+  const [done,        setDone]        = useState(false);
+  const [history,     setHistory]     = useState([]);
+  const [showReview,  setShowReview]  = useState(false);
 
-  const q        = quizQuestions[current];
-  const progress = (current / quizQuestions.length) * 100;
-  const totalPts = quizQuestions.reduce((a, q) => a + q.points, 0);
+  useEffect(() => {
+    learnService.getQuizzes().then(q => {
+      if (Array.isArray(q) && q.length > 0) setQuestions(q);
+    });
+  }, []);
+
+  const q        = questions[current] || questions[0];
+  const progress = ((current) / questions.length) * 100;
+  const totalPts = questions.reduce((a, item) => a + (item.points || 10), 0);
 
   const handleSelect = (idx) => {
     if (answered) return;
@@ -27,18 +35,22 @@ function QuizComponent({ onComplete }) {
     setAnswered(true);
     const isCorrect = idx === q.correct;
     if (isCorrect) {
-      setScore(s => s + q.points);
-      awardPoints(q.points, `Correct! "${q.options[idx]}"`);
+      const pts = q.points || 10;
+      setScore(s => s + pts);
+      awardPoints(pts, `Correct! "${q.options[idx]}"`);
     }
     setHistory(h => [...h, { q, selected: idx, wasCorrect: isCorrect }]);
   };
 
   const handleNext = () => {
-    if (current + 1 >= quizQuestions.length) {
-      const finalScore = score + (selected === q.correct ? q.points : 0);
-      const pct = Math.round(finalScore / totalPts * 100);
-      if (pct >= 90) unlockBadge('quiz-master');
+    if (current + 1 >= questions.length) {
+      const finalScore = score + (selected === q.correct ? (q.points || 10) : 0);
+      const pct = Math.round((finalScore / totalPts) * 100);
+      if (pct >= 90 && typeof unlockBadge === 'function') {
+        unlockBadge('quiz-master');
+      }
       setDone(true);
+      learnService.submitQuiz({ score: finalScore, totalPts, percentage: pct });
       if (onComplete) onComplete(pct);
     } else {
       setCurrent(c => c + 1);
@@ -127,13 +139,13 @@ function QuizComponent({ onComplete }) {
   return (
     <div className="quiz-card" role="form" aria-label="Eco quiz">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
-        <span style={{ fontWeight: 600 }}>Question {current + 1} <span style={{ opacity: 0.6 }}>of {quizQuestions.length}</span></span>
+        <span style={{ fontWeight: 600 }}>Question {current + 1} <span style={{ opacity: 0.6 }}>of {questions.length}</span></span>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <span className="badge-tag badge-green">{q.category}</span>
           <span style={{ fontWeight: 700, color: 'var(--primary)' }}>+{q.points} pts</span>
         </div>
       </div>
-      <div className="quiz-progress" role="progressbar" aria-valuenow={current} aria-valuemin={0} aria-valuemax={quizQuestions.length}>
+      <div className="quiz-progress" role="progressbar" aria-valuenow={current} aria-valuemin={0} aria-valuemax={questions.length}>
         <div className="quiz-progress-bar" style={{ width: `${progress}%` }} />
       </div>
 
@@ -168,7 +180,7 @@ function QuizComponent({ onComplete }) {
 
       {answered && (
         <button id="quiz-next-btn" className="btn btn-primary" style={{ marginTop: '1rem', width: '100%' }} onClick={handleNext}>
-          {current + 1 >= quizQuestions.length ? '<><Icon name="flag" /> See Results</>' : 'Next Question →'}
+          {current + 1 >= questions.length ? <><Icon name="trophy" /> See Results</> : 'Next Question →'}
         </button>
       )}
 

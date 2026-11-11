@@ -1,19 +1,17 @@
 import Icon from '../components/Icon';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import SortingGuide from '../components/SortingGuide';
-
-const TIPS = [
-  { title: 'The Pizza Box Rule', body: 'Greasy pizza boxes from the cafeteria CANNOT go in the paper recycling bin. Only clean cardboard can be recycled.' },
-  { title: 'Rinse Before Recycling', body: 'Food residue from those late-night takeout containers contaminates entire batches of recyclables. A quick rinse saves it all.' },
-  { title: 'E-Waste Bins are for E-Waste', body: 'Don\'t throw old batteries, broken charging cables, or dead mice in the regular trash. Drop them in the E-Waste bin near the library.' },
-  { title: 'Donate Your Books', body: 'At the end of the semester, don\'t throw away your course material or old lab coats. List them in the Share tab for juniors.' },
-  { title: 'Say No to Single-Use', body: 'Carry a reusable bottle. There are water stations in every hostel block and near the lecture halls.' },
-];
+import { recyclingService } from '../services';
 
 export default function RecyclingPage() {
-  const { awardPoints, addToast, incrementRecycled, user } = useApp();
+  const { user } = useApp();
   const [activeTab, setActiveTab] = useState('guide');
+  const [tips, setTips]           = useState([]);
+
+  useEffect(() => {
+    recyclingService.getEcoTips().then(data => setTips(data || []));
+  }, []);
 
   return (
     <main id="main-content">
@@ -67,7 +65,7 @@ export default function RecyclingPage() {
               </div>
 
               <div className="grid-3">
-                {TIPS.map((tip, i) => (
+                {tips.map((tip, i) => (
                   <div key={tip.title} className="card tip-card">
                     <div className="tip-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
                     <div className="tip-content">

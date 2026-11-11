@@ -1,7 +1,6 @@
 import Icon from '../components/Icon';
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../context/AppContext';
-
 
 function formatTime(iso) {
   if (!iso) return '';
@@ -24,7 +23,6 @@ function formatDay(iso) {
   return d.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
 }
 
-
 function Avatar({ initials = '?', size = 44 }) {
   const colors = [
     '#2E7D32', '#1565C0', '#E8652A', '#F9A825', '#6A1B9A', '#00838F',
@@ -41,81 +39,112 @@ function Avatar({ initials = '?', size = 44 }) {
   );
 }
 
+function ThreadList({ threads, onSelect, onNewChat }) {
+  const [search, setSearch] = useState('');
 
-function ThreadList({ threads, onSelect }) {
-  if (threads.length === 0) {
-    return (
-      <div className="msg-empty-state">
-        <div className="msg-empty-icon"><Icon name="message" /></div>
-        <h3>No conversations yet</h3>
-        <p>Tap <strong>"Message [poster]"</strong> on any item in the Share tab to start chatting.</p>
-      </div>
-    );
-  }
+  const filtered = threads.filter(t => {
+    const q = search.toLowerCase();
+    return t.participantName.toLowerCase().includes(q) || (t.itemTitle && t.itemTitle.toLowerCase().includes(q));
+  });
 
   return (
-    <div className="thread-list" role="list" aria-label="Message threads">
-      {threads.map(t => {
-        const lastMsg = t.messages[t.messages.length - 1];
-        const hasUnread = t.unreadCount > 0;
-        return (
-          <button
-            key={t.id}
-            id={`thread-${t.id}`}
-            className={`thread-row ${hasUnread ? 'thread-row--unread' : ''}`}
-            onClick={() => onSelect(t)}
-            role="listitem"
-            aria-label={`Chat with ${t.participantName}${hasUnread ? `, ${t.unreadCount} unread` : ''}`}
-          >
-            
-            <div className="thread-avatar-wrap" aria-hidden="true">
-              <Avatar initials={t.participantAvatar} size={50} />
-              <span className="thread-online-dot" />
-            </div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+        <div style={{ position: 'relative', flex: 1 }}>
+          <input
+            type="search"
+            className="map-search-input"
+            placeholder="Search conversations or items..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            style={{ width: '100%', padding: '0.65rem 1rem 0.65rem 2.2rem' }}
+          />
+          <span style={{ position: 'absolute', left: '0.8rem', top: '50%', transform: 'translateY(-50%)', color: '#888' }}>
+            <Icon name="search" size="1rem" />
+          </span>
+        </div>
+        <button
+          className="btn btn-primary"
+          onClick={onNewChat}
+          style={{ whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.65rem 1rem' }}
+        >
+          <Icon name="plus" /> New Chat
+        </button>
+      </div>
 
-            
-            <div className="thread-info">
-              <div className="thread-top-row">
-                <span className={`thread-name ${hasUnread ? 'thread-name--bold' : ''}`}>
-                  {t.participantName}
-                </span>
-                {lastMsg && (
-                  <span className={`thread-time ${hasUnread ? 'thread-time--bold' : ''}`}>
-                    {formatTime(lastMsg.timestamp)}
-                  </span>
-                )}
-              </div>
-
-              {t.itemTitle && (
-                <div className="thread-item-chip">
-                  <Icon name="tag" size="0.9em" /> {t.itemTitle}
-                </div>
-              )}
-
-              <div className="thread-preview-row">
-                <p className={`thread-preview ${hasUnread ? 'thread-preview--unread' : ''}`}>
-                  {lastMsg
-                    ? <>{lastMsg.from === 'me' ? <><Icon name="check" size="0.9em" /> You: </> : ''}{lastMsg.text}</>
-                    : 'Start the conversation…'}
-                </p>
-                {hasUnread && (
-                  <span className="thread-badge" aria-label={`${t.unreadCount} unread`}>
-                    {t.unreadCount > 9 ? '9+' : t.unreadCount}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            
-            <span className="thread-chevron" aria-hidden="true">›</span>
+      {filtered.length === 0 ? (
+        <div className="msg-empty-state" style={{ padding: '3rem 1rem', textAlign: 'center', background: 'var(--bg-card)', borderRadius: '12px', border: '1px solid var(--border-card)' }}>
+          <div className="msg-empty-icon" style={{ fontSize: '2.5rem', color: 'var(--primary)', marginBottom: '0.5rem' }}>
+            <Icon name="message" />
+          </div>
+          <h3>{search ? 'No matching conversations' : 'No conversations yet'}</h3>
+          <p style={{ color: 'var(--text-secondary)', maxWidth: 400, margin: '0.5rem auto 1rem' }}>
+            {search ? 'Try a different search term or start a new chat.' : 'Tap "Message [poster]" on any item in Community, or click New Chat to reach out to campus eco coordinators.'}
+          </p>
+          <button className="btn btn-primary" onClick={onNewChat}>
+            <Icon name="plus" /> Start a Conversation
           </button>
-        );
-      })}
+        </div>
+      ) : (
+        <div className="thread-list" role="list" aria-label="Message threads">
+          {filtered.map(t => {
+            const lastMsg = t.messages[t.messages.length - 1];
+            const hasUnread = t.unreadCount > 0;
+            return (
+              <button
+                key={t.id}
+                id={`thread-${t.id}`}
+                className={`thread-row ${hasUnread ? 'thread-row--unread' : ''}`}
+                onClick={() => onSelect(t)}
+                role="listitem"
+                aria-label={`Chat with ${t.participantName}${hasUnread ? `, ${t.unreadCount} unread` : ''}`}
+              >
+                <div className="thread-avatar-wrap" aria-hidden="true">
+                  <Avatar initials={t.participantAvatar} size={50} />
+                  <span className="thread-online-dot" />
+                </div>
+
+                <div className="thread-info">
+                  <div className="thread-top-row">
+                    <span className={`thread-name ${hasUnread ? 'thread-name--bold' : ''}`}>
+                      {t.participantName}
+                    </span>
+                    {lastMsg && (
+                      <span className={`thread-time ${hasUnread ? 'thread-time--bold' : ''}`}>
+                        {formatTime(lastMsg.timestamp)}
+                      </span>
+                    )}
+                  </div>
+
+                  {t.itemTitle && (
+                    <div className="thread-item-chip">
+                      <Icon name="tag" size="0.9em" /> {t.itemTitle}
+                    </div>
+                  )}
+
+                  <div className="thread-preview-row">
+                    <p className={`thread-preview ${hasUnread ? 'thread-preview--unread' : ''}`}>
+                      {lastMsg
+                        ? <>{lastMsg.from === 'me' ? <><Icon name="check" size="0.9em" /> You: </> : ''}{lastMsg.text}</>
+                        : 'Start the conversation…'}
+                    </p>
+                    {hasUnread && (
+                      <span className="thread-badge" aria-label={`${t.unreadCount} unread`}>
+                        {t.unreadCount > 9 ? '9+' : t.unreadCount}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <span className="thread-chevron" aria-hidden="true">›</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
-
-
 
 function ChatView({ thread, onBack }) {
   const { sendMessage, receiveMessage } = useApp();
@@ -123,20 +152,20 @@ function ChatView({ thread, onBack }) {
   const [isTyping, setIsTyping] = useState(false);
   const [sendAnim, setSendAnim] = useState(false);
   const bottomRef = useRef(null);
-  const inputRef  = useRef(null);
+  const inputRef = useRef(null);
   const typingTimer = useRef(null);
+  const fileInputRef = useRef(null);
 
-  
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [thread.messages.length]);
+  }, [thread.messages.length, isTyping]);
 
-  
   useEffect(() => {
     setTimeout(() => inputRef.current?.focus(), 150);
+    return () => {
+      if (typingTimer.current) clearTimeout(typingTimer.current);
+    };
   }, []);
-
-
 
   const handleSend = (text) => {
     const trimmed = (text || input).trim();
@@ -152,7 +181,13 @@ function ChatView({ thread, onBack }) {
     handleSend();
   };
 
-  
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      handleSend(`📷 Sent a photo of pickup spot: ${file.name}`);
+    }
+  };
+
   const grouped = [];
   let lastDay = null;
   thread.messages.forEach(msg => {
@@ -164,94 +199,118 @@ function ChatView({ thread, onBack }) {
     grouped.push({ type: 'msg', ...msg });
   });
 
+  const quickReplies = [
+    "Is this still available?",
+    "Where can we meet?",
+    "Can I pick it up today at 5?",
+    "Sounds great, see you soon!",
+    "Thanks so much!"
+  ];
+
   return (
-    <div className="chat-view-full">
-      
-      <div className="chat-header-bar">
+    <div className="chat-view-full" style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: '650px', background: 'var(--bg)' }}>
+      {/* Header */}
+      <div className="chat-header-bar" style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', padding: '0.85rem 1.25rem', borderBottom: '1px solid var(--border-card)', background: 'var(--bg-card)' }}>
         <button
-          className="chat-back-btn"
+          className="chat-back-btn btn"
           onClick={onBack}
           aria-label="Back to inbox"
+          style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', padding: '0.2rem 0.5rem', color: 'var(--primary)' }}
         >
           ‹
         </button>
 
-        <div className="chat-header-avatar" aria-hidden="true">
-          <Avatar initials={thread.participantAvatar} size={40} />
-          <span className="chat-online-dot" />
+        <div className="chat-header-avatar" aria-hidden="true" style={{ position: 'relative' }}>
+          <Avatar initials={thread.participantAvatar} size={42} />
+          <span className="chat-online-dot" style={{ position: 'absolute', bottom: 0, right: 0, width: 10, height: 10, background: '#43A047', borderRadius: '50%', border: '2px solid #fff' }} />
         </div>
 
-        <div className="chat-header-info">
-          <span className="chat-header-name">{thread.participantName}</span>
-          <span className="chat-header-status">
-            {isTyping ? <><Icon name="edit-2" size="0.9em" /> typing…</> : <><Icon name="circle" size="0.7em" color="var(--primary)" /> Active now</>}
-          </span>
+        <div className="chat-header-info" style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text-primary)' }}>{thread.participantName}</div>
+          <div style={{ fontSize: '0.78rem', color: isTyping ? 'var(--primary)' : '#43A047', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+            {isTyping ? <><Icon name="edit-2" size="0.9em" /> typing…</> : <><Icon name="circle" size="0.6em" /> Active now</>}
+          </div>
         </div>
 
         {thread.itemTitle && (
-          <div className="chat-item-pill">
+          <div className="chat-item-pill" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(46,125,50,0.1)', color: 'var(--primary)', padding: '0.35rem 0.75rem', borderRadius: '20px', fontSize: '0.78rem', fontWeight: 600 }}>
             <Icon name="tag" size="0.9em" /> <span>{thread.itemTitle}</span>
           </div>
         )}
       </div>
 
-
-      
+      {/* Messages Scroll Area */}
       <div
         className="chat-messages-area"
         role="log"
         aria-label="Chat messages"
         aria-live="polite"
+        style={{ flex: 1, overflowY: 'auto', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
       >
-        
         {thread.messages.length === 0 && (
-          <div className="chat-empty">
-            <div className="chat-empty-avatar" aria-hidden="true">
+          <div className="chat-empty" style={{ textAlign: 'center', margin: 'auto', padding: '2rem' }}>
+            <div className="chat-empty-avatar" aria-hidden="true" style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem' }}>
               <Avatar initials={thread.participantAvatar} size={64} />
             </div>
-            <p className="chat-empty-name">{thread.participantName}</p>
-            <p className="chat-empty-hint">
+            <p className="chat-empty-name" style={{ fontWeight: 700, fontSize: '1.1rem' }}>{thread.participantName}</p>
+            <p className="chat-empty-hint" style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
               This is the start of your conversation about <strong>{thread.itemTitle || 'this item'}</strong>.
             </p>
           </div>
         )}
 
-        
         {grouped.map(item =>
           item.type === 'divider' ? (
-            <div key={item.key} className="chat-day-divider" role="separator">
-              <span>{item.day}</span>
+            <div key={item.key} className="chat-day-divider" role="separator" style={{ textAlign: 'center', margin: '0.75rem 0' }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', background: 'var(--bg-card)', padding: '0.2rem 0.65rem', borderRadius: '10px' }}>{item.day}</span>
             </div>
           ) : (
             <div
               key={item.id}
               className={`chat-bubble-row ${item.from === 'me' ? 'chat-bubble-row--me' : 'chat-bubble-row--other'}`}
+              style={{
+                display: 'flex',
+                justifyContent: item.from === 'me' ? 'flex-end' : 'flex-start',
+                alignItems: 'flex-end',
+                gap: '0.5rem',
+              }}
             >
               {item.from === 'other' && (
                 <div className="chat-bubble-avatar" aria-hidden="true">
-                  <Avatar initials={thread.participantAvatar} size={30} />
+                  <Avatar initials={thread.participantAvatar} size={28} />
                 </div>
               )}
-              <div className="chat-bubble-group">
-                <div className={`chat-bubble ${item.from === 'me' ? 'chat-bubble--me' : 'chat-bubble--other'}`}>
+              <div style={{ maxWidth: '75%', display: 'flex', flexDirection: 'column', alignItems: item.from === 'me' ? 'flex-end' : 'flex-start' }}>
+                <div
+                  className={`chat-bubble ${item.from === 'me' ? 'chat-bubble--me' : 'chat-bubble--other'}`}
+                  style={{
+                    padding: '0.7rem 1rem',
+                    borderRadius: item.from === 'me' ? '18px 18px 2px 18px' : '18px 18px 18px 2px',
+                    background: item.from === 'me' ? 'var(--primary)' : 'var(--bg-card)',
+                    color: item.from === 'me' ? '#fff' : 'var(--text-primary)',
+                    boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+                    fontSize: '0.92rem',
+                    lineHeight: '1.45',
+                    wordBreak: 'break-word',
+                  }}
+                >
                   {item.text}
                 </div>
-                <span className={`chat-bubble-time ${item.from === 'me' ? 'chat-time--me' : 'chat-time--other'}`}>
-                  {item.from === 'me' && <><Icon name="check" size="0.9em" /> </>}{formatTime(item.timestamp)}
+                <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '0.25rem', padding: '0 0.25rem' }}>
+                  {item.from === 'me' && <><Icon name="check" size="0.85em" /> </>}{formatTime(item.timestamp)}
                 </span>
               </div>
             </div>
           )
         )}
 
-        
         {isTyping && (
-          <div className="chat-bubble-row chat-bubble-row--other" aria-label="Typing">
-            <div className="chat-bubble-avatar" aria-hidden="true">
-              <Avatar initials={thread.participantAvatar} size={30} />
-            </div>
-            <div className="chat-typing-indicator" aria-hidden="true">
-              <span /><span /><span />
+          <div className="chat-bubble-row chat-bubble-row--other" aria-label="Typing" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Avatar initials={thread.participantAvatar} size={28} />
+            <div style={{ background: 'var(--bg-card)', padding: '0.5rem 0.85rem', borderRadius: '18px', border: '1px solid var(--border-card)', display: 'flex', gap: '4px', alignItems: 'center' }}>
+              <span className="typing-dot" style={{ width: 6, height: 6, background: 'var(--primary)', borderRadius: '50%', animation: 'pulse 1s infinite' }} />
+              <span className="typing-dot" style={{ width: 6, height: 6, background: 'var(--primary)', borderRadius: '50%', animation: 'pulse 1s infinite 0.2s' }} />
+              <span className="typing-dot" style={{ width: 6, height: 6, background: 'var(--primary)', borderRadius: '50%', animation: 'pulse 1s infinite 0.4s' }} />
             </div>
           </div>
         )}
@@ -259,14 +318,46 @@ function ChatView({ thread, onBack }) {
         <div ref={bottomRef} style={{ height: 4 }} />
       </div>
 
+      {/* Quick replies */}
+      <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', padding: '0.5rem 1rem', background: 'var(--bg-card)', borderTop: '1px solid var(--border-card)' }}>
+        {quickReplies.map((q, idx) => (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => handleSend(q)}
+            style={{
+              fontSize: '0.78rem',
+              padding: '0.35rem 0.75rem',
+              borderRadius: '20px',
+              border: '1px solid var(--primary)',
+              background: 'rgba(46,125,50,0.06)',
+              color: 'var(--primary)',
+              whiteSpace: 'nowrap',
+              cursor: 'pointer',
+              fontWeight: '600'
+            }}
+          >
+            {q}
+          </button>
+        ))}
+      </div>
 
-      
-      <form className="chat-input-bar" onSubmit={handleSubmit}>
+      {/* Input bar */}
+      <form className="chat-input-bar" onSubmit={handleSubmit} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1rem', background: 'var(--bg-card)', borderTop: '1px solid var(--border-card)' }}>
+        <input
+          type="file"
+          ref={fileInputRef}
+          style={{ display: 'none' }}
+          accept="image/*"
+          onChange={handleFileChange}
+        />
         <button
           type="button"
           className="chat-attach-btn"
           aria-label="Attach photo"
-          onClick={() => {}} 
+          onClick={() => fileInputRef.current?.click()}
+          style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '0.4rem', fontSize: '1.2rem', display: 'flex', alignItems: 'center' }}
+          title="Attach photo or location snap"
         >
           <Icon name="paperclip" />
         </button>
@@ -280,6 +371,7 @@ function ChatView({ thread, onBack }) {
           onChange={e => setInput(e.target.value)}
           aria-label="Type a message"
           autoComplete="off"
+          style={{ flex: 1, padding: '0.65rem 1rem', borderRadius: '25px', border: '1.5px solid var(--border-card)', background: 'var(--bg)', outline: 'none', fontSize: '0.9rem' }}
         />
         <button
           id="chat-send-btn"
@@ -287,43 +379,134 @@ function ChatView({ thread, onBack }) {
           className={`chat-send-btn ${sendAnim ? 'chat-send-btn--pulse' : ''}`}
           aria-label="Send message"
           disabled={!input.trim()}
+          style={{
+            background: input.trim() ? 'var(--primary)' : '#ccc',
+            color: '#fff',
+            border: 'none',
+            borderRadius: '50%',
+            width: '40px',
+            height: '40px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: input.trim() ? 'pointer' : 'default',
+            transition: 'background 0.2s ease',
+          }}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M22 2L11 13" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/>
-            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
+          <Icon name="send" size="1.1rem" />
         </button>
       </form>
     </div>
   );
 }
 
+function NewChatModal({ onClose, onStartChat }) {
+  const COMMUNITY_CONTACTS = [
+    { name: 'Priya Sharma', role: 'Campus Eco Coordinator', avatar: 'PS', initialMsg: 'Hi! Let me know if you need help with recycling bin drops or e-waste collection.' },
+    { name: 'Rohan Verma', role: 'Hostel Block B Eco Rep', avatar: 'RV', initialMsg: 'Hey, I can help coordinate item swaps or cleanups around Block B.' },
+    { name: 'Sanya Gupta', role: 'Textbook Exchange Lead', avatar: 'SG', initialMsg: 'Looking for a particular semester textbook or study guide? Ask me!' },
+    { name: 'Green Hive Team', role: 'Platform Support & Queries', avatar: 'GH', initialMsg: 'Welcome to Green Hive! How can we assist your sustainability journey today?' }
+  ];
+
+  return (
+    <div
+      className="modal-overlay"
+      onClick={e => e.target === e.currentTarget && onClose()}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        background: 'rgba(0,0,0,0.5)',
+        zIndex: 2000,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '1rem'
+      }}
+    >
+      <div style={{ background: '#fff', borderRadius: '16px', maxWidth: '480px', width: '100%', padding: '1.5rem', boxShadow: '0 10px 30px rgba(0,0,0,0.2)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+          <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Icon name="users" /> New Conversation
+          </h3>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer' }}>✕</button>
+        </div>
+        <p style={{ fontSize: '0.88rem', color: '#666', marginBottom: '1rem' }}>
+          Connect directly with campus sustainability coordinators, item traders, and student leads:
+        </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          {COMMUNITY_CONTACTS.map((c, i) => (
+            <div
+              key={i}
+              onClick={() => onStartChat(c)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.85rem',
+                padding: '0.75rem',
+                border: '1px solid var(--border-card)',
+                borderRadius: '10px',
+                cursor: 'pointer',
+                transition: 'background 0.2s',
+              }}
+              onMouseEnter={e => e.currentTarget.style.background = 'rgba(46,125,50,0.05)'}
+              onMouseLeave={e => e.currentTarget.style.background = '#fff'}
+            >
+              <Avatar initials={c.avatar} size={42} />
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>{c.name}</div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--primary)' }}>{c.role}</div>
+              </div>
+              <button className="btn btn-primary" style={{ fontSize: '0.75rem', padding: '0.35rem 0.75rem' }}>
+                Chat
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function MessagesPage() {
-  const { threads, markRead, unreadTotal } = useApp();
+  const { threads, markRead, unreadTotal, activeThreadId, setActiveThreadId, openThread } = useApp();
   const [activeThread, setActiveThread] = useState(null);
+  const [showNewModal, setShowNewModal] = useState(false);
 
   const handleSelectThread = (t) => {
     markRead(t.id);
     setActiveThread(t);
+    if (setActiveThreadId) setActiveThreadId(t.id);
   };
 
-  
-  const liveThread = activeThread
-    ? (threads.find(t => t.id === activeThread.id) ?? activeThread)
-    : null;
+  const handleBack = () => {
+    setActiveThread(null);
+    if (setActiveThreadId) setActiveThreadId(null);
+  };
+
+  const handleStartContactChat = (contact) => {
+    const threadId = openThread({
+      id: `contact_${Date.now()}`,
+      title: contact.role,
+      postedBy: contact.name,
+      avatar: contact.avatar,
+    });
+    setShowNewModal(false);
+  };
+
+  const liveThread = activeThreadId
+    ? threads.find(t => t.id === activeThreadId)
+    : (activeThread ? threads.find(t => t.id === activeThread.id) : null);
 
   if (liveThread) {
     return (
-      <main id="main-content" className="messages-page messages-page--chat">
-        <ChatView thread={liveThread} onBack={() => setActiveThread(null)} />
+      <main id="main-content" className="messages-page messages-page--chat" style={{ minHeight: 'calc(100vh - 140px)', padding: 0 }}>
+        <ChatView thread={liveThread} onBack={handleBack} />
       </main>
     );
   }
 
   return (
     <main id="main-content" className="messages-page messages-page--inbox page-content">
-      
       <div className="page-banner">
         <div className="container">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -334,23 +517,32 @@ export default function MessagesPage() {
               </span>
             )}
           </div>
-          <p>Conversations about items you're sharing or collecting.</p>
+          <p>Chat with fellow students about item pickups, recycling questions, and sharing.</p>
         </div>
       </div>
 
-      <div className="section" style={{ paddingTop: '2rem', paddingBottom: '2rem' }}>
-        <div className="container" style={{ maxWidth: 680 }}>
-
-
-          <ThreadList threads={threads} onSelect={handleSelectThread} />
+      <div className="section" style={{ paddingTop: '2rem', paddingBottom: '3rem' }}>
+        <div className="container" style={{ maxWidth: 720 }}>
+          <ThreadList
+            threads={threads}
+            onSelect={handleSelectThread}
+            onNewChat={() => setShowNewModal(true)}
+          />
 
           {threads.length > 0 && (
-            <p className="inbox-footer-hint">
-              <Icon name="lightbulb" /> Tap a conversation to continue chatting
+            <p className="inbox-footer-hint" style={{ marginTop: '1.5rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+              <Icon name="lightbulb" /> Tip: Tap any conversation to chat in real-time or arrange pick-up times
             </p>
           )}
         </div>
       </div>
+
+      {showNewModal && (
+        <NewChatModal
+          onClose={() => setShowNewModal(false)}
+          onStartChat={handleStartContactChat}
+        />
+      )}
     </main>
   );
 }

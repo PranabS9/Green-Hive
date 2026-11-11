@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
+import { authService } from './services';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ToastContainer from './components/ToastContainer';
@@ -9,16 +10,19 @@ import RecyclingPage from './pages/RecyclingPage';
 import ShareMarketplacePage from './pages/ShareMarketplacePage';
 import LearnPage from './pages/LearnPage';
 import ProfilePage from './pages/ProfilePage';
+import MapPage from './pages/MapPage';
+import MessagesPage from './pages/MessagesPage';
 
 function AppContent() {
   const { page } = useApp();
-
 
   const renderPage = () => {
     switch (page) {
       case 'home':      return <HomePage />;
       case 'recycling': return <RecyclingPage />;
+      case 'map':       return <MapPage />;
       case 'share':     return <ShareMarketplacePage />;
+      case 'messages':  return <MessagesPage />;
       case 'learn':     return <LearnPage />;
       case 'profile':   return <ProfilePage />;
       case 'food':      return <ShareMarketplacePage />;
@@ -50,9 +54,7 @@ function AppContent() {
 }
 
 export default function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(
-    () => localStorage.getItem('gh-auth') === 'true'
-  );
+  const [isAuthenticated, setIsAuthenticated] = useState(() => authService.isAuthenticated());
 
   if (!isAuthenticated) {
     return <LoginPage onLogin={() => setIsAuthenticated(true)} />;

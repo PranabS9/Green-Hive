@@ -1,6 +1,7 @@
 import Icon from '../components/Icon';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useApp } from '../context/AppContext';
+import api from '../services/api';
 
 const CATEGORIES = ['All', 'Clothes', 'Shoes', 'Other'];
 const CONDITIONS = ['New', 'Good', 'Worn'];
@@ -12,56 +13,12 @@ const CONDITION_COLORS = {
 };
 
 function timeAgo(dateStr) {
+  if (!dateStr) return '';
   const diff = (Date.now() - new Date(dateStr)) / 60000;
   if (diff < 60) return `${Math.floor(diff)}m ago`;
   if (diff < 1440) return `${Math.floor(diff / 60)}h ago`;
   return `${Math.floor(diff / 1440)}d ago`;
 }
-
-const HARDCODED_POSTS = [
-  {
-    id: 'mock_share_1',
-    title: 'Engineering Physics Textbook',
-    category: 'Other',
-    condition: 'Good',
-    description: 'Selling my 1st year Engineering Physics textbook. No highlighted pages. Dropping it off because I finally passed the course!',
-    pickup: 'Hostel Block C, Room 102',
-    distance: '0.5 km',
-    postedBy: 'Arjun K.',
-    avatar: 'AK',
-    postedAt: new Date(Date.now() - 3600000).toISOString(),
-    photo: null,
-    emoji: 'book',
-  },
-  {
-    id: 'mock_share_2',
-    title: 'Mini Fridge (Noisy)',
-    category: 'Other',
-    condition: 'Worn',
-    description: 'Works perfectly fine and keeps things cold, but it makes a humming noise. Free to anyone who can carry it from the 3rd floor.',
-    pickup: 'Hostel Block A, Room 304',
-    distance: '1.2 km',
-    postedBy: 'Neha S.',
-    avatar: 'NS',
-    postedAt: new Date(Date.now() - 86400000).toISOString(),
-    photo: null,
-    emoji: 'package',
-  },
-  {
-    id: 'mock_share_3',
-    title: 'Campus Tech Fest Hoodie',
-    category: 'Clothes',
-    condition: 'Good',
-    description: 'Size Medium. Worn a few times last semester. Washed and clean.',
-    pickup: 'Library Cafe',
-    distance: '0.2 km',
-    postedBy: 'Rahul M.',
-    avatar: 'RM',
-    postedAt: new Date(Date.now() - 172800000).toISOString(),
-    photo: null,
-    emoji: 'shirt',
-  }
-];
 
 function ItemDetailSheet({ item, onClose, onMessage }) {
   const cond = CONDITION_COLORS[item.condition] || CONDITION_COLORS.Good;
@@ -77,7 +34,7 @@ function ItemDetailSheet({ item, onClose, onMessage }) {
         <button className="modal-close-btn" onClick={onClose} aria-label="Close detail">✕</button>
 
         <div className="share-detail-hero">
-          <span className="share-detail-emoji"><Icon name={item.emoji} /></span>
+          <span className="share-detail-emoji"><Icon name={item.emoji || 'package'} /></span>
         </div>
 
         <div className="share-detail-body">
@@ -102,7 +59,7 @@ function ItemDetailSheet({ item, onClose, onMessage }) {
             id={`request-item-btn-${item.id}`}
             onClick={() => onMessage(item)}
           >
-            <Icon name="handshake" /> Request Item from {item.postedBy.split(' ')[0]}
+            <Icon name="handshake" /> Request Item from {(item.postedBy || 'Poster').split(' ')[0]}
           </button>
         </div>
       </div>
@@ -118,16 +75,22 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
     description: '',
     pickup: '',
   });
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onSubmit({
-      ...form,
-      photo: null,
-      emoji: form.category === 'Clothes' ? 'shirt' : form.category === 'Shoes' ? 'footprints' : 'package',
-      postedBy: userName || 'You',
-      avatar: (userName || 'You').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(),
-    });
+    setSubmitting(true);
+    try {
+      await onSubmit({
+        ...form,
+        photo: null,
+        emoji: form.category === 'Clothes' ? 'shirt' : form.category === 'Shoes' ? 'footprints' : 'package',
+        postedBy: userName || 'You',
+        avatar: (userName || 'You').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(),
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -173,12 +136,24 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
           </div>
 
           <div className="form-group" style={{ gridColumn: '1 / -1' }}>
-            <label className="form-label" htmlFor="share-pickup">Pickup Location / Area *</label>
+            <label className="form-label" htmlFor="share-desc">Description</label>
+            <textarea
+              id="share-desc"
+              className="form-textarea"
+              placeholder="Tell others about size, fit, history or quirks..."
+              value={form.description}
+              onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
+              rows={3}
+            />
+          </div>
+
+          <div className="form-group" style={{ gridColumn: '1 / -1' }}>
+            <label className="form-label" htmlFor="share-pickup">Pickup Location on Campus *</label>
             <input
               id="share-pickup"
               type="text"
               className="form-input"
-              placeholder="e.g. Block A Room 204, Hostel Gate, Library"
+              placeholder="e.g. Hostel Block B, Common Room / Library Steps"
               value={form.pickup}
               onChange={e => setForm(f => ({ ...f, pickup: e.target.value }))}
               required
@@ -186,25 +161,10 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
           </div>
         </div>
 
-        <div className="form-group">
-          <label className="form-label" htmlFor="share-description">Description *</label>
-          <textarea
-            id="share-description"
-            className="form-textarea"
-            placeholder="Size, colour, any notable wear, why you're giving it away..."
-            value={form.description}
-            onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-            rows={3}
-            required
-          />
-        </div>
-
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <button type="submit" id="share-submit-btn" className="btn btn-primary" style={{ flex: 1 }}>
-            <Icon name="send" /> Post Item (+20 pts)
-          </button>
-          <button type="button" className="btn btn-ghost" onClick={onCancel}>
-            Cancel
+        <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem', justifyContent: 'flex-end' }}>
+          <button type="button" className="btn btn-ghost" onClick={onCancel} disabled={submitting}>Cancel</button>
+          <button type="submit" id="share-submit-btn" className="btn btn-primary" disabled={submitting}>
+            {submitting ? <><Icon name="loader" className="spin" /> Posting…</> : 'Post Item (+20 pts)'}
           </button>
         </div>
       </form>
@@ -212,58 +172,72 @@ function AddPostForm({ onSubmit, onCancel, userName }) {
   );
 }
 
-function loadListings() {
-  try {
-    const saved = localStorage.getItem('gh-shares');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      return parsed.map(item => ({ ...item, photo: null }));
-    }
-  } catch (_) {}
-  return HARDCODED_POSTS;
-}
-
 export default function ShareMarketplacePage() {
   const { awardPoints, addToast, navigate, openThread, user } = useApp();
-  const [listings, setListings] = useState(loadListings);
+  const [listings, setListings] = useState([]);
   const [filter, setFilter] = useState('All');
+  const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [formSuccess, setFormSuccess] = useState(false);
+  const [error, setError] = useState(null);
+
+  // ── Fetch Shared Items from Backend ─────────────────────────────────────────
+  const fetchItems = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await api.items.getItems({ category: filter });
+      const itemsList = Array.isArray(res) ? res : res?.items || [];
+      setListings(itemsList);
+    } catch (err) {
+      console.warn('Backend items fetch failed:', err.message);
+      setError('Could not connect to backend server. Make sure the backend server is running on http://localhost:5000.');
+    } finally {
+      setLoading(false);
+    }
+  }, [filter]);
 
   useEffect(() => {
+    fetchItems();
+  }, [fetchItems]);
+
+  const handleAddPost = async (data) => {
     try {
-      localStorage.setItem('gh-shares', JSON.stringify(listings));
-    } catch (_) {}
-  }, [listings]);
+      const postPayload = {
+        title: data.title,
+        category: data.category,
+        condition: data.condition,
+        description: data.description,
+        pickup: data.pickup,
+        distance: '0 km',
+        postedBy: data.postedBy,
+        avatar: data.avatar,
+        postedAt: new Date().toISOString(),
+        photo: data.photo || null,
+        emoji: data.emoji,
+      };
 
-  const filtered = filter === 'All' ? listings : listings.filter(l => l.category === filter);
+      // Call backend POST /api/items
+      const res = await api.items.createItem(postPayload);
+      const createdItem = res?.item || res || { ...postPayload, id: `share_${Date.now()}` };
 
-  const handleAddPost = (data) => {
-    const postData = {
-      title: data.title,
-      category: data.category,
-      condition: data.condition,
-      description: data.description,
-      pickup: data.pickup,
-      distance: '0 km',
-      postedBy: data.postedBy,
-      avatar: data.avatar,
-      postedAt: new Date().toISOString(),
-      photo: data.photo || null,
-      emoji: data.emoji,
-      id: `share_${Date.now()}`,
-    };
-    setListings(prev => [postData, ...prev]);
-    awardPoints(20, 'Item posted — nice sharing!');
-    setFormSuccess(true);
-    setShowForm(false);
-    setTimeout(() => setFormSuccess(false), 4000);
+      setListings(prev => [createdItem, ...prev]);
+      awardPoints(20, 'Item posted — nice sharing!');
+      setFormSuccess(true);
+      setShowForm(false);
+      setTimeout(() => setFormSuccess(false), 4000);
+    } catch (err) {
+      console.error('Failed to post item:', err);
+      addToast('alert-triangle', 'Error Posting Item', err.message || 'Server error');
+    }
   };
 
-  const handleMessagePoster = (item) => {
+  const handleMessagePoster = async (item) => {
     setSelectedItem(null);
-    addToast('success', 'Request Sent!', `We notified ${item.postedBy.split(' ')[0]} about your interest in "${item.title}".`);
+    await openThread(item);
+    navigate('messages');
+    addToast('message', 'Chat Opened', `Started conversation with ${(item.postedBy || 'user').split(' ')[0]}`);
   };
 
   return (
@@ -286,15 +260,14 @@ export default function ShareMarketplacePage() {
                   id={`share-filter-${c.toLowerCase()}`}
                   className={`tab-btn${filter === c ? ' active' : ''}`}
                   onClick={() => setFilter(c)}
-                  aria-pressed={filter === c}
                 >
-                  <Icon name={c === 'Clothes' ? 'shirt' : c === 'Shoes' ? 'footprints' : c === 'Other' ? 'package' : 'globe'} /> {c}
+                  {c}
                 </button>
               ))}
             </div>
 
             <button
-              id="post-item-btn"
+              id="share-add-post-btn"
               className="btn btn-primary"
               onClick={() => setShowForm(s => !s)}
             >
@@ -309,23 +282,35 @@ export default function ShareMarketplacePage() {
             </div>
           )}
 
+          {error && (
+            <div className="alert alert-warning" style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span><Icon name="alert-triangle" /> {error}</span>
+              <button className="btn btn-ghost btn-sm" onClick={fetchItems}>Retry</button>
+            </div>
+          )}
+
           {showForm && (
             <AddPostForm
               onSubmit={handleAddPost}
               onCancel={() => setShowForm(false)}
-              userName={user.name}
+              userName={user?.name}
             />
           )}
 
-          {filtered.length === 0 ? (
+          {loading ? (
+            <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}><Icon name="loader" className="spin" /></div>
+              <h3>Loading shared items from backend…</h3>
+            </div>
+          ) : listings.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '4rem 0', color: 'var(--text-muted)' }}>
               <div style={{ fontSize: '3rem', marginBottom: '1rem' }}><Icon name="handshake" /></div>
-              <h3>No items in this category</h3>
-              <p>Be the first to post here!</p>
+              <h3>No items found in this category</h3>
+              <p>Be the first to post an item from the backend!</p>
             </div>
           ) : (
             <div className="share-grid">
-              {filtered.map(item => {
+              {listings.map(item => {
                 const cond = CONDITION_COLORS[item.condition] || CONDITION_COLORS.Good;
                 return (
                   <article
@@ -339,7 +324,7 @@ export default function ShareMarketplacePage() {
                     id={`share-card-${item.id}`}
                   >
                     <div className="share-card-img-wrap">
-                      <span className="share-card-emoji"><Icon name={item.emoji} /></span>
+                      <span className="share-card-emoji"><Icon name={item.emoji || 'package'} /></span>
                       <span className={`share-card-cond-badge badge-tag ${cond.cls}`}>
                         {cond.label}
                       </span>
@@ -355,13 +340,24 @@ export default function ShareMarketplacePage() {
                         {item.distance && <span><Icon name="map" /> {item.distance}</span>}
                         <span><Icon name="map-pin" /> {item.pickup}</span>
                       </div>
+                      <div style={{ marginTop: '0.85rem' }}>
+                        <button
+                          className="btn btn-primary"
+                          style={{ fontSize: '0.78rem', padding: '0.4rem 0.75rem', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleMessagePoster(item);
+                          }}
+                        >
+                          <Icon name="message" /> Message {(item.postedBy || 'Poster').split(' ')[0]}
+                        </button>
+                      </div>
                     </div>
                   </article>
                 );
               })}
             </div>
           )}
-
 
           <div style={{ textAlign: 'center', marginTop: '3rem', padding: '2rem', background: 'var(--bg-card)', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-card)' }}>
             <p style={{ fontSize: '1rem' }}>

@@ -5,13 +5,14 @@ import { useApp } from '../context/AppContext';
 const NAV_LINKS = [
   { id: 'home',      label: 'Home' },
   { id: 'recycling', label: 'Recycle' },
+  { id: 'map',       label: 'Eco Map' },
   { id: 'share',     label: 'Community' },
   { id: 'learn',     label: 'Learn' },
   { id: 'profile',   label: 'Profile' },
 ];
 
 export default function Navbar() {
-  const { page, navigate, logout, user } = useApp();
+  const { page, navigate, logout, user, unreadTotal } = useApp();
   const [scrolled, setScrolled] = useState(false);
   const [showLogout, setShowLogout] = useState(false);
 
@@ -41,6 +42,7 @@ export default function Navbar() {
         {NAV_LINKS.map(l => (
           <button
             key={l.id}
+            id={`nav-link-${l.id}`}
             className={`karo-nav-link ${page === l.id ? 'active' : ''}`}
             onClick={() => navigate(l.id)}
             style={{
@@ -50,7 +52,9 @@ export default function Navbar() {
               color: page === l.id ? 'var(--karo-green)' : undefined,
               fontWeight: page === l.id ? '700' : '600',
               borderBottom: page === l.id ? '2px solid var(--karo-green)' : '2px solid transparent',
-              paddingBottom: '4px'
+              paddingBottom: '4px',
+              display: 'inline-flex',
+              alignItems: 'center'
             }}
           >
             {l.label}
@@ -59,6 +63,56 @@ export default function Navbar() {
       </nav>
 
       <div className="karo-nav-actions">
+        <button
+          id="nav-msg-btn"
+          className={`nav-msg-btn ${page === 'messages' ? 'active' : ''}`}
+          onClick={() => navigate('messages')}
+          aria-label={`Messages${unreadTotal > 0 ? ` (${unreadTotal} unread)` : ''}`}
+          title="Messages"
+          style={{
+            position: 'relative',
+            width: '36px',
+            height: '36px',
+            borderRadius: '50%',
+            background: page === 'messages' ? 'var(--karo-green)' : 'var(--karo-bg-light)',
+            border: '2px solid var(--karo-green)',
+            cursor: 'pointer',
+            color: page === 'messages' ? '#fff' : 'var(--karo-green)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 0
+          }}
+        >
+          <Icon name="message" size={18} />
+          {unreadTotal > 0 && (
+            <span
+              className="msg-badge"
+              style={{
+                position: 'absolute',
+                top: '-4px',
+                right: '-4px',
+                background: '#2E7D32',
+                color: '#fff',
+                fontSize: '0.65rem',
+                fontWeight: '700',
+                borderRadius: '10px',
+                minWidth: '18px',
+                height: '18px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '0 4px',
+                lineHeight: 1,
+                border: '2px solid #fff',
+                boxShadow: '0 2px 4px rgba(0,0,0,0.15)'
+              }}
+            >
+              {unreadTotal > 9 ? '9+' : unreadTotal}
+            </span>
+          )}
+        </button>
+
         <div className="nav-user-menu" style={{ position: 'relative' }}>
           <button
             className="nav-avatar-btn"

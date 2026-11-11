@@ -11,13 +11,11 @@ const YOUTH_INSIGHTS = [
 ];
 
 const SECTORS = [
-  { img: 'https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=600&q=80', title: 'recycle', desc: 'Earn points by throwing waste in the correct bin.' },
-  { img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80', title: 'share items', desc: 'Trade your old clothes, books, and bags with others.' },
-  { img: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80', title: 'learn & earn', desc: 'Play daily quizzes, learn about the environment, and earn extra points.' },
+  { img: 'https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=600&q=80', title: 'recycle', desc: 'Earn points by throwing waste in the correct bin.', route: 'recycling' },
+  { img: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=80', title: 'eco map', desc: 'Find recycling bins, NGOs, and live city air quality (AQI) near you.', route: 'map' },
+  { img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80', title: 'share & chat', desc: 'Trade items with fellow students and message to arrange pickups.', route: 'share' },
+  { img: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80', title: 'learn & earn', desc: 'Play daily quizzes, learn about the environment, and earn extra points.', route: 'learn' },
 ];
-
-
-
 
 export default function HomePage() {
   const { navigate } = useApp();
@@ -38,9 +36,9 @@ export default function HomePage() {
           <div className={`karo-hero-slide ${slide === 2 ? 'active' : ''}`} style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&q=80&w=2000)' }} />
           <div className="karo-hero-overlay" />
         </div>
-        
+
         <div className="karo-hero-content">
-          <h1 className="karo-heading" style={{ color: '#fff' }}>Swap old items, use the right bins, <br/>and keep the environment clean.</h1>
+          <h1 className="karo-heading" style={{ color: '#fff' }}>Swap old items, use the right bins, <br />and keep the environment clean.</h1>
         </div>
       </section>
 
@@ -71,14 +69,13 @@ export default function HomePage() {
         <h2 className="karo-heading">Everything in one place</h2>
         <div className="karo-sector-grid">
           {SECTORS.map((s, i) => {
-            const targetRoute = s.title === 'recycle' ? 'recycling' : s.title === 'share items' ? 'share' : 'learn';
             return (
-              <div className="karo-sector-card" key={i} onClick={() => navigate(targetRoute)} style={{ cursor: 'pointer' }}>
+              <div className="karo-sector-card" key={i} onClick={() => navigate(s.route)} style={{ cursor: 'pointer' }}>
                 <img src={s.img} alt={s.title} className="karo-sector-img" />
                 <div className="karo-sector-content">
                   <h3 className="karo-sector-title">{s.title}</h3>
                   <p className="karo-sector-desc">{s.desc}</p>
-                  <a href="#" className="karo-link" onClick={(e) => { e.preventDefault(); navigate(targetRoute); }}>learn more <Icon name="arrow-right" /></a>
+                  <a href="#" className="karo-link" onClick={(e) => { e.preventDefault(); navigate(s.route); }}>explore <Icon name="arrow-right" /></a>
                 </div>
               </div>
             );
@@ -104,7 +101,7 @@ export default function HomePage() {
       <section className="karo-section karo-contact">
         <span className="karo-eyebrow">Get in touch</span>
         <h2 className="karo-heading">Contact the team</h2>
-        
+
         <form className="karo-form" onSubmit={handleSubmit}>
           {state.succeeded ? (
             <div style={{ textAlign: 'center', padding: '3rem 0', color: 'var(--karo-green)' }}>
@@ -122,7 +119,7 @@ export default function HomePage() {
                   </label>
                 ))}
               </div>
-              
+
               <div className="karo-form-grid">
                 <input type="text" name="name" className="karo-input" placeholder="Full Name *" required />
                 <input type="email" name="email" className="karo-input" placeholder="Your Email *" required />

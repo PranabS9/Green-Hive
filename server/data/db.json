@@ -1,0 +1,128 @@
+{
+  "users": [
+    {
+      "id": "usr_admin",
+      "name": "Admin Member",
+      "username": "admin",
+      "passwordHash": "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+      "hostel": "Hostel Block C, Room 102",
+      "points": 340,
+      "recycled": 18,
+      "donated": 5,
+      "quizScore": 90,
+      "streak": 5,
+      "lastActionDate": "2026-11-11",
+      "avatar": "leaf"
+    },
+    {
+      "id": "usr_arjun",
+      "name": "Arjun K.",
+      "username": "arjun",
+      "passwordHash": "65a9609af35cdcca66ef9f36455913de166721a8611f533eac41b940846af46b",
+      "hostel": "Block B",
+      "points": 420,
+      "recycled": 24,
+      "donated": 8,
+      "quizScore": 85,
+      "streak": 7,
+      "lastActionDate": "2026-11-11",
+      "avatar": "sprout"
+    },
+    {
+      "id": "usr_neha",
+      "name": "Neha S.",
+      "username": "neha",
+      "passwordHash": "65a9609af35cdcca66ef9f36455913de166721a8611f533eac41b940846af46b",
+      "hostel": "Block A",
+      "points": 290,
+      "recycled": 14,
+      "donated": 3,
+      "quizScore": 75,
+      "streak": 3,
+      "lastActionDate": "2026-11-11",
+      "avatar": "trophy"
+    }
+  ],
+  "sessions": {},
+  "items": [
+    {
+      "id": "item_1",
+      "title": "Engineering Physics Textbook",
+      "category": "Other",
+      "condition": "Good",
+      "description": "First year Engineering Physics textbook. Clean pages, no highlights. Great for ME / CS / EE students!",
+      "pickup": "Hostel Block C, Room 102",
+      "distance": "0.4 km",
+      "postedBy": "Arjun K.",
+      "userId": "usr_arjun",
+      "avatar": "AK",
+      "postedAt": "2026-11-11T03:45:08.398Z",
+      "photo": null,
+      "emoji": "book"
+    },
+    {
+      "id": "item_2",
+      "title": "Mini Fridge (Cold & Working)",
+      "category": "Other",
+      "condition": "Good",
+      "description": "Compact dorm fridge. Works perfectly fine to keep drinks and food cold.",
+      "pickup": "Hostel Block A, Room 304",
+      "distance": "0.9 km",
+      "postedBy": "Neha S.",
+      "userId": "usr_neha",
+      "avatar": "NS",
+      "postedAt": "2026-11-10T05:45:08.398Z",
+      "photo": null,
+      "emoji": "package"
+    },
+    {
+      "id": "item_3",
+      "title": "Campus Tech Fest Hoodie (Size M)",
+      "category": "Clothes",
+      "condition": "Good",
+      "description": "Unisex size medium. Clean, washed, and soft cotton fleece.",
+      "pickup": "Library Steps / Cafe",
+      "distance": "0.2 km",
+      "postedBy": "Admin Member",
+      "userId": "usr_admin",
+      "avatar": "AD",
+      "postedAt": "2026-11-09T05:45:08.398Z",
+      "photo": null,
+      "emoji": "shirt"
+    }
+  ],
+  "threads": [
+    {
+      "id": "thread_1",
+      "itemId": "item_1",
+      "itemTitle": "Engineering Physics Textbook",
+      "participantName": "Arjun K.",
+      "participantAvatar": "AK",
+      "userIds": [
+        "usr_admin",
+        "usr_arjun"
+      ],
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "msg_1",
+          "from": "me",
+          "text": "Hi Arjun! Is the Engineering Physics textbook still available for pickup?",
+          "timestamp": "2026-11-11T04:45:08.398Z"
+        },
+        {
+          "id": "msg_2",
+          "from": "other",
+          "text": "Hey! Yes, definitely. I can meet you near the cafeteria around 5 PM.",
+          "timestamp": "2026-11-11T05:15:08.398Z"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "mealsAvailable": 8,
+    "totalRecycled": 1420,
+    "totalCo2SavedKg": 3250
+  },
+  "recyclingLogs": []
+}

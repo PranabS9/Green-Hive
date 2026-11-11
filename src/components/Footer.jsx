@@ -22,7 +22,9 @@ export default function Footer() {
           <ul className="karo-footer-links">
             {[
               { label: 'Recycle E-Waste', page: 'recycling' },
+              { label: 'Eco Map & AQI', page: 'map' },
               { label: 'Share Items', page: 'share' },
+              { label: 'Messages', page: 'messages' },
               { label: 'Learn & Earn', page: 'learn' },
               { label: 'Your Profile', page: 'profile' }
             ].map(l => (

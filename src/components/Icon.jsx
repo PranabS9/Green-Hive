@@ -87,7 +87,8 @@ import {
   Navigation,
   ChevronRight,
   Phone,
-  MessageSquare
+  MessageSquare,
+  Mail
 } from 'lucide-react';
 
 const TwitterIcon = ({ size = '1em', color = 'currentColor', ...props }) => (
@@ -217,7 +218,9 @@ const iconMap = {
   'instagram': InstagramIcon,
   'facebook': FacebookIcon,
   'phone': Phone,
-  'message-square': MessageSquare
+  'message-square': MessageSquare,
+  'tree-pine': TreeDeciduous,
+  'mail': Mail
 };
 
 export default function Icon({ name, size = '1em', color = 'currentColor', className = '', ...props }) {

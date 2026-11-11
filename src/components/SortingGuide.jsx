@@ -1,163 +1,10 @@
 import Icon from './Icon';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-
-const CATEGORIES = [
-  {
-    id: 'paper',
-    label: 'Paper & Cardboard',
-    emoji: '📦',
-    color: '#1E88E5',
-    bgColor: 'rgba(30,136,229,0.08)',
-    summary: 'The most widely recycled material — flatten, keep dry, and keep it clean.',
-    accept: [
-      'Newspapers & magazines',
-      'Cardboard boxes (flattened)',
-      'Office & printer paper',
-      'Paper bags',
-      'Books & notebooks (covers removed)',
-      'Egg cartons',
-    ],
-    avoid: [
-      'Greasy pizza boxes — grease ruins the pulp',
-      'Tissues & paper towels — too contaminated',
-      'Wax or plastic-coated paper cups',
-      'Loose shredded paper — clogs machinery',
-      'Carbon paper or thermal receipts',
-    ],
-    didYouKnow: 'Recycling 1 tonne of paper saves 17 trees, 7,000 gallons of water, and 4,100 kWh of energy.',
-    cta: 'Log Paper Recycling',
-    ctaCategory: 'paper',
-  },
-  {
-    id: 'plastic',
-    label: 'Plastics',
-    emoji: '🧴',
-    color: '#00897B',
-    bgColor: 'rgba(0,137,123,0.08)',
-    summary: 'Check the resin code (1–7) on the bottom. Rinse clean before recycling.',
-    accept: [
-      'Type 1 (PET): water & soda bottles',
-      'Type 2 (HDPE): milk jugs, shampoo bottles',
-      'Type 5 (PP): yogurt tubs, bottle caps',
-      'Clean food containers (clear)',
-      'Detergent & cleaning bottles',
-    ],
-    avoid: [
-      'Plastic bags & film (clogs sorter belts)',
-      'Polystyrene / Styrofoam (Type 6)',
-      'Black plastic trays (optical sorters miss them)',
-      'Crisp packets & metallised films',
-      'Unrinsed bottles with food residue',
-    ],
-    didYouKnow: 'Plastic takes up to 500 years to decompose. Recycling one plastic bottle saves enough energy to power a 60W lightbulb for 3 hours.',
-    cta: 'Log Plastic Recycling',
-    ctaCategory: 'plastic',
-  },
-  {
-    id: 'glass',
-    label: 'Glass',
-    emoji: '🍾',
-    color: '#43A047',
-    bgColor: 'rgba(67,160,71,0.08)',
-    summary: '100% infinitely recyclable with zero loss of quality or purity.',
-    accept: [
-      'Glass bottles (all colours)',
-      'Food jars (jam, sauce, pickle)',
-      'Beverage & condiment bottles',
-      'Cosmetic glass jars (clean)',
-    ],
-    avoid: [
-      'Window panes & mirrors (different melt point)',
-      'Drinking glasses & cookware (Pyrex)',
-      'Lightbulbs (contain metal & gases)',
-      'Ceramics, porcelain, or stoneware',
-      'Broken glass placed loose in bin',
-    ],
-    didYouKnow: 'Glass can be recycled endlessly without loss in quality or purity. A glass bottle can go from a recycling bin to a shop shelf in just 30 days.',
-    cta: 'Log Glass Recycling',
-    ctaCategory: 'glass',
-  },
-  {
-    id: 'metal',
-    label: 'Metals & Cans',
-    emoji: '🥫',
-    color: '#F4511E',
-    bgColor: 'rgba(244,81,30,0.08)',
-    summary: 'Aluminium cans are the most cost-effective and circular material to recycle.',
-    accept: [
-      'Aluminium drink cans',
-      'Steel / tin food cans',
-      'Clean aluminium foil & foil trays (scrunched)',
-      'Metal bottle caps & jar lids',
-      'Empty aerosol cans (completely empty)',
-    ],
-    avoid: [
-      'Full or pressurized aerosol cans',
-      'Paint cans with wet paint inside',
-      'Scrap metal / car parts',
-      'Wire hangers or metal cables',
-      'Batteries of any type (fire hazard!)',
-    ],
-    didYouKnow: 'Recycling aluminium uses 95% less energy than producing it from raw bauxite. One recycled can saves enough energy to run a TV for 2 hours.',
-    cta: 'Log Metal Recycling',
-    ctaCategory: 'metal',
-  },
-  {
-    id: 'organic',
-    label: 'Compost & Organics',
-    emoji: '🌿',
-    color: '#689F38',
-    bgColor: 'rgba(104,159,56,0.08)',
-    summary: 'Divert organic waste from landfills to cut methane emissions and create rich soil.',
-    accept: [
-      'Fruit & vegetable peels, cores, scraps',
-      'Coffee grounds & paper coffee filters',
-      'Loose leaf tea & unbleached tea bags',
-      'Eggshells (crushed)',
-      'Leaves, grass clippings, small twigs',
-      'Paper napkins (unsoiled with grease)',
-    ],
-    avoid: [
-      'Meat, bones & fish (attracts pests)',
-      'Dairy products, cheese & butter',
-      'Cooking oil, grease, or fats',
-      'Pet waste / cat litter (pathogens)',
-      'Treated or painted wood chips',
-      'Diseased plants or weeds with seed heads',
-    ],
-    didYouKnow: 'Food waste in landfills produces methane, a greenhouse gas 28x more potent than CO2. Composting converts that carbon into nutrient-dense soil instead.',
-    cta: 'Log Organic Waste',
-    ctaCategory: 'organic',
-  },
-  {
-    id: 'ewaste',
-    label: 'E-Waste',
-    emoji: '🔌',
-    color: '#8E24AA',
-    bgColor: 'rgba(142,36,170,0.08)',
-    summary: 'Electronics contain precious metals and toxic substances — never bin them.',
-    accept: [
-      'Old smartphones, tablets & chargers',
-      'Laptops, desktop PCs & accessories',
-      'Cables, cords, power adapters & plugs',
-      'Small appliances (toasters, kettles)',
-      'Batteries (tape terminals, drop at depot)',
-      'Printers & ink/toner cartridges',
-    ],
-    avoid: [
-      'Putting e-waste in standard kerbside bins',
-      'Damaged / swollen lithium batteries',
-      'CRTs / old box monitors (special handling)',
-      'Fluorescent tubes (contain mercury vapour)',
-      'Disassembling electronics before disposal',
-    ],
-    didYouKnow: 'One tonne of circuit boards contains more gold than 17 tonnes of gold ore. E-waste recycling recovers gold, silver, copper, and rare-earth elements safely.',
-    cta: 'Find E-Waste Drop-off',
-    ctaCategory: 'ewaste',
-  },
-];
+import { recyclingService } from '../services';
 
 export default function SortingGuide() {
+  const [categories,    setCategories]    = useState([]);
+  const [loading,       setLoading]       = useState(true);
   const [activeFilter,  setActiveFilter]  = useState('all');
   const [openCategory,  setOpenCategory]  = useState(null);
   const [dismissing,    setDismissing]    = useState(false);
@@ -167,11 +14,26 @@ export default function SortingGuide() {
   const closeBtnRef   = useRef(null);
   const swipeStartY   = useRef(null);
 
-  const category = CATEGORIES.find(c => c.id === openCategory);
+  useEffect(() => {
+    let mounted = true;
+    recyclingService.getSortingCategories()
+      .then(data => {
+        if (mounted) {
+          setCategories(data || []);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (mounted) setLoading(false);
+      });
+    return () => { mounted = false; };
+  }, []);
+
+  const category = categories.find(c => c.id === openCategory);
 
   const visibleCats = activeFilter === 'all'
-    ? CATEGORIES
-    : CATEGORIES.filter(c => c.id === activeFilter);
+    ? categories
+    : categories.filter(c => c.id === activeFilter);
 
   const openSheet = useCallback((id) => {
     setOpenCategory(id);
@@ -247,6 +109,15 @@ export default function SortingGuide() {
     };
   }, [openCategory, closeSheet]);
 
+  if (loading) {
+    return (
+      <div style={{ textAlign: 'center', padding: '3rem 0', color: 'var(--text-muted)' }}>
+        <Icon name="loader" className="spin" size={28} />
+        <p style={{ marginTop: '0.5rem' }}>Loading waste sorting guide…</p>
+      </div>
+    );
+  }
+
   return (
     <section aria-label="Sorting guide">
       <div className="sorting-filter-bar" role="group" aria-label="Filter by waste category">
@@ -260,7 +131,7 @@ export default function SortingGuide() {
           >
             All
           </button>
-          {CATEGORIES.map(cat => (
+          {categories.map(cat => (
             <button
               key={cat.id}
               id={`sort-filter-${cat.id}`}
@@ -300,7 +171,7 @@ export default function SortingGuide() {
               <span className="guide-tile-text">
                 <span className="guide-tile-label">{cat.label}</span>
                 <span className="guide-tile-hint">
-                  {cat.accept.length} accepted · {cat.avoid.length} to avoid
+                  {(cat.accept || []).length} accepted · {(cat.avoid || []).length} to avoid
                 </span>
               </span>
               <span className="guide-tile-chevron" aria-hidden="true">›</span>
@@ -378,7 +249,7 @@ export default function SortingGuide() {
                       Accepted
                     </h3>
                     <ul className="guide-sheet-list guide-sheet-list-do">
-                      {category.accept.map(item => (
+                      {(category.accept || []).map(item => (
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
@@ -393,7 +264,7 @@ export default function SortingGuide() {
                       Avoid
                     </h3>
                     <ul className="guide-sheet-list guide-sheet-list-dont">
-                      {category.avoid.map(item => (
+                      {(category.avoid || []).map(item => (
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
