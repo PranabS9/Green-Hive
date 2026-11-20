@@ -34,12 +34,24 @@ export async function request(endpoint, options = {}) {
       const err = new Error(message);
       err.status = res.status;
       err.data = data;
+      // Mark as offline when backend is not running, proxy fails, or endpoint is not yet implemented
+      if (res.status === 404 || res.status === 502 || res.status === 503 || res.status === 504) {
+        err.isOffline = true;
+      }
       throw err;
     }
 
     return data;
   } catch (err) {
-    if (err.name === 'TypeError' && err.message.includes('fetch')) {
+    if (err.isOffline) {
+      throw err;
+    }
+    if (
+      err.name === 'TypeError' ||
+      err.message?.includes('fetch') ||
+      err.message?.includes('Failed to fetch') ||
+      err.message?.includes('NetworkError')
+    ) {
       const offlineErr = new Error(
         `Backend server unreachable at ${API_BASE_URL}. Ensure your backend is running.`
       );
