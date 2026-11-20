@@ -9,6 +9,26 @@
  * ============================================================================
  */
 
+export const DEMO_CREDENTIALS = {
+  username: 'admin',
+  password: 'admin',
+};
+
+export const DEMO_USER = {
+  id: 'usr_admin',
+  name: 'Admin Member',
+  username: 'admin',
+  hostel: 'Hostel Block C, Room 102',
+  points: 340,
+  recycled: 18,
+  donated: 5,
+  quizScore: 90,
+  streak: 5,
+  lastActionDate: new Date().toISOString().slice(0, 10),
+  avatar: 'leaf',
+  badges: ['quiz-master', 'eco-pioneer', 'streak-champ'],
+};
+
 export const MOCK_USER = {
   id: 'usr_default',
   name: 'Alex Johnson',

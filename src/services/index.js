@@ -3,7 +3,7 @@
  * Re-exports all domain services for modular, clean, and decoupled architecture.
  */
 
-export { authService } from './authService';
+export { authService, DEMO_CREDENTIALS } from './authService';
 export { userService } from './userService';
 export { itemsService } from './itemsService';
 export { messagesService } from './messagesService';

@@ -4,9 +4,18 @@
  */
 
 import { request } from './apiClient';
-import { MOCK_USER } from '../mocks/mockData';
+import { MOCK_USER, DEMO_CREDENTIALS, DEMO_USER } from '../mocks/mockData';
+
+export { DEMO_CREDENTIALS };
 
 export const authService = {
+  /**
+   * Demo credentials getter
+   */
+  getDemoCredentials() {
+    return DEMO_CREDENTIALS;
+  },
+
   /**
    * Login with username and password
    * @param {{ username: string, password: string }} credentials
@@ -21,10 +30,23 @@ export const authService = {
     } catch (err) {
       if (err.isOffline) {
         console.warn('[authService] Backend offline: Falling back to local offline session.');
+
+        // Verify demo credentials
+        const unameLower = (username || '').trim().toLowerCase();
+        if (unameLower === DEMO_CREDENTIALS.username) {
+          if (password !== DEMO_CREDENTIALS.password) {
+            throw new Error('Incorrect password. Demo user password is "admin".');
+          }
+          return {
+            token: 'demo_admin_token_' + Date.now(),
+            user: DEMO_USER,
+          };
+        }
+
         const mockUser = {
           ...MOCK_USER,
           username,
-          name: username === 'admin' ? 'Admin Member' : username,
+          name: username,
         };
         return {
           token: 'mock_token_' + Date.now(),
